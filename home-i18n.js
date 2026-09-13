@@ -2,7 +2,7 @@
   const copy = {
     en: {
       nav:["Work","Capabilities","About","Discuss a project ↗"],
-      hero:["WEBSITES · APPS · BUSINESS SYSTEMS","Digital solutions shaped around your business.","I build custom websites, applications and business systems — from the first idea to a finished solution that simplifies work and delivers measurable value.","See what I can build","Propose an idea or collaboration","Custom solutions","Direct collaboration","Support after launch","CUSTOM DIGITAL SOLUTIONS","One developer. Digital solutions shaped around your workflow — not around a template."],
+      hero:["WEBSITES · APPS · BUSINESS SYSTEMS","Custom websites, web applications and business software.","I build custom websites, applications and business systems — from the first idea to a finished solution that simplifies work and delivers measurable value.","See what I can build","Propose an idea or collaboration","Custom solutions","Direct collaboration","Support after launch","CUSTOM DIGITAL SOLUTIONS","One developer. Digital solutions shaped around your workflow — not around a template."],
       builder:["WHAT I CAN BUILD","CUSTOM SYSTEM ARCHITECT","YOUR BUSINESS","ONE CONNECTED SOLUTION","Built around your workflow","Websites","Applications","POS Systems","Hotel Operations","Farm Management","Automation","System ready to scale","ONLINE"],
       services:["WHAT I CAN DO FOR YOU","From a focused website to a complete business system.","These services are only a starting point. Every solution can be adapted to your idea, customers, team and workflow."],
       cards:[
@@ -34,7 +34,7 @@
     },
     de: {
       nav:["Projekte","Leistungen","Über mich","Projekt besprechen ↗"],
-      hero:["WEBSITES · APPS · GESCHÄFTSSYSTEME","Digitale Lösungen, passend zu Ihrem Unternehmen.","Ich entwickle individuelle Websites, Anwendungen und Geschäftssysteme — von der ersten Idee bis zur fertigen Lösung, die Abläufe vereinfacht und konkrete Ergebnisse liefert.","Was ich entwickeln kann","Idee oder Zusammenarbeit vorschlagen","Individuelle Lösungen","Direkte Zusammenarbeit","Support nach dem Launch","INDIVIDUELLE DIGITALE LÖSUNGEN","Ein Entwickler. Digitale Lösungen passend zu Ihren Abläufen — nicht zu einer Vorlage."],
+      hero:["WEBSITES · APPS · GESCHÄFTSSYSTEME","Individuelle Websites, Webanwendungen und Geschäftssoftware.","Ich entwickle individuelle Websites, Anwendungen und Geschäftssysteme — von der ersten Idee bis zur fertigen Lösung, die Abläufe vereinfacht und konkrete Ergebnisse liefert.","Was ich entwickeln kann","Idee oder Zusammenarbeit vorschlagen","Individuelle Lösungen","Direkte Zusammenarbeit","Support nach dem Launch","INDIVIDUELLE DIGITALE LÖSUNGEN","Ein Entwickler. Digitale Lösungen passend zu Ihren Abläufen — nicht zu einer Vorlage."],
       builder:["WAS ICH ENTWICKELN KANN","ARCHITEKT INDIVIDUELLER SYSTEME","IHR UNTERNEHMEN","EINE VERNETZTE LÖSUNG","Passend zu Ihren Abläufen","Websites","Anwendungen","Kassensysteme","Hotelorganisation","Agrar-Management","Automatisierung","Bereit zum Skalieren","ONLINE"],
       services:["WAS ICH FÜR SIE UMSETZEN KANN","Von einer fokussierten Website bis zum kompletten Geschäftssystem.","Diese Leistungen sind nur ein Ausgangspunkt. Jede Lösung kann an Ihre Idee, Kunden, Mitarbeiter und Abläufe angepasst werden."],
       cards:[
@@ -66,7 +66,7 @@
     },
     sr: {
       nav:["Projekti","Mogućnosti","O meni","Pokrenimo projekat ↗"],
-      hero:["WEB SAJTOVI · APLIKACIJE · POSLOVNI SISTEMI","Digitalna rešenja oblikovana prema vašem poslovanju.","Razvijam web sajtove, aplikacije i poslovne sisteme po meri — od prve ideje do gotovog rešenja koje pojednostavljuje rad i donosi konkretan rezultat.","Pogledajte šta mogu da napravim","Predložite ideju ili saradnju","Rešenja po meri","Direktna saradnja","Podrška nakon objave","DIGITALNA REŠENJA PO MERI","Jedan studio. Svako digitalno rešenje koje je potrebno vašem poslovanju. Napravljeno prema vašem radu — ne prema šablonu."],
+      hero:["WEB SAJTOVI · APLIKACIJE · POSLOVNI SISTEMI","Izrada web sajtova, aplikacija i poslovnih sistema po meri.","Razvijam web sajtove, aplikacije i poslovne sisteme po meri — od prve ideje do gotovog rešenja koje pojednostavljuje rad i donosi konkretan rezultat.","Pogledajte šta mogu da napravim","Predložite ideju ili saradnju","Rešenja po meri","Direktna saradnja","Podrška nakon objave","DIGITALNA REŠENJA PO MERI","Jedan studio. Svako digitalno rešenje koje je potrebno vašem poslovanju. Napravljeno prema vašem radu — ne prema šablonu."],
       builder:["ŠTA MOGU DA NAPRAVIM","ARHITEKTA SISTEMA PO MERI","VAŠE POSLOVANJE","JEDNO POVEZANO REŠENJE","Napravljeno prema vašem radu","Web sajtovi","Aplikacije","Kasa-sistemi","Organizacija hotela","Upravljanje gazdinstvom","Automatizacija","Sistem spreman za rast","AKTIVAN"],
       services:["ŠTA MOGU DA URADIM ZA VAS","Od jednostavnog sajta do kompletnog poslovnog sistema.","Prikazane usluge su samo polazna tačka. Svako rešenje mogu da prilagodim vašoj ideji, gostima, zaposlenima i načinu rada."],
       cards:[
@@ -121,8 +121,7 @@
     const a=c.about;set("#about .eyebrow",a[0]);set("#about h2",a[1]);set("#about .why-copy>p:not(.eyebrow)",a[2]);setMany("#about .why-points small",a.slice(3));
     const ct=c.contact;set("#contact .eyebrow",ct[0]);set("#contact h2",ct[1]);set("#contact>p:not(.eyebrow)",ct[2]);set("#contact .btn",ct[3]);set("#contact>small",ct[4]);
     set(".footer-brand-head span",c.footer[0]);set(".footer-copyright",c.footer[1]);const legal=document.querySelectorAll(".footer-legal a");if(legal[0])legal[0].textContent=c.footer[2];if(legal[1])legal[1].textContent=c.footer[3];if(legal[2])legal[2].textContent=c.footer[4];
-    const meta=document.querySelector('meta[name="description"]');if(meta)meta.content=lang==="de"?"Torlac Solutions entwickelt individuelle Websites, Anwendungen und Geschäftssysteme.":lang==="sr"?"Torlac Solutions izrađuje web sajtove, aplikacije i poslovne sisteme po meri.":"Custom websites, web applications and business systems by Miloš Pantić. Explore solutions for hospitality, tourism and agriculture.";
-    document.title=lang==="de"?"Torlac Solutions — Websites, Apps & Geschäftssysteme":lang==="sr"?"Torlac Solutions — Web sajtovi, aplikacije i poslovni sistemi":"Torlac Solutions — Websites, Apps & Business Systems";
   }
   window.TorlacHomeI18n={apply};
 })();
+

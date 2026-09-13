@@ -417,7 +417,7 @@ function setLanguage(language) {
   window.TorlacHomeI18n?.apply(selected);
 
   document.documentElement.lang = selected;
-  localStorage.setItem("torlac-solutions-language", selected);
+  // The URL and its static HTML determine the language, including without storage access.
 
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     const key = element.dataset.i18n;
@@ -462,7 +462,7 @@ function finishIntro() {
   window.setTimeout(() => intro.remove(), 700);
 }
 
-  const savedLanguage = localStorage.getItem("torlac-solutions-language") || "en";
+  const savedLanguage = document.documentElement.lang || "en";
 setLanguage(savedLanguage);
 
 const revealObserver = new IntersectionObserver(
@@ -594,4 +594,5 @@ if (portfolioImages.length) {
   lightbox.addEventListener("click", (event) => { if (event.target === lightbox) closeLightbox(); });
   document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeLightbox(); });
 }
+
 

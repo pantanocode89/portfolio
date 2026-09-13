@@ -9,15 +9,16 @@ function render(lang){
   document.documentElement.lang=lang;
   const footer={en:["Practical digital solutions","© 2026 Torlac Solutions · Miloš Pantić. All rights reserved.","Legal notice","Privacy","Back to top ↑"],sr:["Praktična digitalna rešenja","© 2026 Torlac Solutions · Miloš Pantić. Sva prava zadržana.","Pravni podaci","Privatnost","Nazad na vrh ↑"],de:["Praktische digitale Lösungen","© 2026 Torlac Solutions · Miloš Pantić. Alle Rechte vorbehalten.","Impressum","Datenschutz","Nach oben ↑"]}[lang]||[];
   if(type==="imprint"){
-    main.innerHTML='<a class="legal-back" href="./index.html">'+c.back+'</a><p class="eyebrow">TORLAC SOLUTIONS</p><h1>'+c.imprint+'</h1><h2>'+c.owner+'</h2><p>Miloš Pantić<br>'+c.work+'<br>'+c.location+': Serbia / Srbija</p><h2>'+c.contact+'</h2><p>'+c.email+': <a href="mailto:info@torlacsolutions.com">info@torlacsolutions.com</a><br>Viber: <a href="tel:+38162460349">+381 62 460 349</a><br>WhatsApp: <a href="https://wa.me/436677622191">+43 667 762 2191</a></p><h2>'+c.status+'</h2><p>'+c.statusText+'</p><h2>'+c.purpose+'</h2><p>'+c.purposeText+'</p><h2>'+c.liability+'</h2><p>'+c.liabilityText+'</p><h2>'+c.copyright+'</h2><p>'+c.copyrightText+'</p>';
+    main.innerHTML='<a class="legal-back" href="./index'+(lang==="en"?"":"-"+lang)+'.html">'+c.back+'</a><p class="eyebrow">TORLAC SOLUTIONS</p><h1>'+c.imprint+'</h1><h2>'+c.owner+'</h2><p>Miloš Pantić<br>'+c.work+'<br>'+c.location+': Serbia / Srbija</p><h2>'+c.contact+'</h2><p>'+c.email+': <a href="mailto:info@torlacsolutions.com">info@torlacsolutions.com</a><br>Viber: <a href="tel:+38162460349">+381 62 460 349</a><br>WhatsApp: <a href="https://wa.me/436677622191">+43 667 762 2191</a></p><h2>'+c.status+'</h2><p>'+c.statusText+'</p><h2>'+c.purpose+'</h2><p>'+c.purposeText+'</p><h2>'+c.liability+'</h2><p>'+c.liabilityText+'</p><h2>'+c.copyright+'</h2><p>'+c.copyrightText+'</p>';
   } else {
-    main.innerHTML='<a class="legal-back" href="./index.html">'+c.back+'</a><p class="eyebrow">TORLAC SOLUTIONS</p><h1>'+c.privacy+'</h1><h2>'+c.controller+'</h2><p>Miloš Pantić<br>'+c.location+': Serbia / Srbija<br>'+c.email+': <a href="mailto:info@torlacsolutions.com">info@torlacsolutions.com</a></p><h2>'+c.hosting+'</h2><p>'+c.hostingText+'</p><h2>'+c.messages+'</h2><p>'+c.messagesText+'</p><h2>'+c.fonts+'</h2><p>'+c.fontsText+'</p><h2>'+c.cookies+'</h2><p>'+c.cookiesText+'</p><h2>'+c.rights+'</h2><p>'+c.rightsText+'</p><h2>'+c.authority+'</h2><p>'+c.authorityText+'</p><h2>'+c.updated+'</h2><p>'+c.date+'</p>';
+    main.innerHTML='<a class="legal-back" href="./index'+(lang==="en"?"":"-"+lang)+'.html">'+c.back+'</a><p class="eyebrow">TORLAC SOLUTIONS</p><h1>'+c.privacy+'</h1><h2>'+c.controller+'</h2><p>Miloš Pantić<br>'+c.location+': Serbia / Srbija<br>'+c.email+': <a href="mailto:info@torlacsolutions.com">info@torlacsolutions.com</a></p><h2>'+c.hosting+'</h2><p>'+c.hostingText+'</p><h2>'+c.messages+'</h2><p>'+c.messagesText+'</p><h2>'+c.fonts+'</h2><p>'+c.fontsText+'</p><h2>'+c.cookies+'</h2><p>'+c.cookiesText+'</p><h2>'+c.rights+'</h2><p>'+c.rightsText+'</p><h2>'+c.authority+'</h2><p>'+c.authorityText+'</p><h2>'+c.updated+'</h2><p>'+c.date+'</p>';
   }
   document.querySelectorAll("[data-legal-lang]").forEach(b=>{const on=b.dataset.legalLang===lang;b.classList.toggle("is-active",on);b.setAttribute("aria-pressed",String(on))});
   ["tagline","copyright","legal","privacy","top"].forEach((key,i)=>{const el=document.querySelector('[data-footer="'+key+'"]');if(el)el.textContent=footer[i]});
-  document.title=(type==="imprint"?c.imprint:c.privacy)+" — Torlac Solutions";
+  document.title=(type==="imprint"?c.imprint:c.privacy)+" | Torlac Solutions";
 }
-const saved=localStorage.getItem("torlac-solutions-language")||"en";
+const saved=document.documentElement.lang||"en";
 render(["sr","en","de"].includes(saved)?saved:"en");
 document.querySelectorAll("[data-legal-lang]").forEach(b=>b.addEventListener("click",()=>{localStorage.setItem("torlac-solutions-language",b.dataset.legalLang);render(b.dataset.legalLang)}));
 })();
+

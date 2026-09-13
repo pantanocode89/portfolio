@@ -1,0 +1,23 @@
+SEO izmene za Torlac Solutions
+
+Paket sadrži 31 novi ili izmenjeni fajl za repozitorijum pantanocode89/portfolio.
+Pripremljeno prema reviziji 379705f0cc5f8ed7894bd142a8f46f6d304ec559.
+
+Zadržani su raspored sekcija, slike, projekti i postojeće engleske adrese.
+Dodat je statički sadržaj na srpskom i nemačkom sa zasebnim adresama,
+usaglašenim naslovima, opisima, canonical/hreflang oznakama i mapom sajta.
+Postojeće SR/EN/DE kontrole imaju isti izgled i sada vode na jezičke verzije.
+Engleski služi međunarodnoj publici; kineski prevod nije dodat.
+
+Paket sadrži samo promene, a ne ceo sajt. Potrebno je dodati/zameniti ove
+fajlove u korenu postojećeg repozitorijuma, uz očuvanje svih ostalih fajlova,
+slika i skripti. Ako je repozitorijum u međuvremenu menjan, prvo pregledati razlike.
+
+Prošlo: provera svih 21 stranice, linkova, SEO oznaka, JSON-LD, mape sajta,
+JavaScript sintakse i ponovljivosti generisanja. Sekcije, identifikatori i
+putanje slika poređeni su sa originalom. Vizuelna provera u pregledaču nije
+izvršena jer pokretanje pregledača nije bilo dozvoljeno u ovom okruženju.
+
+GitHub upis je odbijen (403: Resource not accessible by integration).
+Izmene nisu objavljene. Za dalju objavu potreban je GitHub pristup za upis.
+Detalji održavanja nalaze se u SEO.md.

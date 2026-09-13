@@ -28,12 +28,6 @@
     document.querySelectorAll('.footer-contact a').forEach(el=>{const provider=el.href.startsWith('mailto:')?'E-mail':el.href.startsWith('viber:')?'Viber':'WhatsApp';attr(el,'aria-label',contact+' — '+provider);});
     const walker=document.createTreeWalker(document.querySelector('.legal-main')||document.createElement('div'),NodeFilter.SHOW_TEXT);
     while(walker.nextNode()){const n=walker.currentNode;if(/^(Austria \/ Österreich|Austria|Austrija|Österreich|Serbia|Srbija|Serbien)$/.test(n.textContent.trim())&&n.textContent!==c.country)n.textContent=c.country;}
-    if(document.body.classList.contains('case-page')){
-      const title=document.querySelector('h1')?.textContent;
-      if(title)document.title=title+' | Torlac Solutions';
-      const desc=document.querySelector('.case-hero .intro')?.textContent;
-      const meta=document.querySelector('meta[name="description"]');if(meta&&desc)attr(meta,'content',desc);
-    }
     ['og:title','twitter:title','og:description','twitter:description'].forEach(key=>{const el=document.querySelector(`[property="${key}"],[name="${key}"]`);if(el)attr(el,'content',key.endsWith('title')?document.title:document.querySelector('meta[name="description"]')?.content||'');});
   }
   let pending=false;
@@ -42,3 +36,4 @@
   new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
   apply();
 })();
+
