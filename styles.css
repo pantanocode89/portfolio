@@ -258,3 +258,4 @@ html{overflow-x:clip}.intro-active{overflow:hidden}.intro-sequence{min-width:0}.
 @media(hover:none) and (max-width:700px){
  .site-footer .footer-contact{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:12px!important;grid-template-columns:none!important}
 }
+.cx-btn-ghost{background:transparent!important;color:#0e1609!important;border:1.5px solid rgba(14,22,9,.4);margin-left:8px}

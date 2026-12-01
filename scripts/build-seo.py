@@ -14,7 +14,7 @@ from lxml import html, etree
 ROOT = Path(__file__).resolve().parent.parent
 LANGS = ('en', 'sr', 'de')
 DOMAIN = 'https://torlacsolutions.com/'
-PAGES = ('index', 'torlacworks', 'alpenchalets-flachau', 'flachauer-gutshof',
+PAGES = ('index', 'torlacworks', 'torlacworks-app', 'alpenchalets-flachau', 'flachauer-gutshof',
          'farm-workforce-revenue', 'hospitality-operations', 'impressum', 'datenschutz')
 HOME = {
  'en': ('Custom Web Development & Business Software | Torlac Solutions', 'Custom websites, e-commerce stores and business applications by Miloš Pantić. Explore software for hospitality, tourism and agriculture.'),
@@ -22,6 +22,10 @@ HOME = {
  'de': ('Webentwicklung & individuelle Software | Torlac Solutions', 'Individuelle Websites, Onlineshops und Geschäftsanwendungen von Miloš Pantić. Digitale Lösungen für Hotels, Tourismus und Landwirtschaft.')
 }
 CASES = {
+ 'torlacworks-app': {
+  'en': ('TorlacWorks for Contractors: Free 14-Day Trial', 'Try TorlacWorks free for 14 days: measurements, prices, Viber offers, payments and schedule for contractors, on your phone and offline.'),
+  'sr': ('TorlacWorks za majstore: 14 dana besplatno', 'Probajte TorlacWorks 14 dana besplatno: mere, cene, ponude na Viber, uplate i raspored radova za majstore, na telefonu i bez interneta.'),
+  'de': ('TorlacWorks für Handwerker: 14 Tage kostenlos', 'TorlacWorks 14 Tage kostenlos testen: Aufmaß, Preise, Angebote per Viber, Zahlungen und Zeitplan für Handwerker, am Handy und offline.')},
  'torlacworks': {
   'en': ('TorlacWorks: App for Contractors', 'TorlacWorks is a mobile app for contractors: clients, measurements, prices, PDF offers, payments and schedule, working even offline.'),
   'sr': ('TorlacWorks: Aplikacija za majstore', 'TorlacWorks je mobilna aplikacija za majstore: mušterije, mere, cene, PDF ponude, uplate i raspored, radi i bez interneta.'),
