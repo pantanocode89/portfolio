@@ -242,3 +242,19 @@ html{overflow-x:clip}.intro-active{overflow:hidden}.intro-sequence{min-width:0}.
 .cx-shot img{display:block;width:100%;height:auto}
 .cx-bar{display:flex;gap:6px;align-items:center;height:30px;padding:0 12px;background:#1a1d1a;border-bottom:1px solid rgba(255,255,255,.08)}
 .cx-bar i{width:9px;height:9px;border-radius:50%;background:#ef6b5b}.cx-bar i:nth-child(2){background:#f2c14e}.cx-bar i:nth-child(3){background:#5ec26a}
+/* contact details on hover / focus; always visible on touch screens */
+[data-tip]{position:relative}
+@media(hover:hover){
+ [data-tip]:after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 10px);z-index:20;padding:8px 12px;border-radius:10px;background:#0e110e;border:1px solid rgba(185,239,106,.45);color:#f4f3ee;font:600 14px/1.2 Inter,"Segoe UI",Arial,sans-serif;letter-spacing:0;text-transform:none;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.45);opacity:0;pointer-events:none;transform:translate(-50%,6px);transition:opacity .2s,transform .2s}
+ [data-tip]:hover:after,[data-tip]:focus-visible:after{opacity:1;transform:translate(-50%,0)}
+ .footer-contact [data-tip]:last-child:after{left:auto;right:0;transform:translate(0,6px)}
+ .footer-contact [data-tip]:last-child:hover:after,.footer-contact [data-tip]:last-child:focus-visible:after{transform:none}
+}
+@media(hover:none){
+ .x-contact-actions .x-btn[data-tip]{flex-wrap:wrap;row-gap:2px;white-space:normal;min-height:58px;padding-block:9px}
+ .x-contact-actions [data-tip]:after{content:attr(data-tip);flex-basis:100%;text-align:center;font-size:14px;font-weight:600;opacity:.8;overflow-wrap:anywhere}
+ .footer-contact [data-tip]:after{content:attr(data-tip);color:#b4b9b2;font-size:13px;overflow-wrap:anywhere}
+}
+@media(hover:none) and (max-width:700px){
+ .site-footer .footer-contact{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:12px!important;grid-template-columns:none!important}
+}
