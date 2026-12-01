@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../public/logo/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forma · Personalni trening, Niš</title>
+<meta name="description" content="Personalni trening u Nišu: individualni program, trening snage i plan ishrane. Prvi uvodni trening je besplatan.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#132b20;--deep:#0d2018;--card:#1a3628;--ink:#f7f3e9;--muted:#b7c4b9;--line:#ffffff26;--a:#d5ff64}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,Arial,sans-serif}
+a{color:inherit}.w{max-width:1140px;margin:auto;padding:0 24px}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;margin:0;line-height:.95;letter-spacing:.005em}
+.ey{color:var(--a);font-size:12px;letter-spacing:.2em;font-weight:800;text-transform:uppercase;margin:0 0 14px}
+.btn{background:var(--a);color:var(--bg);padding:16px 24px;display:inline-block;text-decoration:none;font:800 15px Manrope,sans-serif;border:0;cursor:pointer;transition:.2s}
+.btn:hover{background:#fff}.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn.ghost:hover{color:var(--a);box-shadow:inset 0 0 0 2px var(--a)}
+header{position:absolute;z-index:10;inset:0 0 auto}
+nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0;gap:20px}
+.logo{font:400 28px Anton,sans-serif;text-decoration:none;letter-spacing:.08em}.logo span{color:var(--a)}
+.links{display:flex;gap:28px;font-weight:700;font-size:14px}.links a{text-decoration:none}.links a:hover{color:var(--a)}
+.hero{min-height:760px;display:flex;align-items:end;background:linear-gradient(90deg,#132b20 8%,#132b20d0 42%,#132b2000 75%),linear-gradient(0deg,#132b20,#132b2000 25%),url('assets/fitness-hero.webp') center/cover}
+.hero .w{width:100%;padding-bottom:90px}
+h1{font-size:clamp(64px,10vw,150px);max-width:720px;margin:0 0 24px}h1 span{color:var(--a)}
+.lead{font-size:19px;max-width:450px;color:#dfe6dc;margin:0 0 32px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.note{margin-top:22px;font-size:14px;color:var(--muted)}
+.strip{background:var(--a);color:var(--bg);padding:22px 0;overflow:hidden}
+.strip .w{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font:400 22px Anton,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+section{padding:100px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px;flex-wrap:wrap}
+.head h2{font-size:clamp(42px,6vw,76px);max-width:640px}.head p{max-width:380px;color:var(--muted);margin:0}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about h2{font-size:clamp(42px,6vw,72px);margin-bottom:24px}.about p{color:var(--muted)}
+.creds{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.creds div{background:var(--bg);padding:26px}.creds b{display:block;font:400 48px Anton,sans-serif;color:var(--a);line-height:1}.creds span{font-size:14px;color:var(--muted)}
+.dk{background:var(--deep)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan{border:1px solid var(--line);padding:32px;display:flex;flex-direction:column;background:var(--bg)}
+.plan.hi{border:2px solid var(--a)}
+.plan .lbl{font-size:12px;font-weight:800;letter-spacing:.15em;color:var(--a)}
+.plan h3{font-size:42px;margin:22px 0 10px}.plan p{color:var(--muted);margin:0 0 20px}
+.plan ul{list-style:none;padding:0;margin:0 0 28px}.plan li{padding:8px 0;border-top:1px solid var(--line);font-size:15px}.plan li:before{content:"→ ";color:var(--a);font-weight:800}
+.plan .amt{margin-top:auto;font:400 40px Anton,sans-serif}.plan .amt small{font:500 14px Manrope,sans-serif;color:var(--muted)}
+.plan .btn{margin-top:18px;text-align:center}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.step{border-top:3px solid var(--a);padding-top:24px}.step b{font:400 18px Anton,sans-serif;color:var(--a)}.step h3{font-size:32px;margin:12px 0 10px}.step p{color:var(--muted);margin:0}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.res{background:var(--card);padding:30px}.res .big{font:400 54px Anton,sans-serif;color:var(--a);line-height:1}.res .what{font-weight:800;margin:6px 0 16px}.res p{color:#dfe6dc;margin:0 0 16px;font-size:15px}.res cite{font-style:normal;color:var(--muted);font-size:13px}
+.faq details{border-top:1px solid var(--line);padding:22px 0}.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-size:19px;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:20px}.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--a);font-size:26px;line-height:1}.faq details[open] summary:after{content:"–"}
+.faq p{color:var(--muted);margin:14px 0 0;max-width:760px}
+.book{background:var(--a);color:var(--bg)}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.book h2{font-size:clamp(46px,7vw,88px);margin-bottom:20px}.book .ey{color:var(--bg)}.book p{font-weight:500}
+form{display:grid;gap:12px}
+input,select,textarea{background:#fff;border:2px solid var(--bg);color:var(--bg);padding:14px;font:15px Manrope,sans-serif;width:100%}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--bg)}
+.book .btn{background:var(--bg);color:var(--a)}.book .btn:hover{background:#000}
+.ok{font-weight:800;min-height:24px;margin:0}
+footer{padding:40px 0;color:var(--muted);font-size:14px}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.demo{position:fixed;left:16px;bottom:16px;z-index:40;background:#000;color:#fff;font:700 12px Manrope,sans-serif;padding:9px 14px;border-radius:30px;text-decoration:none;opacity:.85}
+@media(max-width:900px){.links{display:none}.about,.bgrid{grid-template-columns:1fr}.plans,.steps,.results{grid-template-columns:1fr}.hero{background:linear-gradient(0deg,#132b20 30%,#132b20aa),url('assets/fitness-hero.webp') center/cover}}
+@media(max-width:560px){.hero{min-height:700px}section{padding:76px 0}.strip .w{font-size:17px}}
+/* Looser, more legible display type */
+body{letter-spacing:.008em}h1,h2,h3{letter-spacing:.025em;line-height:1.03}h1{letter-spacing:.012em;line-height:1.02}.logo{letter-spacing:.12em}.ey{letter-spacing:.15em}.lead{line-height:1.65}.strip .w{letter-spacing:.05em}
+</style>
+</head>
+<body>
+<header><div class="w"><nav>
+  <a class="logo" href="#">FORMA<span>.</span></a>
+  <div class="links"><a href="#o-meni">O meni</a><a href="#programi">Programi</a><a href="#rezultati">Rezultati</a><a href="#pitanja">Pitanja</a></div>
+  <a class="btn" href="#prijava" style="padding:11px 16px;font-size:13px">Besplatan trening</a>
+</nav></div></header>
+
+<main>
+<section class="hero"><div class="w">
+  <p class="ey">Personalni trening · Niš</p>
+  <h1>Jače telo. <span>Lakši</span> dan.</h1>
+  <p class="lead">Trening napravljen za tvoje telo, tvoj raspored i tvoj cilj. Bez generičkih planova i bez dijeta koje traju dve nedelje.</p>
+  <div class="cta"><a class="btn" href="#prijava">Zakaži besplatan uvodni trening</a><a class="btn ghost" href="#programi">Programi i cene</a></div>
+  <p class="note">Uvodni trening traje 60 minuta i uključuje procenu pokreta i razgovor o ciljevima.</p>
+</div></section>
+
+<div class="strip"><div class="w"><span>Trening snage</span><span>Mršavljenje</span><span>Oporavak posle povrede</span><span>Plan ishrane</span></div></div>
+
+<section id="o-meni"><div class="w about">
+  <div><p class="ey">Trener</p><h2>Ja sam Luka. Treniram ljude, ne samo mišiće.</h2>
+    <p>Diplomirani sam profesor fizičkog vaspitanja i licencirani trener snage i kondicije. Deset godina radim sa ljudima koji nemaju vremena za teretanu: sa roditeljima, ljudima koji rade od 9 do 5 i ljudima koji se vraćaju posle povrede.</p>
+    <p>Moj posao je da trening uklopim u tvoj život, a ne obrnuto. Svaki program počinje procenom, a napredak merimo na svake 4 nedelje.</p></div>
+  <div class="creds"><div><b>10</b><span>godina iskustva</span></div><div><b>350+</b><span>klijenata</span></div><div><b>NSCA</b><span>sertifikat CSCS</span></div><div><b>92%</b><span>klijenata ostaje duže od 6 meseci</span></div></div>
+</div></section>
+
+<section class="dk" id="programi"><div class="w">
+  <div class="head"><div><p class="ey">Programi</p><h2>Izaberi kako želiš da radimo.</h2></div><p>Svi programi uključuju početnu procenu, praćenje napretka i podršku putem poruka.</p></div>
+  <div class="plans">
+    <article class="plan"><span class="lbl">ONLINE</span><h3>Plan</h3><p>Treniraš sam, ali nikad bez plana i povratne informacije.</p>
+      <ul><li>Program kroz aplikaciju</li><li>Video analiza tehnike</li><li>Nedeljni pregled napretka</li></ul>
+      <div class="amt">6.900 <small>RSD / mesec</small></div><a class="btn ghost" href="#prijava">Izaberi</a></article>
+    <article class="plan hi"><span class="lbl">NAJTRAŽENIJE</span><h3>1 na 1</h3><p>Personalni trening uživo, uz punu pažnju na svakom ponavljanju.</p>
+      <ul><li>8 treninga mesečno, 60 min</li><li>Individualni program snage</li><li>Smernice za ishranu</li><li>Merenje na 4 nedelje</li></ul>
+      <div class="amt">24.000 <small>RSD / mesec</small></div><a class="btn" href="#prijava">Izaberi</a></article>
+    <article class="plan"><span class="lbl">PAR / DUO</span><h3>U dvoje</h3><p>Trening sa partnerom ili prijateljem. Motivacija je duplo veća, a cena po osobi manja.</p>
+      <ul><li>8 treninga mesečno</li><li>Zajednički i odvojeni ciljevi</li><li>Program za kućne dane</li></ul>
+      <div class="amt">16.000 <small>RSD / osoba</small></div><a class="btn ghost" href="#prijava">Izaberi</a></article>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="head"><div><p class="ey">Kako počinjemo</p><h2>Tri koraka do prvog pravog napretka.</h2></div></div>
+  <div class="steps">
+    <div class="step"><b>KORAK 01</b><h3>Upoznavanje</h3><p>Besplatan uvodni trening. Razgovaramo o ciljevima, iskustvu i eventualnim povredama.</p></div>
+    <div class="step"><b>KORAK 02</b><h3>Procena</h3><p>Testiramo pokretljivost, snagu i držanje. Na osnovu rezultata pravim plan samo za tebe.</p></div>
+    <div class="step"><b>KORAK 03</b><h3>Napredak</h3><p>Treniramo, merimo i prilagođavamo plan. Rezultate vidiš na papiru, a ne samo u ogledalu.</p></div>
+  </div>
+</div></section>
+
+<section class="dk" id="rezultati"><div class="w">
+  <div class="head"><div><p class="ey">Rezultati</p><h2>Stvarni ljudi. Stvarni brojevi.</h2></div></div>
+  <div class="results">
+    <div class="res"><div class="big">−14 kg</div><div class="what">za 5 meseci</div><p>„Nisam gladovala nijedan dan. Prvi put sam izgubila kilograme i nisu se vratili.“</p><cite>Ana, 34 · računovođa</cite></div>
+    <div class="res"><div class="big">120 kg</div><div class="what">čučanj, sa 60 kg na početku</div><p>„Luka mi je ispravio tehniku od nule. Više me ne boli donji deo leđa.“</p><cite>Marko, 29 · programer</cite></div>
+    <div class="res"><div class="big">0</div><div class="what">dana bola u kolenu</div><p>„Posle operacije ligamenta mislio sam da je trčanje završeno. Sada trčim polumaraton.“</p><cite>Dejan, 41 · preduzetnik</cite></div>
+  </div>
+</div></section>
+
+<section class="faq" id="pitanja"><div class="w">
+  <div class="head"><div><p class="ey">Česta pitanja</p><h2>Ako se pitaš…</h2></div></div>
+  <details open><summary>Nikad nisam trenirao/la. Da li je ovo za mene?</summary><p>Upravo jeste. Većina klijenata počinje od nule. Tempo i opterećenje biramo prema tvom nivou, nikad prema tuđem.</p></details>
+  <details><summary>Gde se održavaju treninzi?</summary><p>U privatnom studiju u centru Niša (Obrenovićeva 42), bez gužve i bez čekanja na sprave.</p></details>
+  <details><summary>Šta ako propustim trening?</summary><p>Termin otkazan najmanje 24 sata ranije prebacujemo bez naknade.</p></details>
+  <details><summary>Da li dobijam plan ishrane?</summary><p>U programu 1 na 1 dobijaš smernice i praćenje ishrane. Za detaljan jelovnik sarađujem sa nutricionistom.</p></details>
+</div></section>
+
+<section class="book" id="prijava"><div class="w bgrid">
+  <div><p class="ey">Prvi korak</p><h2>Zakaži besplatan trening.</h2><p>Ostavi kontakt i javiću ti se u toku dana da dogovorimo termin. Bez obaveza i bez prodajnog pritiska.</p><p><b>Telefon:</b> +381 64 222 9090<br><b>Instagram:</b> @forma.nis</p></div>
+  <form id="f">
+    <input required placeholder="Ime i prezime" aria-label="Ime i prezime">
+    <input type="tel" required placeholder="Broj telefona" aria-label="Broj telefona">
+    <select aria-label="Cilj"><option>Moj cilj je…</option><option>Mršavljenje</option><option>Snaga i mišićna masa</option><option>Bolje držanje i manje bolova</option><option>Opšta kondicija</option></select>
+    <textarea rows="3" placeholder="Nešto što treba da znam? (povrede, iskustvo, raspored)" aria-label="Napomena"></textarea>
+    <button class="btn">Pošalji prijavu</button>
+    <p class="ok" id="ok"></p>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="w"><span>© 2026 Forma Personal Training · Niš</span><span>Demo koncept sajta. Osobe, rezultati i kontakti su izmišljeni.</span></div></footer>
+<a class="demo" href="../../index-sr.html#demos">← Svi demo sajtovi</a>
+<script>document.getElementById('f').onsubmit=e=>{e.preventDefault();e.target.reset();document.getElementById('ok').textContent='Prijava je poslata! Javljam se danas.'}</script>
+</body>
+</html>

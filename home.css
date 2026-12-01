@@ -268,3 +268,18 @@ html:has(.x-home){overflow-x:clip}
  .x-svc-grid article{padding:22px 20px}
  .x-svc-grid span{margin-bottom:10px}
 }
+/* concept sites: 8 cards */
+.x-grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.x-demo-shot .x-demo-screen{padding:0;background:#111}
+.x-demo-shot .x-demo-screen img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.x-demo-shot:hover .x-demo-screen img{transform:scale(1.05)}
+.x-grid4 .x-demo-screen{height:220px}
+.x-grid4 .x-dk-title{font-size:38px;bottom:60px}.x-grid4 .x-dk-sun{width:120px}
+.x-grid4 .x-do-title{font-size:74px}.x-grid4 .x-do-sub{margin-top:40px}
+.x-grid4 .x-ds-title{font-size:42px;bottom:56px}
+.x-grid4 .x-demo-copy small{font-size:14px}
+@media(max-width:1080px){.x-grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.x-grid4{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-right:-16px;padding-right:16px}.x-grid4>a{scroll-snap-align:start}.x-grid4 .x-demo:hover{transform:none}}
+.x-hero:before{content:none!important;display:none}
+.x-hero h1{font-size:clamp(44px,6vw,84px)}
+#demos,#projects,#services,#about,#contact,#process{scroll-margin-top:96px}
