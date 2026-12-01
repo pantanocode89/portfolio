@@ -33,7 +33,7 @@ for page in config.PAGES:
             href=urlsplit(el.get('href'))
             if not href.scheme and href.path.endswith('.html'):
                 assert (ROOT/href.path.removeprefix('./')).exists(), (file,href.path)
-                if not el.get('data-site-lang'):
+                if not el.get('data-site-lang') and not href.path.startswith('./demos/'):
                     assert href.path.endswith(('-'+lang if lang!='en' else '')+'.html'), (file,href.path)
         for el in doc.xpath('//script[@type="application/ld+json"]'):
             graph=json.loads(el.text)
@@ -43,9 +43,9 @@ for page in config.PAGES:
                     assert node['name']==title and node['description']==desc and node['inLanguage']==lang, file
         if page=='index':
             assert len(doc.xpath('//section'))==7, file
-            assert len(doc.xpath('//*[contains(@class,"capability-grid")]/article'))==12, file
+            assert len(doc.xpath('//*[contains(@class,"x-svc-grid")]/article'))==6, file
         assert not doc.xpath('//meta[@name="keywords"]'), file
 sitemap=etree.parse(str(ROOT/'sitemap.xml'))
 locations=sitemap.xpath('//*[local-name()="loc"]/text()')
 assert set(locations)=={config.url(p,l) for p in config.PAGES for l in config.LANGS}
-print('PASS: 21 pages; unique metadata, JSON-LD, reciprocal hreflang, internal links, language controls and sitemap.')
+print(f'PASS: {len(config.PAGES)*len(config.LANGS)} pages; unique metadata, JSON-LD, reciprocal hreflang, internal links, language controls and sitemap.')

@@ -487,7 +487,7 @@ if (intro && intro.isConnected) {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     window.setTimeout(finishIntro, window.matchMedia("(max-width: 680px)").matches ? 800 : 1800);
   } else {
-    const startIntroTimer = () => window.setTimeout(finishIntro, window.matchMedia("(max-width: 680px)").matches ? 3300 : 4300);
+    const startIntroTimer = () => window.setTimeout(finishIntro, document.body.classList.contains("x-home") ? 2000 : (window.matchMedia("(max-width: 680px)").matches ? 3300 : 4300));
     if (document.readyState === "complete") startIntroTimer();
     else window.addEventListener("load", startIntroTimer, { once: true });
     intro.addEventListener("click", finishIntro);

@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kod Zore – sobe u Sokobanji</title>
+<meta name="description" content="Porodični pansion u Sokobanji. Sobe, doručak i mir. Izračunajte cenu i pošaljite upit.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../public/logo/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f1ebdd">
+<style>
+:root{--paper:#f1ebdd;--ink:#1d2a22;--forest:#24402f;--rust:#a3401f;--sand:#e4d6b8;--mute:#6c7468;--line:#1d2a2224}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+body.lock{overflow:hidden}
+a{color:inherit}
+.serif{font-family:Georgia,"Times New Roman",serif}
+.lab{font:700 12px system-ui;letter-spacing:.2em;text-transform:uppercase;color:var(--rust)}
+.w{max-width:1100px;margin:0 auto;padding:0 22px}
+
+/* intro */
+.intro{position:fixed;inset:0;z-index:100;background:var(--forest);display:grid;place-items:center;transition:transform .9s cubic-bezier(.77,0,.18,1) .4s}
+.intro svg{width:120px;overflow:visible}
+.intro .sun{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{transform:translateY(70px)}}
+.loaded .intro{transform:translateY(-100%)}
+
+header{position:fixed;inset:0 0 auto 0;z-index:40;transition:background .3s,box-shadow .3s}
+header.s{background:#f1ebddee;box-shadow:0 1px 0 var(--line)}
+header .w{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px}
+.logo{font:italic 700 24px Georgia,serif;text-decoration:none}
+.hb{display:flex;gap:10px;align-items:center}
+.pill{font:700 14px system-ui;background:var(--ink);color:var(--paper);border:0;border-radius:99px;padding:0 20px;min-height:46px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;transition:background .25s,transform .25s}
+.pill:hover{background:var(--rust);transform:scale(1.04)}
+.pill.o{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.pill.o:hover{background:var(--ink);color:var(--paper)}
+
+.nav{position:fixed;inset:0;z-index:60;background:var(--forest);color:var(--paper);display:flex;flex-direction:column;justify-content:center;padding:0 8vw;clip-path:circle(0% at calc(100% - 50px) 34px);transition:clip-path .75s cubic-bezier(.77,0,.18,1);visibility:hidden}
+.nav.open{clip-path:circle(150% at calc(100% - 50px) 34px);visibility:visible}
+.nav a{font:italic 400 clamp(42px,9vw,92px)/1.12 Georgia,serif;text-decoration:none;display:block;transition:padding .3s,color .3s}
+.nav a:hover{padding-left:16px;color:#e8b86a}
+.nav .x{position:absolute;top:14px;right:22px;background:none;border:0;color:var(--paper);font:700 13px system-ui;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;min-height:46px}
+
+/* hero */
+.hero{position:relative;min-height:100svh;overflow:hidden;background:#1f3b2d;display:flex;align-items:flex-end;color:#f1ebdd}
+.hero .ph{position:absolute;inset:-8% 0 -8% 0;background-size:cover;background-position:center;will-change:transform}
+.hero .in{position:relative;z-index:3;padding-top:120px;padding-bottom:70px;width:100%}
+.hero h1{font:italic 400 clamp(60px,14vw,180px)/.94 Georgia,serif;letter-spacing:-.03em;color:#f1ebdd}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.12em}
+.hero h1 .ln span{display:block;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.loaded .hero h1 .ln span{transform:none}
+.loaded .hero h1 .ln:nth-child(2) span{transition-delay:.12s}
+.hero p{max-width:24em;margin:18px 0 26px;font-size:19px}
+.hero .row{display:flex;gap:10px;flex-wrap:wrap}
+.hero .pill:not(.o){background:var(--rust);color:#fff}.hero .pill.o{color:#f1ebdd;border-color:#f1ebddaa}
+.hero .pill.o:hover{background:#f1ebdd;color:var(--ink)}
+header:not(.s) .logo{color:#f1ebdd}
+header:not(.s) .pill{background:var(--rust);color:#fff}
+header:not(.s) .pill.o{background:none;color:#f1ebdd;border-color:#f1ebddaa}
+
+.ticker{background:var(--forest);color:var(--paper);overflow:hidden;white-space:nowrap;padding:14px 0;font:italic 400 24px Georgia,serif}
+.ticker div{display:inline-block;animation:tk 30s linear infinite}
+@keyframes tk{to{transform:translateX(-50%)}}
+
+section{padding:96px 0;position:relative}
+h2{font:italic 400 clamp(42px,8vw,92px)/.98 Georgia,serif;letter-spacing:-.02em;margin:12px 0 26px;color:var(--forest)}
+.lead{max-width:34em;color:var(--mute);font-size:18px}
+
+/* sobe horizontalno */
+.rooms{background:var(--sand)}
+.hs{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 22px 30px;margin:0 -22px;scrollbar-width:none;cursor:grab}
+.hs::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(78vw,380px);scroll-snap-align:start;background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s}
+.card:hover{transform:translateY(-8px);box-shadow:8px 8px 0 var(--ink)}
+.card .pic{position:relative;height:240px;overflow:hidden;border-bottom:1.5px solid var(--ink);background:#c9d3c1}.card .pic svg{position:absolute;inset:0;width:100%;height:100%}.card .pic img{position:relative;width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s}
+.card:hover .pic img{transform:scale(1.07)}
+.card .b{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font:italic 400 34px/1 Georgia,serif;color:var(--forest)}
+.card p{color:var(--mute);font-size:15px}
+.card .f{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px dashed var(--line)}
+.card .f b{font:italic 400 32px Georgia,serif;color:var(--rust)}
+.card .f small{display:block;font:12px system-ui;color:var(--mute)}
+.hint{font:600 13px system-ui;color:var(--mute);margin-top:6px}
+
+/* dan */
+.tl div{display:grid;grid-template-columns:90px 1fr;gap:14px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.tl b{font:italic 400 34px Georgia,serif;color:var(--rust)}
+.tl span{font-size:20px}
+.list a,.list div{display:flex;justify-content:space-between;gap:14px;padding:22px 0;border-bottom:1px solid var(--line);font:italic 400 clamp(26px,4.5vw,44px)/1.1 Georgia,serif;transition:padding .3s}
+.list div:hover{padding-left:14px;color:var(--rust)}
+.list small{font:15px system-ui;color:var(--mute);max-width:16em;text-align:right;align-self:center}
+
+.dark{background:var(--forest);color:var(--paper)}
+.dark h2{color:var(--paper)}
+.dark .lab{color:#e8b86a}
+.q{font:italic 400 clamp(26px,4.4vw,44px)/1.25 Georgia,serif;max-width:24em;margin-bottom:26px}
+.q small{display:block;font:14px system-ui;opacity:.7;margin-top:8px}
+
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:20px 0;font:italic 400 26px Georgia,serif;display:flex;justify-content:space-between;gap:12px;min-height:60px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:300 30px system-ui;color:var(--rust);transition:transform .3s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{padding:0 0 20px;color:var(--mute)}
+footer{background:var(--ink);color:#d8d2c0;padding:56px 0 120px;font-size:14px}
+footer b{font:italic 400 40px Georgia,serif;color:var(--paper);display:block;margin-bottom:8px}
+footer a{color:#fff}
+
+/* sticky + sheet */
+.fix{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.fix .pill{background:var(--rust);min-height:58px;padding:0 32px;font-size:16px;box-shadow:0 14px 40px #0004}
+.fix.hide{transform:translate(-50%,170%)}
+.sheet{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;background:#0008;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.sheet.open{opacity:1;visibility:visible}
+.panel{background:var(--paper);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:24px 22px calc(24px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .55s cubic-bezier(.2,.7,.2,1);max-height:94svh;overflow:auto}
+.sheet.open .panel{transform:none}
+@media(min-width:700px){.sheet{align-items:center}.panel{border-radius:24px}}
+.panel .hd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.panel h3{font:italic 400 38px Georgia,serif;color:var(--forest);line-height:1}
+.panel .close{background:none;border:0;font-size:32px;line-height:1;cursor:pointer;min-width:46px;min-height:46px;color:var(--ink)}
+label{display:grid;gap:6px;font:700 12px system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-top:14px;min-width:0}
+input,select{font:17px system-ui;letter-spacing:0;text-transform:none;color:var(--ink);width:100%;min-width:0;min-height:52px;padding:0 14px;border:1.5px solid var(--ink);border-radius:8px;background:#fff9ee}
+input:focus,select:focus{outline:3px solid #e8b86a88}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.tot{margin:20px 0 14px;padding:16px;border:1.5px dashed var(--ink);border-radius:10px;font-size:15px;color:var(--mute)}
+.tot b{display:block;font:italic 400 40px Georgia,serif;color:var(--rust);line-height:1.1}
+.panel .pill{width:100%;justify-content:center;min-height:58px;font-size:16px;background:var(--forest)}
+.panel .pill:hover{background:var(--rust)}
+.err{color:#a3281a;font:700 14px system-ui;min-height:20px;margin-top:8px}
+.panel small{display:block;margin-top:10px;font:13px system-ui;color:var(--mute)}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.intro{display:none}.hero h1 .ln span{transform:none}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="intro" aria-hidden="true"><svg viewBox="0 0 120 80"><circle class="sun" cx="60" cy="48" r="26" fill="#e29a4e"/><path d="M0 62 Q30 40 60 56 T120 50 V80 H0Z" fill="#f1ebdd"/></svg></div>
+
+<header id="hd"><div class="w">
+  <a class="logo" href="#top">Kod Zore</a>
+  <div class="hb"><a class="pill" href="#" data-book>Proveri cenu</a><button class="pill o" id="bg" aria-expanded="false" aria-controls="nav">Meni</button></div>
+</div></header>
+<div class="nav" id="nav" role="dialog" aria-label="Navigacija">
+  <button class="x" id="nx">Zatvori</button>
+  <a href="#sobe">Sobe</a><a href="#dan">Kako je kod nas</a><a href="#okolina">Okolina</a><a href="#pitanja">Pitanja</a><a href="#" data-book>Upit</a>
+</div>
+
+<div class="hero" id="top">
+  <div class="ph" id="ph" data-s=".25" role="img" aria-label="Pogled kroz prozor na planine" style="background-image:linear-gradient(180deg,#0f1f17cc 0%,#0f1f1766 45%,#0f1f17dd 100%),url('https://images.unsplash.com/photo-1700004060577-aabc3618ae2f?auto=format&fit=crop&q=70&w=1800')"></div>
+  <div class="w in">
+    <h1 aria-label="Kod Zore, Sokobanja"><span class="ln"><span>Kod Zore,</span></span><span class="ln"><span>Sokobanja</span></span></h1>
+    <p>Šest soba, doručak koji se pamti i tišina koju grad više nema.</p>
+    <div class="row"><a class="pill" href="#" data-book>Proveri cenu</a><a class="pill o" href="#sobe">Pogledaj sobe</a></div>
+  </div>
+</div>
+<div class="ticker" aria-hidden="true"><div>Doručak uključen ✺ Besplatan parking ✺ Wi-Fi ✺ Ljubimci dobrodošli ✺ Terasa i bašta ✺ Doručak uključen ✺ Besplatan parking ✺ Wi-Fi ✺ Ljubimci dobrodošli ✺ Terasa i bašta ✺ </div></div>
+
+<section class="rooms" id="sobe"><div class="w">
+  <span class="lab rv">Smeštaj</span>
+  <h2 class="rv">Sobe i apartmani</h2>
+  <p class="lead rv">Cena je po osobi po noći, doručak je uključen. Prevucite levo-desno.</p>
+  <div class="hs" id="hs"></div>
+  <div class="hint">← prevucite →</div>
+</div></section>
+
+<section id="dan"><div class="w">
+  <span class="lab rv">Kako je kod nas</span>
+  <h2 class="rv">Jedan dan na Ozrenu</h2>
+  <div class="tl">
+    <div class="rv"><b>7:30</b><span>Kafa i topao hleb iz pekare preko puta.</span></div>
+    <div class="rv"><b>8:30</b><span>Doručak: jaja, sir, kajmak, domaći džem i pita.</span></div>
+    <div class="rv"><b>11:00</b><span>Odjava, a ako idete kasnije, samo recite.</span></div>
+    <div class="rv"><b>14:00</b><span>Prijava, a ranije ako je soba slobodna.</span></div>
+    <div class="rv"><b>Uveče</b><span>Terasa, tišina i zvezde. Ostalo je vaš posao.</span></div>
+  </div>
+</div></section>
+
+<section class="dark" id="okolina"><div class="w">
+  <span class="lab rv">Okolina</span>
+  <h2 class="rv">Šta se radi u Sokobanji</h2>
+  <div class="list" style="color:var(--paper)">
+    <div class="rv" style="border-color:#f1ebdd30">Banjski park<small>jutarnja šetnja i voda sa izvora</small></div>
+    <div class="rv" style="border-color:#f1ebdd30">Ozren<small>staze za pešačenje, ponesite jaknu</small></div>
+    <div class="rv" style="border-color:#f1ebdd30">Sokograd<small>stara tvrđava, pogled na grad</small></div>
+    <div class="rv" style="border-color:#f1ebdd30">Bazeni<small>za kišne dane</small></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <span class="lab rv">Gosti</span>
+  <h2 class="rv">Vraćaju se</h2>
+  <p class="q rv">„Tiho, čisto i doručak kao kod bake. Vraćamo se sledeće leto.“<small>Primer recenzije, porodica iz Beograda</small></p>
+  <p class="q rv">„Zora nam je nacrtala mapu staza na Ozrenu. To nam je bio najbolji deo odmora.“<small>Primer recenzije, par iz Niša</small></p>
+</div></section>
+
+<section id="pitanja" style="padding-top:0"><div class="w">
+  <span class="lab rv">Pitanja</span>
+  <h2 class="rv">Često pitaju</h2>
+  <details class="rv"><summary>Da li primate kućne ljubimce?</summary><p>Da, uz dogovor unapred. Samo recite kakav je pas.</p></details>
+  <details class="rv"><summary>Ima li parkinga?</summary><p>Ima, u dvorištu, besplatno.</p></details>
+  <details class="rv"><summary>Kako se plaća?</summary><p>Gotovinom po dolasku. Za duži boravak dogovaramo mali avans.</p></details>
+  <details class="rv"><summary>Može li ranija prijava?</summary><p>Ako je soba slobodna, može. Javite okvirno vreme dolaska.</p></details>
+</div></section>
+
+<footer id="kontakt"><div class="w">
+  <b>Kod Zore</b>Sokobanja · <a href="tel:+381600000000">060 000 0000</a> · svakog dana 8–21h<br><br>
+  Concept projekat, izradio <a href="https://torlacsolutions.com">Torlac Solutions</a>. Ime, kontakt i recenzije su ilustrativni.<br>Fotografije: Unsplash (Wes Hicks, Benjamin Hershey, Kirsten Miles, Giorgio Trovato).
+</div></footer>
+
+<div class="fix" id="fx"><a class="pill" href="#" data-book>Proveri cenu i pošalji upit</a></div>
+
+<div class="sheet" id="sh" role="dialog" aria-modal="true" aria-label="Upit za smeštaj">
+  <div class="panel">
+    <div class="hd"><h3>Upit za smeštaj</h3><button class="close" id="sx" aria-label="Zatvori">×</button></div>
+    <small style="margin:0 0 4px">Poruka stiže direktno na WhatsApp domaćici.</small>
+    <form id="f">
+      <label>Soba<select id="room"></select></label>
+      <div class="g2"><label>Dolazak<input type="date" id="in" required></label><label>Odlazak<input type="date" id="out" required></label></div>
+      <div class="g2"><label>Broj osoba<input type="number" id="n" min="1" max="6" value="2" inputmode="numeric"></label><label>Vaše ime<input id="name" required autocomplete="name"></label></div>
+      <div class="tot" aria-live="polite"><span id="td">Izaberite datume</span><b id="tt"></b></div>
+      <button class="pill" type="submit">Pošalji upit na WhatsApp</button>
+      <div class="err" id="er" role="alert"></div>
+      <small>Ovo je upit, a ne rezervacija. Važi kad se potvrdimo porukom.</small>
+    </form>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('sr-Latn-RS');
+setTimeout(()=>document.body.classList.add('loaded'),1200);
+
+/* sobe */
+const R=[
+ {n:'Dvokrevetna soba',img:'assets/pansion-double-room.png',p:1800,t:'Do 2 osobe',d:'Balkon prema bašti, kupatilo, klima i TV.',c:['#d9e3cf','#8fae92','#24402f']},
+ {n:'Porodični apartman',img:'assets/pansion-family-apartment.png',p:2200,t:'Do 4 osobe',d:'Dve spavaće sobe, mala kuhinja i terasa.',c:['#f2dcae','#e0a35a','#8a4a1f']},
+ {n:'Studio gore',img:'assets/pansion-attic-studio.png',p:2500,t:'Do 2 osobe',d:'Pod krovom, sa velikim prozorom. Najtiša soba.',c:['#d6e0ea','#8fa9c2','#33506b']}
+];
+const sc=c=>`<svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice"><rect width="400" height="230" fill="${c[0]}"/><circle cx="310" cy="64" r="28" fill="#fff" opacity=".85"/><path d="M0 150 L90 92 L170 142 L250 84 L400 160 V230 H0Z" fill="${c[1]}"/><path d="M0 190 L120 140 L220 184 L320 130 L400 178 V230 H0Z" fill="${c[2]}"/><rect x="118" y="164" width="164" height="66" rx="8" fill="#f1ebdd"/><rect x="130" y="148" width="62" height="28" rx="8" fill="#fff"/><rect x="208" y="148" width="62" height="28" rx="8" fill="#fff"/></svg>`;
+$('hs').innerHTML=R.map((r,i)=>`<article class="card rv"><div class="pic">${sc(r.c)}<img src="${r.img}" alt="${r.n}" loading="lazy" onerror="this.style.display='none'"></div><div class="b"><h3>${r.n}</h3><p>${r.t}. ${r.d}</p><div class="f"><div><b>${fmt(r.p)}</b><small>din / os. / noć</small></div><button class="pill o" data-pick="${i}">Izaberi</button></div></div></article>`).join('');
+$('room').innerHTML=R.map((r,i)=>`<option value="${i}">${r.n}, ${fmt(r.p)} din</option>`).join('');
+/* povlačenje mišem */
+const hs=$('hs');let down=false,sx=0,sl=0;
+hs.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;sx=e.clientX;sl=hs.scrollLeft;hs.style.scrollSnapType='none'});
+addEventListener('pointerup',()=>{if(down){down=false;hs.style.scrollSnapType=''}});
+addEventListener('pointermove',e=>{if(down)hs.scrollLeft=sl-(e.clientX-sx)});
+
+/* nav */
+const nav=$('nav');
+function nv(o){nav.classList.toggle('open',o);document.body.classList.toggle('lock',o);$('bg').setAttribute('aria-expanded',o)}
+$('bg').onclick=()=>nv(true);$('nx').onclick=()=>nv(false);
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nv(false)));
+
+/* upit */
+const sh=$('sh');
+function openS(o){sh.classList.toggle('open',o);document.body.classList.toggle('lock',o);if(o)setTimeout(()=>$('sx').focus(),300)}
+document.querySelectorAll('[data-book]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();nv(false);openS(true)}));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b){$('room').value=b.dataset.pick;calc();openS(true)}});
+$('sx').onclick=()=>openS(false);
+sh.addEventListener('click',e=>{if(e.target===sh)openS(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'){openS(false);nv(false)}});
+const today=new Date().toISOString().slice(0,10);$('in').min=today;$('out').min=today;
+const nights=()=>{const a=new Date($('in').value),b=new Date($('out').value);return(!isNaN(a)&&!isNaN(b)&&b>a)?Math.round((b-a)/864e5):0};
+function calc(){const nt=nights();if(!nt){$('td').textContent='Izaberite datume';$('tt').textContent='';return 0}
+ const r=R[+$('room').value],n=Math.max(1,+$('n').value||1),t=nt*r.p*n;
+ $('td').textContent=nt+(nt===1?' noć':' noći')+' × '+n+(n===1?' osoba':' osobe')+' × '+fmt(r.p)+' din, okvirno';$('tt').textContent=fmt(t)+' din';return t}
+['in','out','room','n'].forEach(i=>$(i).addEventListener('input',calc));
+$('in').addEventListener('change',()=>$('out').min=$('in').value||today);
+$('f').addEventListener('submit',e=>{e.preventDefault();
+ if(!nights()){$('er').textContent='Odlazak mora biti posle dolaska.';return}$('er').textContent='';
+ const msg='Zdravo, upit za smeštaj: '+R[+$('room').value].n+', od '+$('in').value+' do '+$('out').value+', '+$('n').value+' osoba. Ime: '+$('name').value+'. Okvirna cena: '+fmt(calc())+' din.';
+ location.href='https://wa.me/381600000000?text='+encodeURIComponent(msg)});
+
+/* scroll: header, parallax, sticky */
+const hd=$('hd'),fx=$('fx'),L=[...document.querySelectorAll('[data-s]')];
+let foot=false;
+new IntersectionObserver(es=>es.forEach(x=>{foot=x.isIntersecting;up()}),{threshold:.2}).observe(document.querySelector('footer'));
+function up(){hd.classList.toggle('s',scrollY>40);fx.classList.toggle('hide',foot||scrollY<innerHeight*.5);
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){L.forEach(l=>l.style.transform='translateY('+(Math.min(scrollY,innerHeight)*l.dataset.s)+'px)')}}
+addEventListener('scroll',up,{passive:true});up();
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+</script>
+</body>
+</html>

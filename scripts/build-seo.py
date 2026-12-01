@@ -14,7 +14,7 @@ from lxml import html, etree
 ROOT = Path(__file__).resolve().parent.parent
 LANGS = ('en', 'sr', 'de')
 DOMAIN = 'https://torlacsolutions.com/'
-PAGES = ('index', 'alpenchalets-flachau', 'flachauer-gutshof',
+PAGES = ('index', 'torlacworks', 'alpenchalets-flachau', 'flachauer-gutshof',
          'farm-workforce-revenue', 'hospitality-operations', 'impressum', 'datenschutz')
 HOME = {
  'en': ('Custom Web Development & Business Software | Torlac Solutions', 'Custom websites, e-commerce stores and business applications by Miloš Pantić. Explore software for hospitality, tourism and agriculture.'),
@@ -22,6 +22,10 @@ HOME = {
  'de': ('Webentwicklung & individuelle Software | Torlac Solutions', 'Individuelle Websites, Onlineshops und Geschäftsanwendungen von Miloš Pantić. Digitale Lösungen für Hotels, Tourismus und Landwirtschaft.')
 }
 CASES = {
+ 'torlacworks': {
+  'en': ('TorlacWorks: App for Contractors', 'TorlacWorks is a mobile app for contractors: clients, measurements, prices, PDF offers, payments and schedule, working even offline.'),
+  'sr': ('TorlacWorks: Aplikacija za majstore', 'TorlacWorks je mobilna aplikacija za majstore: mušterije, mere, cene, PDF ponude, uplate i raspored, radi i bez interneta.'),
+  'de': ('TorlacWorks: App für Handwerker', 'TorlacWorks ist eine mobile App für Handwerker: Kunden, Aufmaß, Preise, PDF-Angebote, Zahlungen und Zeitplan, auch offline.')},
  'alpenchalets-flachau': {
   'en': ('Alpenchalets: Tourism Website', 'Multilingual accommodation website for Alpenchalets Flachauer Gutshof, with responsive design and direct booking and inquiry paths.'),
   'sr': ('Alpenchalets: Sajt za turistički smeštaj', 'Višejezični sajt za Alpenchalets Flachauer Gutshof: predstavljanje smeštaja, prikaz na telefonu i direktni upiti za rezervacije.'),
@@ -85,45 +89,15 @@ def set_inner(element, value):
     element.text = fragment.text
     for child in fragment: element.append(child)
 
-def translate_home(doc, c):
-    mapping = {
-      '#main-nav>a': c['nav'], '.clarity-hero-copy .eyebrow': c['hero'][0],
-      '.clarity-hero-copy h1': c['hero'][1], '.clarity-lead': c['hero'][2],
-      '.hero-actions>a': c['hero'][3:5], '.clarity-trust small': c['hero'][5:8],
-      '.demo-label span': c['hero'][8], '.clarity-hero-demo>p': c['hero'][9],
-      '.demo-label b': c['builder'][0], '.builder-brand small': c['builder'][1],
-      '.builder-core small': c['builder'][2], '.builder-core strong': c['builder'][3],
-      '.builder-core em': c['builder'][4], '.builder-modules b': c['builder'][5:11],
-      '.builder-live span': c['builder'][11], '.builder-head>i': c['builder'][12],
-      '#services .eyebrow': c['services'][0], '#services h2': c['services'][1],
-      '#services .clarity-heading>p': c['services'][2],
-      '#projects .eyebrow': c['projectHead'][0], '#projects h2': c['projectHead'][1],
-      '#projects .clarity-heading>p': c['projectHead'][2],
-      '.farm-focus .eyebrow': c['farmFocus'][0], '.farm-focus h2': c['farmFocus'][1],
-      '.farm-focus-lead': c['farmFocus'][2], '.farm-focus-points span': c['farmFocus'][3:7],
-      '.farm-focus .project-link': c['farmFocus'][7], '.focus-metric small': c['farmFocus'][8:10],
-      '.focus-status span': c['farmFocus'][10], '.focus-top small': c['farmFocus'][11],
-      '.focus-top b': c['farmFocus'][12], '#process .eyebrow': c['process'][0],
-      '#process h2': c['process'][1], '#process .clarity-heading>p': c['process'][2],
-      '#about .eyebrow': c['about'][0], '#about h2': c['about'][1],
-      '#about .why-points small': c['about'][3:], '#contact .eyebrow': c['contact'][0],
-      '#contact h2': c['contact'][1], '#contact .btn': c['contact'][3], '#contact>small': c['contact'][4],
-      '.footer-brand-head span': c['footer'][0], '.footer-copyright': c['footer'][1],
-      '.footer-legal a': c['footer'][2:], '.farm-head span': c['visual'][5], '.farm-total small': c['visual'][6]
-    }
-    for selector, values in mapping.items(): set_text(doc, selector, values)
-    for selector, value in [('#about .why-copy', c['about'][2]), ('#contact', c['contact'][2])]:
-        parent = select(doc, selector)[0]
-        for el in parent.xpath('./p[not(contains(@class,"eyebrow"))]'): set_inner(el, escaping.escape(value))
-    for card, values in zip(select(doc, '.capability-grid article'), c['cards']):
-        set_text(card, 'h3', values[0]); set_text(card, 'p', values[1]); set_text(card, 'li', values[2:])
-    for card, values in zip(select(doc, '.result-copy'), c['projects']):
-        set_text(card, '.project-type', values[0])
-        set_inner(card.xpath('./p[not(@class="project-type")]')[0], escaping.escape(values[1]))
-        set_text(card, '.result-list span', values[2:5]); set_text(card, '.project-link', values[5])
-    set_text(select(doc, '.result-copy')[2], 'h3', c['visual'][7])
-    for i, card in enumerate(select(doc, '.process-grid article')):
-        set_text(card, 'h3', c['process'][3+i*2]); set_text(card, 'p', c['process'][4+i*2])
+def apply_site_copy(doc, c):
+    """Fill elements marked data-t / data-t-href / data-t-alt / data-t-aria from site-copy.js."""
+    for el in doc.xpath('//*[@data-t]'):
+        value = c.get(el.get('data-t'))
+        if value is not None: set_inner(el, value)
+    for attr, target in (('data-t-href', 'href'), ('data-t-alt', 'alt'), ('data-t-aria', 'aria-label')):
+        for el in doc.xpath('//*[@' + attr + ']'):
+            value = c.get(el.get(attr))
+            if value is not None: el.set(target, value)
 
 def build(node):
     data = json.loads(subprocess.check_output([node, str(ROOT/'scripts/export-translations.cjs')], encoding='utf-8'))
@@ -132,7 +106,7 @@ def build(node):
         for lang in LANGS:
             doc = html.document_fromstring(source)
             doc.set('lang', lang)
-            if page == 'index': translate_home(doc, data['home'][lang])
+            apply_site_copy(doc, data['site'][lang])
             for el in doc.xpath('//*[@data-i18n]'):
                 value = data['translations'][lang].get(el.get('data-i18n'))
                 if value: set_inner(el, value)
@@ -187,7 +161,7 @@ def build(node):
     for page in PAGES:
         for lang in LANGS: etree.SubElement(etree.SubElement(sitemap,'url'),'loc').text=url(page,lang)
     (ROOT/'sitemap.xml').write_bytes(etree.tostring(sitemap,encoding='UTF-8',xml_declaration=True,pretty_print=True))
-    print('Generated 21 static pages and sitemap; original sections and asset paths retained.')
+    print(f'Generated {len(PAGES)*len(LANGS)} static pages and sitemap; original sections and asset paths retained.')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(); parser.add_argument('--node',default='node')

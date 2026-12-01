@@ -19,4 +19,6 @@ for (const lang of ['en', 'sr', 'de']) {
     legal[lang][type] = main.innerHTML;
   }
 }
-process.stdout.write(JSON.stringify({home: context.home, translations: context.translations, legal}));
+const siteCtx = {window: {}};
+vm.runInNewContext(read('site-copy.js'), siteCtx);
+process.stdout.write(JSON.stringify({home: context.home, translations: context.translations, legal, site: siteCtx.window.SITE_COPY}));

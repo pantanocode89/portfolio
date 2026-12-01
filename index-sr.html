@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <script>(()=>{let seen=false;try{seen=sessionStorage.getItem('torlac-intro-seen')==='1';sessionStorage.setItem('torlac-intro-seen','1')}catch{}const type=performance.getEntriesByType('navigation')[0]?.type;window.skipPortfolioIntro=seen||type==='reload'||type==='back_forward'||new URLSearchParams(location.search).get('from')==='project';if(window.skipPortfolioIntro)document.documentElement.classList.add('skip-site-intro')})();</script>
+    <script>document.documentElement.classList.add('js');(()=>{let seen=false;try{seen=sessionStorage.getItem('torlac-intro-seen')==='1';sessionStorage.setItem('torlac-intro-seen','1')}catch{}const type=performance.getEntriesByType('navigation')[0]?.type;window.skipPortfolioIntro=seen||type==='reload'||type==='back_forward'||new URLSearchParams(location.search).get('from')==='project';if(window.skipPortfolioIntro)document.documentElement.classList.add('skip-site-intro')})();</script>
     <title>Izrada sajtova i web aplikacija po meri | Torlac Solutions</title>
     <meta name="description" content="Izrada web sajtova, internet prodavnica i poslovnih aplikacija po meri. Torlac Solutions razvija rešenja za turizam, ugostiteljstvo i poljoprivredu.">
     <link rel="canonical" href="https://torlacsolutions.com/index-sr.html">
@@ -15,7 +15,9 @@
     <link rel="icon" href="/public/logo/torlac-solutions-icon.png" type="image/png" sizes="512x512">
     <link rel="apple-touch-icon" href="/public/logo/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
+    <link rel="preload" href="./public/fonts/inter-Bold.woff" as="font" type="font/woff" crossorigin>
     <link rel="stylesheet" href="./styles.css?v=seo-20260912">
+    <link rel="stylesheet" href="./home.css?v=seo-20260912">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Torlac Solutions">
     <meta property="og:title" content="Izrada sajtova i web aplikacija po meri | Torlac Solutions">
@@ -96,30 +98,145 @@
 }
 </script>
 <link rel="alternate" hreflang="en" href="https://torlacsolutions.com/"><link rel="alternate" hreflang="sr" href="https://torlacsolutions.com/index-sr.html"><link rel="alternate" hreflang="de" href="https://torlacsolutions.com/index-de.html"><link rel="alternate" hreflang="x-default" href="https://torlacsolutions.com/"></head>
-<body class="clarity-home">
-<div class="site-intro" aria-hidden="true"><div class="intro-orb intro-orb-one"></div><div class="intro-orb intro-orb-two"></div><div class="intro-code-rain">01  const solution = design + code + purpose;  10  build();  01  launch();  10  improve();</div><div class="intro-sequence"><div class="intro-logo-stage"><img src="./public/logo/torlac-solutions-logo.svg" alt=""><strong>TORLAC SOLUTIONS</strong></div><div class="intro-terminal"><div class="intro-terminal-bar"><span></span><span></span><span></span><small>torlac-solutions.js</small></div><div class="intro-code"><p><i>const</i> studio = <b>"Torlac Solutions"</b>;</p><p><i>const</i> approach = <b>"practical solutions"</b>;</p><p>studio.<em>turnIdeasIntoResults</em>();</p></div><div class="intro-signature"><div><strong>TORLAC SOLUTIONS</strong><small>Practical digital solutions for real business needs.</small></div></div></div></div></div>
-<header class="site-header"><a class="brand" href="#top"><img src="./public/logo/torlac-solutions-logo.svg" alt="" class="brand-logo"><span><strong>TORLAC SOLUTIONS</strong></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Meni</button><nav id="main-nav" class="nav-links"><a href="#projects">Projekti</a><a href="#services">Mogućnosti</a><a href="#about">O meni</a><a class="nav-cta" href="#contact">Pokrenimo projekat ↗</a></nav><div class="language-switch" aria-label="Jezik"><a data-site-lang="sr" href="./index-sr.html" hreflang="sr" class="is-active" aria-current="page">SR</a><a data-site-lang="en" href="./index.html" hreflang="en">EN</a><a data-site-lang="de" href="./index-de.html" hreflang="de">DE</a></div></header>
+<body class="clarity-home x-home">
+<div class="site-intro" aria-hidden="true"><div class="intro-orb intro-orb-one"></div><div class="intro-orb intro-orb-two"></div><div class="intro-code-rain">01 · IDEAS · DESIGN · DEVELOPMENT · RESULTS</div><div class="intro-sequence"><div class="intro-logo-stage"><img src="./public/logo/torlac-solutions-logo.svg" alt=""><strong>TORLAC SOLUTIONS</strong></div><div class="intro-terminal"><div class="intro-terminal-bar"><span></span><span></span><span></span><small>torlac-solutions.js</small></div><div class="intro-code"><p data-t="intro.code1"><i>const</i> studio = <b>"Torlac Solutions"</b>;</p><p data-t="intro.code2"><i>const</i> pristup = <b>"praktična rešenja"</b>;</p><p data-t="intro.code3">studio.<em>pretvoriIdejeURezultate</em>();</p></div><div class="intro-signature"><div><strong>TORLAC SOLUTIONS</strong><small data-t="intro.sign">Praktična digitalna rešenja za stvarne poslovne potrebe.</small></div></div></div></div><button class="intro-skip" type="button" tabindex="-1" data-t="intro.skip">Preskoči</button></div>
+<header class="site-header"><a class="brand" href="#top"><img src="./public/logo/torlac-solutions-logo.svg" alt="" class="brand-logo"><span><strong>TORLAC SOLUTIONS</strong></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Meni</button><nav id="main-nav" class="nav-links"><a href="#projects" data-t="nav.work">Radovi</a><a href="#services" data-t="nav.services">Usluge</a><a href="#about" data-t="nav.about">O meni</a><a class="nav-cta" href="#contact" data-t="nav.cta">Započnimo projekat ↗</a></nav><div class="language-switch" aria-label="Jezik"><a data-site-lang="sr" href="./index-sr.html" hreflang="sr" class="is-active" aria-current="page">SR</a><a data-site-lang="en" href="./index.html" hreflang="en">EN</a><a data-site-lang="de" href="./index-de.html" hreflang="de">DE</a></div></header>
 <main id="top">
-<section class="clarity-hero"><div class="clarity-hero-copy" data-reveal><p class="eyebrow">WEB SAJTOVI · APLIKACIJE · POSLOVNI SISTEMI</p><h1>Izrada web sajtova, aplikacija i poslovnih sistema po meri.</h1><p class="clarity-lead">Razvijam web sajtove, aplikacije i poslovne sisteme po meri — od prve ideje do gotovog rešenja koje pojednostavljuje rad i donosi konkretan rezultat.</p><div class="hero-actions"><a class="btn primary" href="#services">Pogledajte šta mogu da napravim</a><a class="btn text-btn" href="#contact">Predložite ideju ili saradnju</a></div><div class="clarity-trust"><span><b>01</b><small>Rešenja po meri</small></span><span><b>02</b><small>Direktna saradnja</small></span><span><b>03</b><small>Podrška nakon objave</small></span></div></div><div class="clarity-hero-demo solution-demo" data-reveal><div class="demo-label"><span>DIGITALNA REŠENJA PO MERI</span><b>ŠTA MOGU DA NAPRAVIM</b></div><div class="solution-builder"><div class="builder-grid"></div><div class="builder-head"><div class="builder-brand"><img src="./public/logo/torlac-solutions-logo.svg" alt=""><span><strong>TORLAC SOLUTIONS</strong><small>ARHITEKTA SISTEMA PO MERI</small></span></div><i>AKTIVAN</i></div><div class="builder-core"><small>VAŠE POSLOVANJE</small><strong>JEDNO POVEZANO REŠENJE</strong><em>Napravljeno prema vašem radu</em></div><div class="builder-modules"><span><i>01</i><b>Web sajtovi</b></span><span><i>02</i><b>Aplikacije</b></span><span><i>03</i><b>Kasa-sistemi</b></span><span><i>04</i><b>Organizacija hotela</b></span><span><i>05</i><b>Upravljanje gazdinstvom</b></span><span><i>06</i><b>Automatizacija</b></span></div><div class="builder-live"><span>Sistem spreman za rast</span><div><b style="--w:72%"></b><b style="--w:88%"></b><b style="--w:61%"></b></div></div></div><p>Jedan studio. Svako digitalno rešenje koje je potrebno vašem poslovanju. Napravljeno prema vašem radu — ne prema šablonu.</p></div></section>
-<section id="services" class="clarity-section clarity-services"><div class="clarity-heading" data-reveal><div><p class="eyebrow">ŠTA MOGU DA URADIM ZA VAS</p><h2>Od jednostavnog sajta do kompletnog poslovnog sistema.</h2></div><p>Prikazane usluge su samo polazna tačka. Svako rešenje mogu da prilagodim vašoj ideji, gostima, zaposlenima i načinu rada.</p></div><div class="capability-grid">
-<article data-reveal><span>01</span><h3>Web sajtovi</h3><p>Moderni sajtovi za hotele, apartmane, restorane, zanatlije i firme.</p><ul><li>Više jezika</li><li>SEO i brzina</li><li>Kontakt i direktni upiti</li></ul></article>
-<article data-reveal><span>02</span><h3>Rezervacije i poručivanje</h3><p>Jednostavan put od posetioca do rezervacije, porudžbine ili upita.</p><ul><li>QR poručivanje</li><li>Forme za rezervaciju</li><li>WhatsApp i e-mail</li></ul></article>
-<article data-reveal><span>03</span><h3>Web aplikacije</h3><p>Aplikacije koje rade na telefonu i računaru bez komplikovane instalacije.</p><ul><li>Korisnički nalozi</li><li>Administratorski panel</li><li>Rad na svakom uređaju</li></ul></article>
-<article data-reveal><span>04</span><h3>Poslovni sistemi</h3><p>Evidencija i izveštaji prilagođeni načinu na koji vaša firma radi.</p><ul><li>Radnici i zadaci</li><li>Troškovi i prihodi</li><li>PDF izveštaji</li></ul></article>
-<article data-reveal><span>05</span><h3>Automatizacija</h3><p>Ponavljajući ručni posao pretvaram u brži digitalni proces.</p><ul><li>Automatske kalkulacije</li><li>Dokumenti i QR kodovi</li><li>Obaveštenja i e-mailovi</li></ul></article>
-<article data-reveal><span>06</span><h3>Artikli, cene i izveštaji</h3><p>Sistemi koji vode artikle, automatski obračunavaju cene i pripremaju dokumente.</p><ul><li>Artikli, cenovnici i zalihe</li><li>Ponude, računi i obračuni</li><li>PDF izveštaji za štampu</li></ul></article>
-<article data-reveal><span>07</span><h3>Kasa-sistemi</h3><p>Brza i pregledna prodaja za restorane, prodavnice i druge uslužne delatnosti.</p><ul><li>Naplata i pregled porudžbina</li><li>Smene, promet i stanje kase</li><li>Štampa računa i izveštaja</li></ul></article>
-<article data-reveal><span>08</span><h3>Čišćenje smeštaja</h3><p>Aplikacije za organizaciju sobarica, apartmana i dnevnih zadataka čišćenja.</p><ul><li>Raspored po sobama i objektima</li><li>Status: čeka, u toku, završeno</li><li>Fotografije, napomene i kontrola</li></ul></article>
-<article data-reveal><span>09</span><h3>Domari i održavanje</h3><p>Prijava i raspodela kvarova za hotele, apartmane i poslovne objekte.</p><ul><li>Zadaci po radniku i prioritetu</li><li>Fotografije kvara i popravke</li><li>Istorija radova i troškova</li></ul></article>
-<article data-reveal><span>10</span><h3>Internet prodavnice</h3><p>Moderne internet prodavnice koje kupcima olakšavaju pronalaženje, naručivanje i kupovinu proizvoda.</p><ul><li>Katalog, kategorije i pretraga</li><li>Korpa, porudžbine i plaćanje</li><li>Upravljanje proizvodima i zalihama</li></ul></article>
-<article data-reveal><span>11</span><h3>Testiranje softvera</h3><p>Proveravam sajtove, aplikacije i poslovne sisteme kako bi bili pouzdani, jasni i spremni za korisnike.</p><ul><li>Funkcionalno i korisničko testiranje</li><li>Provera na telefonu i računaru</li><li>Prijava grešaka i jasni izveštaji</li></ul></article>
-<article data-reveal><span>12</span><h3>Održavanje i podrška</h3><p>Pomažem sa izmenama, domenom, hostingom i daljim razvojem.</p><ul><li>Redovne izmene</li><li>Tehnička podrška</li><li>Dalje nadogradnje</li></ul></article></div></section>
-<section class="farm-focus hospitality-focus" data-reveal><div class="farm-focus-copy"><p class="eyebrow">ORGANIZACIJA SMEŠTAJA</p><h2>Čišćenje, održavanje i zadaci smeštaja u jednom sistemu.</h2><p class="farm-focus-lead">Pravim aplikacije koje hotelima i timovima za smeštaj daju jasan dnevni pregled — od čišćenja soba i kontrole do kvarova, prioriteta i završenih radova.</p><div class="farm-focus-points"><span>Sobe, osoblje i dnevni rasporedi</span><span>Prijava kvarova sa fotografijama i prioritetima</span><span>Zadaci održavanja i odgovorni radnici</span><span>Status uživo, istorija i izveštaji</span></div><a class="project-link" href="./hospitality-operations-sr.html?v=11">Pogledajte ceo projekat ↗</a></div><div class="farm-focus-dashboard" aria-hidden="true"><div class="focus-top"><small>KONTROLA OBJEKTA</small><b>Pregled uživo</b></div><div class="focus-metric"><span><small>Spremne sobe</small><strong>24</strong></span><span><small>Završeni zadaci</small><strong>87%</strong></span></div><div class="focus-chart"><i style="--h:38%"></i><i style="--h:54%"></i><i style="--h:47%"></i><i style="--h:72%"></i><i style="--h:64%"></i><i style="--h:91%"></i></div><div class="focus-status"><span>Tim za čišćenje aktivan</span><b>12/14</b></div></div></section>
-<section id="projects" class="clarity-section clarity-projects"><div class="clarity-heading" data-reveal><div><p class="eyebrow">STVARNI PRIMERI</p><h2>Ne samo kako izgleda — već šta rešava.</h2></div><p>Svaki projekat je nastao iz konkretnog poslovnog problema.</p></div>
-<article class="result-project" data-reveal><div class="result-visual restaurant-preview grouporder-real-preview"><div class="browser-bar"><span></span><span></span><span></span><small>GroupOrder</small></div><img loading="lazy" decoding="async" class="grouporder-project-image" src="./public/projects/grouporder-admin.png" alt="GroupOrder administration dashboard"></div><div class="result-copy"><p class="project-type">RESTORAN · DIGITALNO PORUČIVANJE</p><h3>GroupOrder</h3><p>Gosti biraju jela preko ličnog QR linka. Restoran automatski dobija pregled porudžbina, listu za kuhinju i PDF izveštaj.</p><div class="result-list"><span>Manje poziva i ručnog zapisivanja</span><span>Tačne porudžbine za svakog gosta</span><span>Spremna lista za kuhinju</span></div><a class="project-link" href="./flachauer-gutshof-sr.html?v=11">Pogledajte ceo projekat ↗</a></div></article>
-<article class="result-project reverse" data-reveal><div class="result-visual chalet-result"><div class="browser-bar"><span></span><span></span><span></span><small>Alpenchalets Flachauer Gutshof</small></div><img loading="lazy" decoding="async" src="./public/projects/alpenchalets-flachauer-gutshof.png" alt="Alpenchalets Flachauer Gutshof website"></div><div class="result-copy"><p class="project-type">TURIZAM · WEB SAJT</p><h3>Alpenchalets Flachauer Gutshof</h3><p>Višejezični sajt koji predstavlja smeštaj i vodi gosta direktno ka rezervaciji ili upitu.</p><div class="result-list"><span>Premium prezentacija smeštaja</span><span>Jasni direktni upiti</span><span>Odlično iskustvo na telefonu</span></div><a class="project-link" href="./alpenchalets-flachau-sr.html?v=11">Pogledajte ceo projekat ↗</a></div></article>
-<article class="result-project" data-reveal><div class="result-visual farm-preview agriculture-photo"><div class="farm-overlay"><div class="farm-head"><span>Pregled sezone</span><b>2026</b></div><div class="farm-total"><small>Neto rezultat</small><strong>€28,460</strong><em>+14.2%</em></div><div class="farm-bars"><i style="--h:42%"></i><i style="--h:68%"></i><i style="--h:56%"></i><i style="--h:88%"></i><i style="--h:74%"></i></div></div></div><div class="result-copy"><p class="project-type">POLJOPRIVREDA · POSLOVNI SISTEM</p><h3>Upravljanje radnicima i prihodima</h3><p>Mobilni sistem za radnike, dnevnice, zadatke, troškove, prihode i sezonske izveštaje.</p><div class="result-list"><span>Pregled radnika i dnevnica</span><span>Automatski obračun troškova</span><span>Jasni sezonski izveštaji</span></div><a class="project-link" href="./farm-workforce-revenue-sr.html?v=11">Pogledajte ceo projekat ↗</a></div></article></section>
-<section id="process" class="clarity-section clarity-process"><div class="clarity-heading" data-reveal><div><p class="eyebrow">JEDNOSTAVNA SARADNJA</p><h2>Od vaše ideje do gotovog rešenja.</h2></div><p>Uvek znate šta radimo, koliko košta i šta sledi.</p></div><div class="process-grid"><article><b>01</b><h3>Kratak razgovor</h3><p>Objasnite problem, cilj i sadašnji način rada.</p></article><article><b>02</b><h3>Jasna ponuda</h3><p>Dobijate predlog, rok i dogovorenu cenu.</p></article><article><b>03</b><h3>Izrada i korekcije</h3><p>Vidite konkretan prikaz i zajedno dorađujemo detalje.</p></article><article><b>04</b><h3>Objava i podrška</h3><p>Pokrećem projekat i ostajem dostupan.</p></article></div></section>
-<section id="about" class="clarity-section clarity-why"><div class="panta-portrait" data-reveal><div class="panta-portrait__image"><img loading="lazy" decoding="async" src="./public/people/milos-pantic-about.png" alt="Miloš Pantić — Panta at work"></div><div class="panta-portrait__caption"><span>INDEPENDENT DEVELOPER</span><strong>MILOŠ PANTIĆ</strong></div></div><div class="why-copy" data-reveal><p class="eyebrow">UPOZNAJTE MILOŠA</p><h2>Jedan partner — od prve ideje do gotovog proizvoda.</h2><p>Ja sam Miloš Pantić — većina me zove Panta. Lično planiram, dizajniram i razvijam svaki projekat, pa sarađujete direktno sa osobom koja izrađuje vaše rešenje. Od premium sajtova i rezervacija do kasa-sistema, organizacije poslovanja, održavanja i automatizacije po meri, pretvaram ideje i svakodnevne poslovne probleme u jasne i pouzdane digitalne proizvode. Otvoren sam za nove ideje, dugoročnu saradnju i ambiciozne projekte po meri.</p><div class="why-points"><span><b>✓</b><small>Direktna i transparentna saradnja</small></span><span><b>✓</b><small>Nemački, engleski i srpski</small></span><span><b>✓</b><small>Potpuno prilagođeno vašem radu</small></span><span><b>✓</b><small>Podrška nakon objave</small></span></div></div></section>
-<section id="contact" class="clarity-contact" data-reveal><p class="eyebrow">IDEJA, PROJEKAT ILI SARADNJA</p><h2>Razgovarajmo o rešenju koje odgovara baš vašim potrebama.</h2><p>Opišite mi svoju ideju, poslovni problem ili predlog za saradnju. Zajedno možemo da osmislimo pravo digitalno rešenje.</p><a class="btn light" href="mailto:info@torlacsolutions.com?subject=Upit%20za%20projekat%20ili%20saradnju">Pošaljite upit</a><small>Bez obaveze · Direktan odgovor · Jasna ponuda</small></section>
-</main><footer class="site-footer contact-footer"><div class="footer-brand"><div class="footer-brand-head"><img src="./public/logo/torlac-solutions-logo.svg" alt="Torlac Solutions logo"><div><strong>TORLAC SOLUTIONS</strong><span data-i18n="footer.tagline">Praktična digitalna rešenja</span></div></div></div><div class="footer-contact" aria-label="Contact"><a href="mailto:info@torlacsolutions.com" aria-label="Email Miloš Pantić"><span class="contact-icon"><img src="./public/icons/email.svg" alt=""></span><small>E-mail</small></a><a href="viber://chat?number=%2B38162460349" aria-label="Contact via Viber"><span class="contact-icon"><img src="./public/icons/viber.svg" alt=""></span><small>Viber</small></a><a href="https://wa.me/436677622191" aria-label="Contact via WhatsApp"><span class="contact-icon"><img src="./public/icons/whatsapp.svg" alt=""></span><small>WhatsApp</small></a></div><div class="footer-legal"><small class="footer-copyright" data-i18n="footer.copyright">© 2026 Torlac Solutions · Miloš Pantić. Sva prava zadržana.</small><span><a href="./impressum-sr.html" data-i18n="footer.legal">Pravni podaci</a><a href="./datenschutz-sr.html" data-i18n="footer.privacy">Privatnost</a><a href="#top" data-i18n="footer.top">Nazad na vrh ↑</a></span></div></footer><script src="./home-i18n.js?v=seo-20260912"></script><script src="./premium-experience.js?v=seo-20260912"></script><script src="./business-preview.js?v=seo-20260912"></script><script src="./script.js?v=seo-20260912"></script><script src="./back-to-top.js?v=seo-20260912"></script><script src="./interface-i18n.js?v=seo-20260912"></script></body></html>
+
+<section class="x-hero">
+ <div class="x-hero-copy">
+  <p class="x-eyebrow x-rv" data-t="hero.eyebrow">Sajtovi · Aplikacije · Poslovni sistemi</p>
+  <h1 class="x-rv" data-t="hero.title">Softver koji <span>menja svesku.</span></h1>
+  <p class="x-lead x-rv" data-t="hero.lead">Dizajniram i razvijam sajtove, aplikacije i poslovne sisteme za stvarne firme — od prvog razgovora do proizvoda koji ljudi koriste svaki dan.</p>
+  <div class="x-actions x-rv"><a class="x-btn x-btn-primary" href="#projects" data-t="hero.cta1">Pogledajte radove</a><a class="x-btn x-btn-ghost" href="#contact" data-t="hero.cta2">Razgovarajmo o ideji</a></div>
+  <dl class="x-stats x-rv"><div><dt>5</dt><dd data-t="hero.s1">izdvojenih projekata</dd></div><div><dt>3</dt><dd data-t="hero.s2">jezika: SR · EN · DE</dd></div><div><dt>1</dt><dd data-t="hero.s3">jedna osoba, od početka do kraja</dd></div></dl>
+ </div>
+ <div class="x-hero-stage">
+  <figure class="x-browser x-stage-browser"><div class="x-bar"><i></i><i></i><i></i><small>grouporder · admin</small></div><img src="./public/projects/grouporder-admin.webp" width="1800" height="876" alt="GroupOrder administration dashboard" fetchpriority="high"><figcaption data-t="hero.cap2">GroupOrder · pregled za restoran</figcaption></figure>
+  <figure class="x-phone x-stage-phone"><img src="./public/works/torlacworks-home.webp" width="780" height="1688" alt="TorlacWorks home screen" fetchpriority="high"><figcaption data-t="hero.cap1">TorlacWorks · aplikacija za majstore</figcaption></figure>
+  <figure class="x-phone x-stage-phone2"><img src="./public/works/agro-today.webp" width="780" height="2621" alt="Farm workforce app – today screen" loading="lazy"></figure>
+  <div class="x-glow" aria-hidden="true"></div>
+ </div>
+</section>
+
+<section id="projects" class="x-section x-work">
+ <div class="x-head x-rv"><p class="x-eyebrow" data-t="work.eyebrow">Izdvojeni radovi</p><h2 data-t="work.title">Stvarni problemi. Rešenja koja rade.</h2><p data-t="work.lead">Svaki projekat je počeo konkretnim poslovnim problemom — i koriste ga stvarni ljudi.</p></div>
+
+ <article class="x-case x-case-tw x-rv">
+  <div class="x-case-visual">
+   <img class="x-case-bg" src="./public/projects/torlacworks-hero.webp" alt="" loading="lazy">
+   <div class="x-phones">
+    <figure class="x-phone"><img src="./public/works/torlacworks-calc.webp" width="780" height="1688" alt="TorlacWorks – measuring a room" loading="lazy"></figure>
+    <figure class="x-phone x-phone-main"><img src="./public/works/torlacworks-home.webp" width="780" height="1688" alt="TorlacWorks – home screen" loading="lazy"></figure>
+    <figure class="x-phone"><img src="./public/works/torlacworks-job.webp" width="780" height="1688" alt="TorlacWorks – job with payments" loading="lazy"></figure>
+   </div>
+  </div>
+  <div class="x-case-copy">
+   <p class="x-type" data-t="tw.type">Građevina · Mobilna aplikacija</p>
+   <h3 data-t="tw.title">TorlacWorks</h3>
+   <p class="x-case-lead" data-t="tw.lead">Kancelarija u džepu za majstore: mušterije, mere, cene, ponude, uplate i raspored — sve na telefonu, i bez interneta.</p>
+   <ul class="x-points"><li data-t="tw.p1">Izmeri prostoriju i odmah dobij cenu</li><li data-t="tw.p2">A4 ponuda kao PDF, na Viber jednim dodirom</li><li data-t="tw.p3">Ko još duguje novac — uvek pred očima</li></ul>
+   <figure class="x-quote"><blockquote data-t="tw.quote">Posle mnogo godina sveske, sve poslove — mere, uplate i ponude — vodim u jednoj praktičnoj aplikaciji na telefonu. Njena funkcionalnost i kvalitet potpuno opravdavaju cenu.</blockquote><figcaption><span class="x-avatar" aria-hidden="true">VS</span><span><b data-t="tw.who">Vecko Sokolović</b><small data-t="tw.role">Vlasnik, Veluks gradnja</small></span></figcaption></figure>
+   <div class="x-links"><a class="x-btn x-btn-primary" href="./torlacworks-sr.html" data-t="tw.link">Pogledajte ceo projekat</a></div>
+  </div>
+ </article>
+
+ <article class="x-case x-case-ag x-reverse x-rv">
+  <div class="x-case-visual">
+   <img class="x-case-bg" src="./public/projects/agriculture-software-background.webp" alt="" loading="lazy">
+   <div class="x-phones x-phones-two">
+    <figure class="x-phone x-phone-main"><img src="./public/works/agro-today.webp" width="780" height="2621" alt="Farm app – who worked today" loading="lazy"></figure>
+    <figure class="x-phone"><img src="./public/works/agro-season.webp" width="780" height="1849" alt="Farm app – season result" loading="lazy"></figure>
+   </div>
+  </div>
+  <div class="x-case-copy">
+   <p class="x-type" data-t="ag.type">Poljoprivreda · Poslovni sistem</p>
+   <h3 data-t="ag.title">Radnici, dnevnice i sezona</h3>
+   <p class="x-case-lead" data-t="ag.lead">Mobilni sistem za gazdinstva: prisustvo, dnevnice ili plaćanje po kilogramu, troškovi, prodaja i rezultat sezone.</p>
+   <ul class="x-points"><li data-t="ag.p1">Dnevnice se računaju same</li><li data-t="ag.p2">Ko je isplaćen, a ko čeka</li><li data-t="ag.p3">Rezultat sezone po nedeljama</li></ul>
+   <figure class="x-quote"><blockquote data-t="ag.quote">Radnike, dnevnice i troškove sam ranije vodio po papirima i na kraju sezone nikad nisam znao tačno gde sam. Sada za par minuta vidim ko je koliko radio, šta je isplaćeno i koliko je sezona donela.</blockquote><figcaption><span class="x-avatar" aria-hidden="true">MŽ</span><span><b data-t="ag.who">Miloš Živić</b><small data-t="ag.role">Porodično gazdinstvo</small></span></figcaption></figure>
+   <div class="x-links"><a class="x-btn x-btn-primary" href="./demos/agro/index.html" target="_blank" rel="noopener" data-t="ag.demo">Probajte demo ↗</a><a class="x-btn x-btn-ghost" href="./farm-workforce-revenue-sr.html" data-t="ag.link">Pogledajte projekat</a></div>
+  </div>
+ </article>
+
+ <div class="x-grid3">
+  <article class="x-card x-rv">
+   <a class="x-card-visual x-card-go" href="./flachauer-gutshof-sr.html" tabindex="-1" aria-hidden="true"><img class="x-case-bg" src="./public/projects/grouporder-header-premium.webp" alt="" loading="lazy"><figure class="x-browser"><div class="x-bar"><i></i><i></i><i></i></div><img src="./public/projects/grouporder-admin.webp" alt="" loading="lazy"></figure></a>
+   <div class="x-card-copy"><p class="x-type" data-t="go.type">Restoran · Digitalno poručivanje</p><h3 data-t="go.title">GroupOrder</h3><p data-t="go.lead">Gosti biraju jela preko ličnog QR linka. Restoran automatski dobija pregled porudžbina, listu za kuhinju i PDF izveštaj.</p><ul class="x-points x-points-sm"><li data-t="go.p1">Manje poziva i rukom pisanih beleški</li><li data-t="go.p2">Tačna porudžbina za svakog gosta</li><li data-t="go.p3">Spremna lista za kuhinju</li></ul><a class="x-more" href="./flachauer-gutshof-sr.html" data-t="go.link">Pogledajte projekat</a></div>
+  </article>
+  <article class="x-card x-rv">
+   <a class="x-card-visual x-card-ac" href="./alpenchalets-flachau-sr.html" tabindex="-1" aria-hidden="true"><img class="x-case-bg" src="./public/projects/alpenchalets-header-premium.webp" alt="" loading="lazy"><figure class="x-browser"><div class="x-bar"><i></i><i></i><i></i></div><img src="./public/projects/alpenchalets-desktop-hero.webp" alt="" loading="lazy"></figure></a>
+   <div class="x-card-copy"><p class="x-type" data-t="ac.type">Turizam · Sajt</p><h3 data-t="ac.title">Alpenchalets Flachauer Gutshof</h3><p data-t="ac.lead">Višejezični sajt za alpske šalete koji predstavlja smeštaj i vodi goste direktno do upita za rezervaciju.</p><ul class="x-points x-points-sm"><li data-t="ac.p1">Premium predstavljanje</li><li data-t="ac.p2">Direktni upiti, bez provizije</li><li data-t="ac.p3">Odličan na telefonu</li></ul><a class="x-more" href="./alpenchalets-flachau-sr.html" data-t="ac.link">Pogledajte projekat</a></div>
+  </article>
+  <article class="x-card x-rv">
+   <a class="x-card-visual x-card-ho" href="./hospitality-operations-sr.html" tabindex="-1" aria-hidden="true"><img class="x-case-bg" src="./public/projects/hospitality-operations-background.webp" alt="" loading="lazy"><div class="x-mini"><div class="x-mini-top"><small>PROPERTY CONTROL</small><b>● Live</b></div><div class="x-mini-kpi"><span><small data-t="ho.m1">Sobe spremne</small><strong>24</strong></span><span><small data-t="ho.m2">Završeni zadaci</small><strong>87%</strong></span></div><div class="x-mini-bars"><i style="--h:38%"></i><i style="--h:54%"></i><i style="--h:47%"></i><i style="--h:72%"></i><i style="--h:64%"></i><i style="--h:91%"></i></div></div></a>
+   <div class="x-card-copy"><p class="x-type" data-t="ho.type">Ugostiteljstvo · Organizacija</p><h3 data-t="ho.title">Čišćenje i održavanje u jednom sistemu</h3><p data-t="ho.lead">Hoteli i smeštaj dobijaju jasan dnevni pregled — od čišćenja i kontrole soba do kvarova, prioriteta i završenih poslova.</p><ul class="x-points x-points-sm"><li data-t="ho.p1">Sobe, spremačice i rasporedi</li><li data-t="ho.p2">Prijava kvarova sa fotografijom</li><li data-t="ho.p3">Status uživo i izveštaji</li></ul><a class="x-more" href="./hospitality-operations-sr.html" data-t="ho.link">Pogledajte projekat</a></div>
+  </article>
+ </div>
+</section>
+
+<section class="x-section x-demos" id="demos">
+ <div class="x-head x-rv"><p class="x-eyebrow" data-t="dm.eyebrow">Koncept sajtovi</p><h2 data-t="dm.title">Probajte ih sami.</h2><p data-t="dm.lead">Tri funkcionalna sajta za male lokalne biznise — svaki sa svojim karakterom i zakazivanjem koje zahtev šalje direktno na WhatsApp.</p></div>
+ <div class="x-grid3">
+  <a class="x-demo x-demo-k x-rv" href="./demos/kod-zore/index.html" target="_blank" rel="noopener">
+   <div class="x-demo-screen"><div class="x-dk-nav"><i>Kod Zore</i><span>Proveri cenu</span></div><svg class="x-dk-sun" viewbox="0 0 120 80" aria-hidden="true"><circle cx="60" cy="48" r="26" fill="#e29a4e"></circle><path d="M0 62 Q30 40 60 56 T120 50 V80 H0Z" fill="#24402f"></path></svg><p class="x-dk-title">Kod Zore,<br>Sokobanja</p><p class="x-dk-sub">Šest soba, doručak koji se pamti i tišina.</p><span class="x-dk-btn">Proveri cenu</span></div>
+   <div class="x-demo-copy"><b>Kod Zore</b><small data-t="dm.k">Pansion · kalkulator cene i upit</small><span data-t="dm.open">Otvori demo ↗</span></div>
+  </a>
+  <a class="x-demo x-demo-o x-rv" href="./demos/ognjiste/index.html" target="_blank" rel="noopener">
+   <div class="x-demo-screen"><div class="x-do-nav"><i>Ognjište</i><span>MENI</span></div><p class="x-do-sub">Domaća kuhinja. Sporo kuvano, na dobroj vatri.</p><span class="x-do-btn">Rezerviši sto →</span><p class="x-do-title">Ognjište</p></div>
+   <div class="x-demo-copy"><b>Ognjište</b><small data-t="dm.o">Restoran · jelovnik i rezervacija stola</small><span data-t="dm.open">Otvori demo ↗</span></div>
+  </a>
+  <a class="x-demo x-demo-s x-rv" href="./demos/salon-stil/index.html" target="_blank" rel="noopener">
+   <div class="x-demo-screen"><div class="x-ds-nav"><b>STIL</b><span>MENI</span></div><p class="x-ds-title">Šišanje<br>bez<br><em>čekanja.</em></p><span class="x-ds-btn">Zakaži termin →</span></div>
+   <div class="x-demo-copy"><b>Salon Stil</b><small data-t="dm.s">Frizerski salon · cenovnik i zakazivanje</small><span data-t="dm.open">Otvori demo ↗</span></div>
+  </a>
+ </div>
+ <p class="x-note x-rv" data-t="dm.note">Demo sajtovi. Imena, kontakti i recenzije su ilustrativni.</p>
+</section>
+
+<section id="services" class="x-section x-services">
+ <div class="x-head x-rv"><p class="x-eyebrow" data-t="svc.eyebrow">Šta pravim</p><h2 data-t="svc.title">Od jednostavnog sajta do kompletnog poslovnog sistema.</h2><p data-t="svc.lead">Svako rešenje se pravi prema vašim kupcima, vašem timu i načinu na koji zaista radite.</p></div>
+ <div class="x-svc-grid">
+  <article class="x-rv"><span>01</span><h3 data-t="svc.1t">Sajtovi i online prodavnice</h3><p data-t="svc.1d">Brzi, višejezični sajtovi i prodavnice koji posetioce pretvaraju u upite i porudžbine.</p><small data-t="svc.1l">SEO · Više jezika · Prodavnica i plaćanje</small></article>
+  <article class="x-rv"><span>02</span><h3 data-t="svc.2t">Rezervacije i poručivanje</h3><p data-t="svc.2d">Jednostavan put od posetioca do rezervacije, porudžbine ili termina.</p><small data-t="svc.2l">QR poručivanje · Forme za rezervaciju · WhatsApp</small></article>
+  <article class="x-rv"><span>03</span><h3 data-t="svc.3t">Aplikacije i poslovni sistemi</h3><p data-t="svc.3d">Evidencije, obračuni i izveštaji prilagođeni načinu na koji vaša firma radi.</p><small data-t="svc.3l">Radnici i zadaci · Troškovi i prihodi · PDF izveštaji</small></article>
+  <article class="x-rv"><span>04</span><h3 data-t="svc.4t">Ugostiteljstvo i smeštaj</h3><p data-t="svc.4d">Kasa, čišćenje i održavanje za hotele, restorane i apartmane.</p><small data-t="svc.4l">Kasa · Čišćenje · Održavanje</small></article>
+  <article class="x-rv"><span>05</span><h3 data-t="svc.5t">Automatizacija</h3><p data-t="svc.5d">Ponavljajući ručni posao pretvoren u brz digitalni proces.</p><small data-t="svc.5l">Obračuni · Dokumenti i QR · Obaveštenja</small></article>
+  <article class="x-rv"><span>06</span><h3 data-t="svc.6t">Testiranje i podrška</h3><p data-t="svc.6d">Testiranje, ažuriranja, hosting i dalji razvoj posle objave.</p><small data-t="svc.6l">Testiranje na računaru i telefonu · Ažuriranja · Podrška</small></article>
+ </div>
+</section>
+
+<section id="process" class="x-light">
+ <div class="x-section">
+  <div class="x-head x-rv"><p class="x-eyebrow" data-t="proc.eyebrow">Kako radimo</p><h2 data-t="proc.title">Od vaše ideje do gotovog proizvoda.</h2><p data-t="proc.lead">Uvek znate šta pravimo, koliko košta i šta sledi.</p></div>
+  <ol class="x-steps">
+   <li class="x-rv"><b>01</b><h3 data-t="proc.1t">Razgovor</h3><p data-t="proc.1d">Objasnite problem, cilj i kako radite danas.</p></li>
+   <li class="x-rv"><b>02</b><h3 data-t="proc.2t">Jasna ponuda</h3><p data-t="proc.2d">Dobijate rešenje, rok i dogovorenu cenu.</p></li>
+   <li class="x-rv"><b>03</b><h3 data-t="proc.3t">Izrada i dorada</h3><p data-t="proc.3d">Isprobate radnu verziju i zajedno doteramo detalje.</p></li>
+   <li class="x-rv"><b>04</b><h3 data-t="proc.4t">Objava i podrška</h3><p data-t="proc.4d">Objavljujem projekat i ostajem dostupan i posle.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section id="about" class="x-section x-about">
+ <figure class="x-portrait x-rv"><img src="./public/people/milos-pantic-about.webp" width="1536" height="1024" alt="Miloš Pantić na poslu" data-t-alt="about.alt" loading="lazy"><figcaption><small data-t="about.role">Nezavisni developer</small><b>MILOŠ PANTIĆ</b></figcaption></figure>
+ <div class="x-about-copy x-rv"><p class="x-eyebrow" data-t="about.eyebrow">Upoznajte Miloša</p><h2 data-t="about.title">Jedan partner — od prve ideje do gotovog proizvoda.</h2><p data-t="about.text">Ja sam Miloš Pantić — većina me zove Panta. Lično planiram, dizajniram i razvijam svaki projekat, pa sarađujete direktno sa osobom koja pravi vaše rešenje. Od premium sajtova i rezervacija do kasa-sistema, organizacije poslovanja i automatizacije po meri, pretvaram svakodnevne poslovne probleme u jasne i pouzdane digitalne proizvode.</p>
+  <ul class="x-checks"><li data-t="about.p1">Direktna i transparentna saradnja</li><li data-t="about.p2">Srpski, engleski i nemački</li><li data-t="about.p3">Po meri vašeg načina rada</li><li data-t="about.p4">Podrška posle objave</li></ul></div>
+</section>
+
+<section id="contact" class="x-section">
+ <div class="x-contact x-rv">
+  <p class="x-eyebrow" data-t="ct.eyebrow">Ideja, projekat ili saradnja</p>
+  <h2 data-t="ct.title">Napravimo nešto što radi za vas.</h2>
+  <p data-t="ct.lead">Opišite ideju ili problem koji želite da rešite. Dobijate direktan odgovor i jasnu ponudu — bez obaveze.</p>
+  <div class="x-contact-actions">
+   <a class="x-btn x-btn-dark" href="https://wa.me/436677622191" target="_blank" rel="noopener"><img src="./public/icons/whatsapp.svg" alt="" width="20" height="20"><span data-t="ct.wa">Pišite na WhatsApp</span></a>
+   <a class="x-btn x-btn-line" href="viber://chat?number=%2B38162460349"><img src="./public/icons/viber.svg" alt="" width="20" height="20"><span data-t="ct.viber">Viber</span></a>
+   <a class="x-btn x-btn-line" href="mailto:info@torlacsolutions.com?subject=Upit%20za%20projekat" data-t-href="ct.mailhref"><img src="./public/icons/email.svg" alt="" width="20" height="20"><span data-t="ct.mail">Pošaljite e-mail</span></a>
+  </div>
+  <small data-t="ct.note">Bez obaveze · Direktan odgovor · SR · EN · DE</small>
+ </div>
+</section>
+</main>
+<footer class="site-footer contact-footer"><div class="footer-brand"><div class="footer-brand-head"><img src="./public/logo/torlac-solutions-logo.svg" alt="Torlac Solutions logo"><div><strong>TORLAC SOLUTIONS</strong><span data-i18n="footer.tagline">Praktična digitalna rešenja</span></div></div></div><div class="footer-contact" aria-label="Contact"><a href="mailto:info@torlacsolutions.com" aria-label="Email Miloš Pantić"><span class="contact-icon"><img src="./public/icons/email.svg" alt=""></span><small>E-mail</small></a><a href="viber://chat?number=%2B38162460349" aria-label="Contact via Viber"><span class="contact-icon"><img src="./public/icons/viber.svg" alt=""></span><small>Viber</small></a><a href="https://wa.me/436677622191" aria-label="Contact via WhatsApp"><span class="contact-icon"><img src="./public/icons/whatsapp.svg" alt=""></span><small>WhatsApp</small></a></div><div class="footer-legal"><small class="footer-copyright" data-i18n="footer.copyright">© 2026 Torlac Solutions · Miloš Pantić. Sva prava zadržana.</small><span><a href="./impressum-sr.html" data-i18n="footer.legal">Pravni podaci</a><a href="./datenschutz-sr.html" data-i18n="footer.privacy">Privatnost</a><a href="#top" data-i18n="footer.top">Nazad na vrh ↑</a></span></div></footer><a class="x-sticky" href="#contact" data-t="sticky">Započnimo projekat</a>
+<script src="./script.js?v=seo-20260912"></script><script src="./home.js?v=seo-20260912"></script><script src="./back-to-top.js?v=seo-20260912"></script><script src="./interface-i18n.js?v=seo-20260912"></script></body></html>
