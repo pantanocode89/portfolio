@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hof-Verwaltung – Demo | Torlac Solutions</title>
+<meta name="description" content="Demo einer App für Arbeiter, Tageslöhne, Kosten und Erlöse eines landwirtschaftlichen Betriebs. Erstellt von Torlac Solutions.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1a12">
+<link rel="icon" href="../../public/logo/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Inter;src:url(../../public/fonts/inter-Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(../../public/fonts/inter-SemiBold.woff) format("woff");font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(../../public/fonts/inter-Bold.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:Inter;src:url(../../public/fonts/inter-ExtraBold.woff) format("woff");font-weight:800;font-display:swap}
+:root{--bg:#0b120d;--card:#132018;--card2:#1a2a20;--line:#ffffff17;--ink:#eef3ea;--mute:#9fb0a2;--wheat:#e9c46a;--leaf:#8fd16a;--red:#ef7b62}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100svh}
+button,input,select{font:inherit;color:inherit}
+.page{display:grid;gap:40px;max-width:1180px;margin:0 auto;padding:28px 16px 40px;align-items:start}
+@media(min-width:980px){.page{grid-template-columns:1fr 430px;padding:56px 32px}}
+.side{max-width:520px}
+.side .back{display:inline-flex;align-items:center;gap:8px;color:var(--mute);text-decoration:none;font-size:14px;font-weight:600;min-height:44px}
+.side .back:hover{color:var(--ink)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--leaf);margin-top:28px}
+.side h1{font-size:clamp(36px,5vw,58px);line-height:1.02;letter-spacing:-.035em;margin:12px 0 18px;font-weight:800}
+.side p{color:var(--mute);font-size:17px}
+.side ul{list-style:none;margin:26px 0;display:grid;gap:12px}
+.side li{display:flex;gap:12px;color:#d6e0d4}
+.side li:before{content:"";flex:0 0 8px;height:8px;margin-top:9px;border-radius:50%;background:var(--wheat)}
+.note{font-size:13px!important;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#ffffff06}
+.phone{background:linear-gradient(180deg,#101b14,#0c140f);border:1px solid #ffffff1f;border-radius:34px;box-shadow:0 40px 120px #0009,inset 0 1px 0 #ffffff12;overflow:hidden;display:flex;flex-direction:column;min-height:min(860px,calc(100svh - 56px))}
+@media(max-width:979px){.phone{border-radius:24px;min-height:auto}.tabs{position:sticky;bottom:0}}
+@media(min-width:980px){.phone{height:min(860px,calc(100svh - 112px));min-height:0;position:sticky;top:56px}.side{padding-top:20px}}
+.top{padding:22px 20px 14px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.top small{display:block;color:var(--mute);font-size:13px;font-weight:600}
+.top h2{font-size:26px;letter-spacing:-.02em;font-weight:800}
+.crop{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:40px;font-size:14px;font-weight:600}
+.body{flex:1;padding:0 16px 18px;overflow:auto}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:#0d1610}
+.tabs button{background:none;border:0;padding:12px 4px 14px;font-size:12px;font-weight:600;color:var(--mute);display:grid;justify-items:center;gap:4px;cursor:pointer;min-height:58px}
+.tabs svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs button[aria-selected=true]{color:var(--wheat)}
+.hero{background:radial-gradient(circle at 85% 0%,#e9c46a2e,transparent 55%),var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:12px}
+.hero small{color:var(--mute);font-size:13px;font-weight:600}
+.hero b{display:block;font-size:34px;letter-spacing:-.03em;font-weight:800;color:var(--wheat);line-height:1.15}
+.hero .sub{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-top:6px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.kpi small{color:var(--mute);font-size:12px;font-weight:600;display:block}
+.kpi b{font-size:18px;white-space:nowrap;font-weight:800;letter-spacing:-.02em}
+.kpi b.pos{color:var(--leaf)}.kpi b.neg{color:var(--red)}
+h3{font-size:15px;font-weight:700;margin:18px 4px 10px;display:flex;justify-content:space-between;align-items:center}
+h3 span{color:var(--mute);font-weight:600;font-size:13px}
+.w{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:8px;transition:border-color .2s,background .2s}
+.w.on{border-color:#8fd16a66;background:linear-gradient(90deg,#8fd16a14,transparent 70%),var(--card)}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:#ffffff10;color:var(--mute)}
+.w.on .av{background:var(--leaf);color:#0b120d}
+.w strong{display:block;font-size:15px;font-weight:700}
+.w small{color:var(--mute);font-size:13px;display:block}
+.w em.pay{display:block;font-style:normal;font-weight:700;font-size:14px;color:var(--leaf);margin-top:2px}
+.w.two{grid-template-columns:42px 1fr}.w.two .btn.sm{margin-top:10px}
+.w .amt{text-align:right;font-weight:700;font-size:15px}
+.w .amt small{display:block;font-weight:600}
+.tog{width:52px;height:32px;border-radius:99px;border:0;background:#ffffff1c;position:relative;cursor:pointer;flex:none}
+.tog:after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .25s}
+.tog[aria-pressed=true]{background:var(--leaf)}.tog[aria-pressed=true]:after{transform:translateX(20px)}
+.wrow{display:flex;gap:10px;align-items:center}
+.kg{display:flex;align-items:center;gap:6px;margin-top:8px}
+.kg button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#ffffff08;cursor:pointer;font-weight:700}
+.kg span{min-width:64px;text-align:center;font-weight:700;font-size:14px}
+.btn{display:flex;width:100%;justify-content:center;align-items:center;gap:8px;min-height:52px;border-radius:16px;border:0;background:var(--wheat);color:#1b1606;font-weight:800;font-size:16px;cursor:pointer;margin-top:12px;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:scale(.98)}
+.btn.ghost{background:#ffffff0d;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{min-height:38px;width:auto;padding:0 14px;font-size:13px;margin:0;border-radius:12px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#ffffff0a;border-radius:14px;padding:4px;margin-bottom:10px}
+.seg button{border:0;background:none;min-height:42px;border-radius:11px;font-weight:700;font-size:14px;color:var(--mute);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card2);color:var(--ink)}
+.form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.form label{display:grid;gap:6px;font-size:12px;font-weight:700;color:var(--mute);margin-bottom:10px;letter-spacing:.04em}
+.form input,.form select{min-height:48px;border-radius:12px;border:1px solid #ffffff22;background:#0b120d;padding:0 12px;font-size:16px;width:100%}
+.form input:focus,.form select:focus{outline:2px solid var(--wheat);outline-offset:1px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{display:flex;justify-content:space-between;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.item small{display:block;color:var(--mute);font-size:12px}
+.item b.pos{color:var(--leaf)}.item b.neg{color:var(--red)}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 14px 10px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:150px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;height:100%}
+.bars i{display:block;border-radius:6px 6px 2px 2px;min-height:3px;transition:height .6s cubic-bezier(.2,.7,.2,1)}
+.bars i.r{background:var(--wheat)}.bars i.c{background:#ef7b62b0}
+.blab{display:flex;gap:8px;margin-top:8px}.blab span{flex:1;text-align:center;font-size:11px;color:var(--mute)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-bottom:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.toast{position:fixed;left:50%;bottom:28px;opacity:0;pointer-events:none;transform:translate(-50%,40px);transition:opacity .3s,background:var(--ink);color:#0b120d;font-weight:700;padding:12px 18px;border-radius:14px;transform .35s cubic-bezier(.2,.7,.2,1);z-index:9;box-shadow:0 10px 40px #0008;font-size:14px;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.empty{color:var(--mute);font-size:14px;padding:12px 4px}
+.reset{background:none;border:0;color:var(--mute);text-decoration:underline;font-size:13px;cursor:pointer;margin-top:16px;min-height:40px}
+@media print{body{background:#fff;color:#000}.side,.tabs,.btn,.reset,.top button,.toast{display:none!important}.page{display:block;padding:0}.phone{border:0;box-shadow:none;background:#fff;min-height:0}.hero,.kpi,.chart,.form,.w{background:#fff!important;border-color:#ccc}.hero b,.kpi b{color:#000!important}.top small,.hero small,.kpi small,.item small{color:#444}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <aside class="side">
+    <a class="back" href="../../index-de.html#projects">← Torlac Solutions</a>
+    <p class="eyebrow">Demo · Landwirtschaftliches Business-System</p>
+    <h1>Arbeiter, Löhne und die Saison — auf einem Bildschirm.</h1>
+    <p>Dies ist eine funktionierende Demo der App, die Betriebe statt eines Notizbuchs nutzen. Probieren Sie es: markieren Sie, wer heute auf dem Feld ist, tragen Sie Kilo ein, erfassen Sie Kosten oder Verkäufe und sehen Sie, wie sich das Saisonergebnis sofort ändert.</p>
+    <ul>
+      <li>Anwesenheit und Löhne — pro Tag oder pro Kilo</li>
+      <li>Wer wie viel verdient hat, was bezahlt ist und wer noch wartet</li>
+      <li>Kosten (Treibstoff, Transport, Dünger) und Ernteverkauf</li>
+      <li>Saisonergebnis pro Woche und druckbarer Bericht</li>
+    </ul>
+    <p class="note">Die Daten in dieser Demo sind erfunden und werden nur in Ihrem Browser gespeichert. Die echte App wird an Kultur, Bezahlung der Arbeiter und benötigte Berichte angepasst.</p>
+  </aside>
+
+  <div class="phone" id="app">
+    <div class="top"><div><small id="dt"></small><h2 id="ttl">Heute</h2></div><select class="crop" id="crop" aria-label="Kultur"><option>Himbeere</option><option>Sauerkirsche</option><option>Weinberg</option></select></div>
+    <div class="body" id="view"></div>
+    <nav class="tabs" role="tablist" id="tabs">
+      <button role="tab" data-t="0" aria-selected="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Heute</button>
+      <button role="tab" data-t="1" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.4 3.6 5.2"/></svg>Arbeiter</button>
+      <button role="tab" data-t="2" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg>Geld</button>
+      <button role="tab" data-t="3" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Saison</button>
+    </nav>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('de-AT')+' RSD';
+const KEY='torlac-agro-demo-v1-de';
+const CROPS={Himbeere:{price:320,kgPay:45,unit:'kg'},Sauerkirsche:{price:110,kgPay:18,unit:'kg'},Weinberg:{price:95,kgPay:12,unit:'kg'}};
+const NAMES=['Dragan Milić','Snežana Petrović','Nikola Jović','Milena Stanković','Zoran Ilić','Jovana Đorđević','Bojan Marković','Vesna Nikolić'];
+const initials=n=>n.split(' ').map(x=>x[0]).join('');
+function seed(){
+  const workers=NAMES.map((n,i)=>({id:'w'+i,name:n,mode:i%3===2?'kg':'day',wage:i%3===2?0:3000+(i%2)*500,earned:0,paid:0}));
+  const weeks=[];let r=0;
+  for(let w=0;w<6;w++){const rev=[0,180000,420000,610000,540000,380000][w],cost=[95000,140000,210000,250000,230000,170000][w];weeks.push({rev,cost})}
+  workers.forEach((w,i)=>{w.earned=60000+i*9000+(i%3)*12000;w.paid=Math.round(w.earned*(i%4===1?0.6:i%4===3?0.85:1)/1000)*1000});
+  return{crop:'Himbeere',workers,today:{},weeks,money:[
+    {t:'c',name:'Treibstoff für Traktor',cat:'Treibstoff',amt:18500,d:'vor 2 Tagen'},
+    {t:'r',name:'Verkauf an Kühlhaus, 420 kg',cat:'Verkauf',amt:134400,d:'gestern'},
+    {t:'c',name:'Transport der Arbeiter',cat:'Transport',amt:6000,d:'gestern'},
+    {t:'c',name:'Kisten, 200 Stk.',cat:'Verpackung',amt:24000,d:'vor 4 Tagen'}]};
+}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.workers)S=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let tab=0,mt='c';
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2200)};
+const crop=()=>CROPS[S.crop];
+const todayPay=w=>{const t=S.today[w.id];if(!t)return 0;return w.mode==='kg'?t.kg*crop().kgPay:w.wage};
+const totals=()=>{
+  const wages=S.workers.reduce((a,w)=>a+w.earned,0),paid=S.workers.reduce((a,w)=>a+w.paid,0);
+  const rev=S.weeks.reduce((a,w)=>a+w.rev,0)+S.money.filter(m=>m.t==='r').reduce((a,m)=>a+m.amt,0);
+  const cost=S.weeks.reduce((a,w)=>a+w.cost,0)+S.money.filter(m=>m.t==='c').reduce((a,m)=>a+m.amt,0);
+  return{wages,paid,owed:wages-paid,rev,cost,net:rev-cost-wages};
+};
+const d=new Date(),days=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+$('dt').textContent=days[d.getDay()][0].toUpperCase()+days[d.getDay()].slice(1)+', '+d.getDate()+'.'+(d.getMonth()+1)+'. · '+S.crop;
+$('crop').value=S.crop;
+
+const V=[
+function(){ // Danas
+  const on=S.workers.filter(w=>S.today[w.id]);const sum=on.reduce((a,w)=>a+todayPay(w),0);const kg=on.reduce((a,w)=>a+(S.today[w.id].kg||0),0);
+  return `<div class="hero"><small>Löhne heute</small><b>${fmt(sum)}</b><div class="sub"><span>${on.length} von ${S.workers.length} Arbeiter auf dem Feld</span><span>${kg} kg geerntet</span></div></div>
+  <h3>Wer heute gearbeitet hat <span>Schalter antippen</span></h3>`+S.workers.map(w=>{const t=S.today[w.id];return `<div class="w ${t?'on':''}"><div class="av">${initials(w.name)}</div><div><strong>${w.name}</strong><small>${w.mode==='kg'?'pro Kilo · '+crop().kgPay+' din/kg':'Tageslohn · '+fmt(w.wage)}</small>${t?`<em class="pay">${fmt(todayPay(w))} danas</em>`:''}${t&&w.mode==='kg'?`<div class="kg"><button data-kg="${w.id}" data-v="-10" aria-label="Weniger">−</button><span>${t.kg} kg</span><button data-kg="${w.id}" data-v="10" aria-label="Mehr">+</button></div>`:''}</div><div class="wrow"><button class="tog" data-on="${w.id}" aria-pressed="${!!t}" aria-label="${w.name} arbeitet heute"></button></div></div>`}).join('')+
+  `<button class="btn" id="close" ${on.length?'':'disabled style="opacity:.4"'}>Tag abschließen und Löhne erfassen</button>`;
+},
+function(){ // Radnici
+  const T=totals();
+  return `<div class="kpis"><div class="kpi"><small>In dieser Saison verdient</small><b>${fmt(T.wages)}</b></div><div class="kpi"><small>Noch zu zahlen</small><b class="${T.owed>0?'neg':'pos'}">${fmt(T.owed)}</b></div></div>
+  <h3>Arbeiter <span>${S.workers.length} gesamt</span></h3>`+S.workers.map(w=>{const o=w.earned-w.paid;return `<div class="w two"><div class="av">${initials(w.name)}</div><div><strong>${w.name}</strong><small>verdient ${fmt(w.earned)} · bezahlt ${fmt(w.paid)}</small>${o>0?`<button class="btn sm" data-pay="${w.id}">Zahlen ${fmt(o)}</button>`:'<em class="pay">✓ alles bezahlt</em>'}</div></div>`}).join('');
+},
+function(){ // Novac
+  return `<div class="seg"><button data-mt="c" aria-pressed="${mt==='c'}">Kosten</button><button data-mt="r" aria-pressed="${mt==='r'}">Verkauf</button></div>
+  <form class="form" id="mf">${mt==='c'?`<label>Kostenart<select id="mc"><option>Treibstoff</option><option>Transport</option><option>Dünger und Pflanzenschutz</option><option>Verpackung</option><option>Maschinen und Service</option></select></label><label>Betrag (RSD)<input id="ma" inputmode="numeric" placeholder="z. B. 12000" required></label>`:
+  `<div class="g2"><label>Menge (kg)<input id="mk" inputmode="numeric" placeholder="z. B. 300" required></label><label>Preis pro kg<input id="mp" inputmode="numeric" value="${crop().price}"></label></div><label>Käufer<input id="mb" placeholder="z. B. Kühlhaus"></label>`}
+  <button class="btn" type="submit">${mt==='c'?'Kosten hinzufügen':'Verkauf hinzufügen'}</button></form>
+  <h3>Letzte Änderungen</h3>`+(S.money.length?S.money.slice(0,8).map(m=>`<div class="item"><div>${m.name}<small>${m.cat} · ${m.d}</small></div><b class="${m.t==='r'?'pos':'neg'}">${m.t==='r'?'+':'−'}${fmt(m.amt)}</b></div>`).join(''):'<p class="empty">Noch keine Einträge.</p>');
+},
+function(){ // Sezona
+  const T=totals();const mx=Math.max(...S.weeks.map(w=>Math.max(w.rev,w.cost)),1);
+  return `<div class="hero"><small>Saisonergebnis · ${S.crop}</small><b style="color:${T.net>=0?'var(--leaf)':'var(--red)'}">${T.net>=0?'+':''}${fmt(T.net)}</b><div class="sub"><span>Erlös − Kosten − Löhne</span></div></div>
+  <div class="kpis"><div class="kpi"><small>Erlös</small><b class="pos">${fmt(T.rev)}</b></div><div class="kpi"><small>Kosten</small><b class="neg">${fmt(T.cost)}</b></div><div class="kpi"><small>Löhne</small><b>${fmt(T.wages)}</b></div><div class="kpi"><small>An Arbeiter gezahlt</small><b>${fmt(T.paid)}</b></div></div>
+  <div class="chart"><div class="legend"><span><i style="background:var(--wheat)"></i>prihod</span><span><i style="background:#ef7b62b0"></i>Kosten</span></div><div class="bars">${S.weeks.map(w=>`<div><i class="r" style="height:${w.rev/mx*100}%"></i><i class="c" style="height:${w.cost/mx*60}%"></i></div>`).join('')}</div><div class="blab">${S.weeks.map((w,i)=>`<span>KW ${i+1}</span>`).join('')}</div></div>
+  <button class="btn" id="print">Druckbericht / PDF</button><button class="reset" id="reset">Demo-Daten zurücksetzen</button>`;
+}];
+const TT=['Heute','Arbeiter','Geld','Saison'];
+function render(){$('view').innerHTML=V[tab]();$('ttl').textContent=TT[tab];document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.t===tab))}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=+b.dataset.t;render();$('view').scrollTop=0};
+$('crop').onchange=e=>{S.crop=e.target.value;save();$('dt').textContent=$('dt').textContent.replace(/· .*$/,'· '+S.crop);render();toast('Kultur: '+S.crop)};
+$('view').addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.on){const id=t.dataset.on,w=S.workers.find(x=>x.id===id);if(S.today[id])delete S.today[id];else S.today[id]={kg:w.mode==='kg'?60:0};save();render()}
+  else if(t.dataset.kg){const x=S.today[t.dataset.kg];x.kg=Math.max(0,x.kg+ +t.dataset.v);save();render()}
+  else if(t.id==='close'){let s=0,n=0;S.workers.forEach(w=>{if(S.today[w.id]){const p=todayPay(w);w.earned+=p;s+=p;n++}});const last=S.weeks[S.weeks.length-1];last.cost+=0;S.today={};save();render();toast(n+' Arbeiter · '+fmt(s)+' als Löhne erfasst')}
+  else if(t.dataset.pay){const w=S.workers.find(x=>x.id===t.dataset.pay),o=w.earned-w.paid;w.paid=w.earned;save();render();toast(w.name+': bezahlt '+fmt(o))}
+  else if(t.dataset.mt){mt=t.dataset.mt;render()}
+  else if(t.id==='print'){window.print()}
+  else if(t.id==='reset'){S=seed();save();tab=0;render();toast('Demo-Daten wurden zurückgesetzt')}
+});
+$('view').addEventListener('submit',e=>{e.preventDefault();
+  if(mt==='c'){const a=+String($('ma').value).replace(/\D/g,'');if(!a){toast('Bitte Betrag eingeben');return}S.money.unshift({t:'c',name:$('mc').value,cat:$('mc').value,amt:a,d:'gerade eben'});S.weeks[S.weeks.length-1].cost+=a;toast('Kosten erfasst: −'+fmt(a))}
+  else{const k=+String($('mk').value).replace(/\D/g,''),p=+String($('mp').value).replace(/[^\d]/g,'')||crop().price;if(!k){toast('Bitte Menge eingeben');return}const a=k*p;S.money.unshift({t:'r',name:'Verkauf'+($('mb').value?' – '+$('mb').value:'')+', '+k+' kg',cat:'Verkauf',amt:a,d:'gerade eben'});S.weeks[S.weeks.length-1].rev+=a;toast('Verkauf erfasst: +'+fmt(a))}
+  S.money=S.money.slice(0,30);save();render()});
+render();
+})();
+</script>
+</body>
+</html>

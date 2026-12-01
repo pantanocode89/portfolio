@@ -1,0 +1,26 @@
+{"seg":{
+"1":["Salon Stil – hairdresser in Zaječar","Salon Stil – Friseur in Zaječar"],"2":["Hair salon in Zaječar. Price list and appointment booking in a few taps.","Friseursalon in Zaječar. Preisliste und Terminbuchung mit wenigen Klicks."],
+"6":["Menu","Menü"],"8":["Navigation","Navigation"],"9":["Close","Schließen"],"10":["Prices","Preise"],"11":["Work","Arbeiten"],"12":["Contact","Kontakt"],"13":["Book","Buchen"],
+"14":["Hairdresser cutting a client’s hair","Friseur schneidet einem Kunden die Haare"],"15":["Haircuts","Haarschnitt"],"16":["waiting.","Wartezeit."],
+"17":["Hair salon in Zaječar. Come at your booked time and leave with the haircut you asked for.","Friseursalon in Zaječar. Kommen Sie zur gebuchten Zeit und gehen Sie mit dem Schnitt, den Sie wollten."],
+"18":["Book an appointment →","Termin buchen →"],"20":["Women’s haircut","Damenhaarschnitt"],"21":["Men’s haircut","Herrenhaarschnitt"],"22":["Beard","Bart"],"23":["Colouring","Färben"],"24":["Blow-dry","Föhnen"],"25":["Hair treatment","Haarpflege"],
+"28":["Tap a service to choose it right away. For longer hair the price is agreed.","Tippen Sie auf eine Leistung, um sie direkt zu wählen. Bei langem Haar nach Vereinbarung."],
+"29":["Glossy wavy hairstyle","Glänzende Wellenfrisur"],"33":["Short textured haircut","Kurzer texturierter Schnitt"],"34":["Precise men’s taper","Präziser Herren-Taper"],
+"38":["First time","Zum ersten Mal"],"39":["with us?","bei uns?"],"40":["Tell us what you want or bring a picture. We talk first, then we cut.","Sagen Sie uns, was Sie möchten, oder bringen Sie ein Bild mit. Erst reden wir, dann schneiden wir."],
+"41":["Opening","Öffnungs-"],"42":["Mon – Fri","Mo – Fr"],"43":["Saturday","Samstag"],"44":["Sunday","Sonntag"],"45":["Where","Wo"],"47":["Zaječar, centre","Zaječar, Zentrum"],"49":["Call","Anrufen"],
+"50":["Concept project, made by","Konzeptprojekt, erstellt von"],"52":[". Name, contact and appointments are illustrative.",". Name, Kontakt und Termine sind fiktiv."],"53":["Photos: Unsplash (Redd Francisco, Hair Spies, Adam Sherez).","Fotos: Unsplash (Redd Francisco, Hair Spies, Adam Sherez)."],
+"54":["Book an appointment","Termin buchen"],"55":["Appointment booking","Terminbuchung"],"56":["Close ×","Schließen ×"],"58":["en-GB","de-AT"],
+"59":["wash, cut, blow-dry","Waschen, Schneiden, Föhnen"],"60":["classic or modern","klassisch oder modern"],"61":["shaping and care","Formen und Pflege"],"62":["colour and care","Farbe und Pflege"],"63":["for every occasion","für jeden Anlass"],"64":["deep regeneration","Tiefenregeneration"],
+"76":["What are","Was"],"77":["we doing?","machen wir?"],"78":["Which","Welcher"],"79":["day?","Tag?"],"80":["← Back","← Zurück"],"82":["What","Um wie viel"],"83":["time?","Uhr?"],"84":["Your","Ihr"],"85":["name?","Name?"],
+"86":["Full name","Vor- und Nachname"],"88":["Next →","Weiter →"],"89":["Almost","Fast"],"90":["RSD, about","RSD, ca."],"91":["min. Name:","Min. Name:"],"92":["Send via WhatsApp","Per WhatsApp senden"],
+"94":["The appointment is confirmed once the salon replies.","Der Termin gilt, sobald der Salon antwortet."],"98":["Enter your name.","Bitte Namen eingeben."],"99":["Hello, I would like an appointment:","Hallo, ich hätte gern einen Termin:"],"102":[". Name:",". Name:"]
+},
+"raw":[
+["['ned','pon','uto','sre','čet','pet','sub']","['Sun','Mon','Tue','Wed','Thu','Fri','Sat']","['So','Mo','Di','Mi','Do','Fr','Sa']"],
+["<span>bez</span>","<span>without</span>","<span>ohne</span>"],
+["<br>vreme</h2>","<br>hours</h2>","<br>zeiten</h2>"],["<br>smo</h2>","<br>we are</h2>","<br>wir sind</h2>"],
+["<b>zatvoreno</b>","<b>closed</b>","<b>geschlossen</b>"],
+["' u '+st.t","' at '+st.t","' um '+st.t"],["} u ${st.t}","} at ${st.t}","} um ${st.t}"],
+["gotovo.</h3>","done.</h3>","geschafft.</h3>"],
+["fmt(x[2])} din</span>","fmt(x[2])} RSD</span>","fmt(x[2])} RSD</span>"],["fmt(x[2])} din</small>","fmt(x[2])} RSD</small>","fmt(x[2])} RSD</small>"]
+]}

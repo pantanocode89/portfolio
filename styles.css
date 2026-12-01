@@ -237,3 +237,8 @@ html{overflow-x:clip}.intro-active{overflow:hidden}.intro-sequence{min-width:0}.
 .cx-cta .cx-btn{background:#0e1609;color:#fff;box-shadow:none}
 @media(max-width:900px){.cx-phones{grid-template-columns:repeat(2,minmax(0,1fr))}.cx-phones-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.cx-phones-3{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.cx-phones-3 figure{flex:0 0 68%;scroll-snap-align:start}.cx-btn{width:100%}}
+.cx-shot{display:block;max-width:1100px;margin-top:26px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#0d0f0d;box-shadow:0 40px 100px rgba(0,0,0,.55);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.cx-shot:hover{transform:translateY(-4px)}
+.cx-shot img{display:block;width:100%;height:auto}
+.cx-bar{display:flex;gap:6px;align-items:center;height:30px;padding:0 12px;background:#1a1d1a;border-bottom:1px solid rgba(255,255,255,.08)}
+.cx-bar i{width:9px;height:9px;border-radius:50%;background:#ef6b5b}.cx-bar i:nth-child(2){background:#f2c14e}.cx-bar i:nth-child(3){background:#5ec26a}

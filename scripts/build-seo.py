@@ -153,6 +153,15 @@ def build(node):
                 for name in PAGES:
                     href=re.sub(r'^(\./)?'+re.escape(name)+r'(?:-sr|-de)?\.html(?=[?#]|$)', './'+filename(name,lang), href)
                 el.set('href',href)
+            # demo sites and their screenshots follow the page language
+            for el in doc.xpath('//a[@href]'):
+                m=re.match(r'^\./demos/([\w-]+)/index(?:-en|-de)?\.html(#.*)?$', el.get('href'))
+                if m:
+                    name=('index' if lang=='sr' else 'index-'+lang)+'.html'
+                    if not (ROOT/'demos'/m.group(1)/name).exists(): name='index.html'
+                    el.set('href','./demos/'+m.group(1)+'/'+name+(m.group(2) or ''))
+            for el in doc.xpath('//img[@src]'):
+                el.set('src', re.sub(r'-demo-(sr|en|de)\.webp$', '-demo-'+lang+'.webp', el.get('src')))
             for el in doc.xpath('//script[@src] | //link[@rel="stylesheet"]'):
                 key = 'src' if el.tag=='script' else 'href'
                 el.set(key, re.sub(r'\?v=[^#]*', '?v=seo-20260912', el.get(key)))

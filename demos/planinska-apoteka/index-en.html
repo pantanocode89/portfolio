@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../public/logo/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planinska apoteka · Herbs from Stara Planina</title>
+<meta name="description" content="Herbal teas, tinctures and balms from herbs picked on Stara Planina. Small batches, clear ingredients, delivery across Serbia.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f7f1e5;--ink:#25382c;--pine:#274234;--clay:#b75e38;--sun:#e1b55d;--muted:#5f695e;--line:#25382c26}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 'DM Sans',Arial,sans-serif}
+body.lock{overflow:hidden}
+a{color:inherit}button{font-family:inherit}
+.w{max-width:1160px;margin:auto;padding:0 24px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;letter-spacing:-.025em;line-height:1.08;margin:0}
+.ey{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--clay);margin:0 0 14px}
+.btn{display:inline-block;background:var(--pine);color:#fff;padding:14px 22px;text-decoration:none;font:700 14px 'DM Sans',sans-serif;border:0;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--clay)}.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.full{width:100%;text-align:center}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:#f7f1e5f0;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:20px}
+.logo{font:700 24px Fraunces,serif;text-decoration:none;letter-spacing:-.02em;line-height:1.1}
+.logo small{display:block;font:700 9px 'DM Sans';letter-spacing:.2em;text-transform:uppercase;color:var(--clay)}
+.links{display:flex;gap:26px;font-size:14px;font-weight:700}.links a{text-decoration:none}.links a:hover{color:var(--clay)}
+.tools{display:flex;gap:10px;align-items:center}
+.cartbtn{display:flex;align-items:center;gap:8px;background:var(--pine);color:#fff;border:0;padding:10px 14px;font:700 14px 'DM Sans';cursor:pointer}
+.cartbtn:hover{background:var(--clay)}
+.cartbtn b{background:var(--sun);color:var(--ink);min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;font-size:12px;padding:0 6px}
+.cartbtn.bump{animation:bump .35s}@keyframes bump{50%{transform:scale(1.08)}}
+.burger{display:none;background:none;border:1px solid var(--line);width:42px;height:42px;cursor:pointer;font-size:20px;color:var(--ink)}
+.mnav{display:none;border-top:1px solid var(--line);padding:8px 0 16px}
+.mnav a{display:block;padding:12px 0;font-weight:700;text-decoration:none;border-bottom:1px solid var(--line)}
+.mnav.open{display:block}
+
+/* hero */
+.hero{min-height:660px;display:flex;align-items:center;background:linear-gradient(90deg,var(--paper) 5%,#f7f1e5d9 38%,#f7f1e500 72%),url('assets/hero.webp') center/cover}
+.hero .w{width:100%}
+h1{font-size:clamp(50px,7.5vw,98px);max-width:640px}h1 em{font-style:italic;color:var(--clay);padding-right:.08em}
+.lead{max-width:470px;font-size:19px;color:var(--muted);margin:22px 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.bar{background:var(--pine);color:#f7f1e5;padding:15px 0;font:600 14px 'DM Sans';letter-spacing:.04em}
+.bar .w{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+
+/* products */
+section{padding:96px 0}section.w{padding:96px 24px}
+.head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:38px}
+.head h2{font-size:clamp(36px,5vw,58px);max-width:600px}.head p{color:var(--muted);max-width:340px;margin:0}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.product{background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.product img{width:100%;display:block;aspect-ratio:1;object-fit:cover}
+.product .copy{padding:24px;display:flex;flex-direction:column;flex:1}
+.kicker{font-size:11px;color:var(--clay);text-transform:uppercase;letter-spacing:.14em;font-weight:700}
+.product h3{font-size:29px;margin:10px 0 8px}
+.product p{color:var(--muted);margin:0 0 16px;font-size:15px}
+.product details{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding:12px 0}
+.product summary{cursor:pointer;font-weight:700;color:var(--ink);list-style:none}.product summary::-webkit-details-marker{display:none}
+.product summary:after{content:" +";color:var(--clay)}.product details[open] summary:after{content:" –"}
+.product details p{margin:8px 0 0;font-size:14px}.product details strong{color:var(--ink)}
+.sizes{display:flex;gap:8px;margin:14px 0 0}
+.sizes button{flex:1;border:1px solid var(--line);background:transparent;padding:9px 6px;font:700 13px 'DM Sans';color:var(--ink);cursor:pointer}
+.sizes button.on{border-color:var(--pine);background:var(--pine);color:#fff}
+.buy{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:16px;margin-top:auto;gap:10px}
+.buy .price{font:700 22px Fraunces,serif}
+.buy button{border:0;background:var(--sun);color:var(--ink);padding:12px 16px;font:700 14px 'DM Sans';cursor:pointer;transition:.2s}
+.buy button:hover{background:var(--clay);color:#fff}
+.buy button.done{background:var(--pine);color:#fff}
+.spacer{height:14px}
+
+/* story */
+.story{background:var(--pine);color:#f7f1e5}.story .ey{color:var(--sun)}
+.story h2{font-size:clamp(36px,5vw,58px);max-width:650px}
+.story>.w>p{max-width:620px;color:#d6ded4;font-size:18px}
+.ritual{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.ritual div{border-top:1px solid #ffffff4d;padding-top:18px}
+.ritual b{color:var(--sun);font:700 12px 'DM Sans';letter-spacing:.15em}
+.ritual h3{font-size:25px;margin:9px 0}.ritual p{font-size:15px;margin:0;color:#d6ded4}
+
+/* faq */
+.faqgrid{display:grid;grid-template-columns:1fr 1.4fr;gap:60px}
+.faqgrid h2{font-size:clamp(36px,5vw,54px)}
+.faq details{border-top:1px solid var(--line);padding:20px 0}.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-size:18px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--clay);font-size:24px;line-height:1}.faq details[open] summary:after{content:"–"}
+.faq p{color:var(--muted);margin:10px 0 0}
+.note{border:1px solid var(--line);padding:22px 24px;background:#fff9ef;color:var(--muted);font-size:14px;margin-top:40px}.note b{color:var(--ink)}
+
+/* contact */
+.contact{background:#efe6d4}
+.cgrid{display:grid;grid-template-columns:1fr 1.2fr;gap:60px}
+.contact h2{font-size:clamp(36px,5vw,54px);margin-bottom:18px}
+.info p{margin:0 0 8px;color:var(--muted)}.info strong{color:var(--ink)}
+form{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:6px;font-size:13px;font-weight:700}
+input,select,textarea{width:100%;padding:13px 14px;border:1px solid #25382c40;background:#fff;font:15px 'DM Sans',sans-serif;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pine);outline-offset:-1px}
+input.err,textarea.err{border-color:#c0392b;background:#fff5f3}
+.msg{min-height:22px;margin:0;font-weight:700;color:var(--pine)}
+.msg.bad{color:#c0392b}
+
+footer{padding:48px 0 28px;background:#1c2f25;color:#c9d2c6;font-size:14px}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}
+footer h4{color:#fff;margin:0 0 10px;font-size:14px}footer a{display:block;text-decoration:none;margin-bottom:6px}footer a:hover{color:var(--sun)}
+.flogo{font:700 22px Fraunces,serif;color:#fff;margin-bottom:8px}
+.copyr{border-top:1px solid #ffffff22;margin-top:32px;padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* cart drawer */
+.overlay{position:fixed;inset:0;background:#1c2f2580;opacity:0;pointer-events:none;transition:.25s;z-index:40}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:var(--paper);z-index:50;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
+.dhead h3{font-size:26px}
+.x{background:none;border:0;font-size:28px;cursor:pointer;color:var(--ink);line-height:1}
+.dbody{flex:1;overflow:auto;padding:8px 24px}
+.item{display:grid;grid-template-columns:72px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+.item img{width:72px;height:72px;object-fit:cover}
+.item h4{margin:0;font:700 17px Fraunces,serif}.item small{color:var(--muted)}
+.qty{display:flex;align-items:center;margin-top:8px}
+.qty button{width:30px;height:30px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:16px;color:var(--ink)}
+.qty span{width:34px;text-align:center;font-weight:700}
+.item .r{text-align:right}.item .r b{display:block}
+.rm{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:12px;margin-top:8px;padding:0}
+.empty{text-align:center;padding:60px 10px;color:var(--muted)}.empty h4{font:700 22px Fraunces,serif;color:var(--ink);margin:0 0 8px}
+.dfoot{border-top:1px solid var(--line);padding:18px 24px 24px;background:#fff9ef}
+.ship{font-size:13px;color:var(--muted);margin-bottom:12px}
+.prog{height:6px;background:#25382c1a;margin-top:6px}.prog i{display:block;height:100%;background:var(--sun);transition:.3s}
+.sum{display:flex;justify-content:space-between;margin:4px 0;font-size:15px}
+.sum.total{font:700 20px Fraunces,serif;margin:10px 0 16px}
+.checkout form{gap:12px;padding:16px 0}
+.back{background:none;border:0;padding:0;color:var(--muted);cursor:pointer;text-decoration:underline;font-size:14px;justify-self:start}
+.radio{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;border:1px solid var(--line);padding:12px;background:#fff;cursor:pointer}
+.radio input{width:auto;margin-top:4px}
+.done-box{text-align:center;padding:50px 10px}.done-box .ok{width:64px;height:64px;border-radius:50%;background:var(--pine);color:#fff;display:grid;place-items:center;font-size:30px;margin:0 auto 18px}
+.done-box h4{font:700 26px Fraunces,serif;margin:0 0 10px}.done-box p{color:var(--muted)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:13px 18px;font-weight:700;font-size:14px;z-index:60;transition:.3s;opacity:0;max-width:calc(100% - 32px)}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+@media(max-width:860px){
+  .links,.tools .btn{display:none}.burger{display:block}
+  .products,.ritual{grid-template-columns:1fr}
+  .faqgrid,.cgrid{grid-template-columns:1fr;gap:32px}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .hero{min-height:600px;background:linear-gradient(#f7f1e5e6,#f7f1e5b3),url('assets/hero.webp') center/cover}
+  .head{display:block}.head p{margin-top:15px}
+}
+@media(max-width:520px){section{padding:72px 0}section.w{padding:72px 24px}.hero{min-height:560px}.row,.fgrid{grid-template-columns:1fr}.cartbtn span{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="w">
+    <nav>
+      <a class="logo" href="#">Planinska apoteka<small>Herbs from Stara Planina</small></a>
+      <div class="links"><a href="#bilje">Products</a><a href="#prica">Our story</a><a href="#pitanja">FAQ</a><a href="#kontakt">Contact</a></div>
+      <div class="tools">
+        <a class="btn ghost" href="#bilje" style="padding:10px 14px">Collection</a>
+        <button class="cartbtn" id="openCart" aria-label="Open cart"><span>Cart</span><b id="count">0</b></button>
+        <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+    <div class="mnav" id="mnav"><a href="#bilje">Products</a><a href="#prica">Our story</a><a href="#pitanja">FAQ</a><a href="#kontakt">Contact</a></div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="w">
+    <p class="ey">Picked slowly, high in the mountains</p>
+    <h1>The scent <em>of the mountain</em> in your cup.</h1>
+    <p class="lead">Teas, tinctures and balms from herbs growing on the slopes of Stara Planina. We pick them by hand, dry them naturally and pack them in small batches.</p>
+    <div class="cta"><a class="btn" href="#bilje">See the products</a><a class="btn ghost" href="#prica">How they are made</a></div>
+  </div>
+</section>
+
+<div class="bar"><div class="w"><span>✦ Hand-picked herbs</span><span>✦ Small batches</span><span>✦ No artificial flavours</span><span>✦ Free delivery over 3,000 RSD</span></div></div>
+
+<section id="bilje" class="w">
+  <div class="head">
+    <div><p class="ey">From our workshop</p><h2>Three products, one mountain.</h2></div>
+    <p>Every product has a short, clear list of ingredients. We don’t promise miracles — just quality herbs and a little time for yourself.</p>
+  </div>
+  <div class="products">
+
+    <article class="product" data-id="caj">
+      <img src="assets/caj.webp" alt="Bowl of dried chamomile, yarrow and thyme blend next to a cup of tea">
+      <div class="copy">
+        <span class="kicker">Tea blend</span>
+        <h3>Morning in the Meadow</h3>
+        <p>Chamomile, yarrow and wild thyme. A mild, floral blend for a calm start to the day.</p>
+        <details><summary>Ingredients and preparation</summary>
+          <p><strong>Ingredients:</strong> chamomile flower 50%, yarrow 30%, wild thyme 20%.</p>
+          <p><strong>Preparation:</strong> pour 250 ml of water at about 90 °C over one teaspoon and leave covered for 5 to 7 minutes.</p>
+        </details>
+        <div class="sizes"></div>
+        <div class="spacer"></div>
+        <div class="buy"><span class="price"></span><button class="add">Add to cart</button></div>
+      </div>
+    </article>
+
+    <article class="product" data-id="tinktura">
+      <img src="assets/tinktura.webp" alt="Two dark glass dropper bottles surrounded by yarrow and thyme">
+      <div class="copy">
+        <span class="kicker">Herbal tincture</span>
+        <h3>Mountain Drop</h3>
+        <p>Alcohol extract of wild thyme and yarrow, in a dark glass dropper bottle.</p>
+        <details><summary>Ingredients and use</summary>
+          <p><strong>Ingredients:</strong> wild thyme, yarrow, ethanol 40%.</p>
+          <p><strong>Use:</strong> dilute 10 to 15 drops in a glass of water, up to twice a day. Not intended for children.</p>
+        </details>
+        <div class="sizes"></div>
+        <div class="spacer"></div>
+        <div class="buy"><span class="price"></span><button class="add">Add to cart</button></div>
+      </div>
+    </article>
+
+    <article class="product" data-id="melem">
+      <img src="assets/melem.webp" alt="Glass jar of calendula balm next to honeycomb, calendula and lavender flowers">
+      <div class="copy">
+        <span class="kicker">Skin care</span>
+        <h3>Calendula Balm</h3>
+        <p>A rich yet light texture with calendula, beeswax and olive oil, for everyday care of dry skin.</p>
+        <details><summary>Ingredients and use</summary>
+          <p><strong>Ingredients:</strong> olive oil macerated with calendula, beeswax, lavender essential oil.</p>
+          <p><strong>Use:</strong> apply a thin layer to clean skin and massage in gently. For external use only.</p>
+        </details>
+        <div class="sizes"></div>
+        <div class="spacer"></div>
+        <div class="buy"><span class="price"></span><button class="add">Add to cart</button></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="story" id="prica">
+  <div class="w">
+    <p class="ey">From meadow to shelf</p>
+    <h2>We don’t rush. Plants know their rhythm.</h2>
+    <p>We pick when the plant has the most scent and character, dry it naturally and pack it in small batches. Our products are not medicine, but an honest invitation to make a little more room for yourself in everyday life.</p>
+    <div class="ritual">
+      <div><b>01</b><h3>Harvest</h3><p>We pick herbs by hand, at the right time of year and only where they grow naturally.</p></div>
+      <div><b>02</b><h3>Drying</h3><p>We dry them slowly, in shade and fresh air, so they keep their colour and aroma.</p></div>
+      <div><b>03</b><h3>Ritual</h3><p>The rest is up to you: a cup of warm water, a few drops or a quiet moment.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="w" id="pitanja">
+  <div class="faqgrid">
+    <div><p class="ey">FAQ</p><h2>Before you order.</h2></div>
+    <div class="faq">
+      <details open><summary>How and when does my order arrive?</summary><p>We ship by courier across Serbia. Orders received by 12 noon are shipped the same day, and the parcel arrives in 1 to 3 working days.</p></details>
+      <details><summary>How much is delivery?</summary><p>Delivery costs 390 RSD and is free for orders over 3,000 RSD.</p></details>
+      <details><summary>How can I pay?</summary><p>Cash on delivery to the courier, or by bank transfer after you receive the order confirmation.</p></details>
+      <details><summary>How long do the products last?</summary><p>The tea keeps its full aroma for 12 months, the tincture for 3 years and the balm for 12 months after opening. Store in a dry, dark place.</p></details>
+    </div>
+  </div>
+  <div class="note"><b>Note:</b> Our products are intended for general care and enjoyment and are not a substitute for medical advice or treatment. If you are pregnant, breastfeeding, have a chronic condition or take medication, consult a doctor or pharmacist before using the tincture.</div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="w cgrid">
+    <div class="info">
+      <p class="ey">Contact</p>
+      <h2>Write to us.</h2>
+      <p>Have a question about ingredients, a gift set or a larger order? We reply within one working day.</p><br>
+      <p><strong>Workshop:</strong> Topli Do bb, 18320 Dimitrovgrad</p>
+      <p><strong>Phone:</strong> <a href="tel:+381601234567">+381 60 123 4567</a></p>
+      <p><strong>Email:</strong> <a href="mailto:zdravo@planinska-apoteka.rs">zdravo@planinska-apoteka.rs</a></p>
+      <p><strong>Opening hours:</strong> Monday–Friday, 9 am–5 pm</p>
+    </div>
+    <form id="contactForm" novalidate>
+      <div class="row">
+        <label>Full name<input name="ime" required autocomplete="name"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      </div>
+      <label>Topic<select name="tema"><option>Question about a product</option><option>Order and delivery</option><option>Gift set</option><option>Partnership</option></select></label>
+      <label>Message<textarea name="poruka" rows="5" required></textarea></label>
+      <button class="btn">Send message</button>
+      <p class="msg" id="contactMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <div class="fgrid">
+      <div><div class="flogo">Planinska apoteka</div><p>Herbal teas, tinctures and balms from a small workshop on Stara Planina.</p></div>
+      <div><h4>Shop</h4><a href="#bilje">Products</a><a href="#pitanja">Delivery and payment</a><a href="#kontakt">Gift sets</a></div>
+      <div><h4>Contact</h4><a href="tel:+381601234567">+381 60 123 4567</a><a href="mailto:zdravo@planinska-apoteka.rs">zdravo@planinska-apoteka.rs</a><a href="#">Instagram</a></div>
+    </div>
+    <div class="copyr"><span>© 2026 Planinska apoteka</span><span>Concept demo website. The shop, prices and contacts are fictional.</span></div>
+  </div>
+</footer>
+
+<!-- korpa -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Cart" aria-hidden="true">
+  <div class="dhead"><h3 id="dtitle">Your cart</h3><button class="x" id="closeCart" aria-label="Close cart">×</button></div>
+  <div class="dbody" id="dbody"></div>
+  <div class="dfoot" id="dfoot"></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const PRODUCTS={
+  caj:{name:'Morning in the Meadow',img:'assets/caj.webp',sizes:[{l:'50 g',p:620},{l:'100 g',p:1090}]},
+  tinktura:{name:'Mountain Drop',img:'assets/tinktura.webp',sizes:[{l:'30 ml',p:890},{l:'50 ml',p:1290}]},
+  melem:{name:'Calendula Balm',img:'assets/melem.webp',sizes:[{l:'30 ml',p:740},{l:'60 ml',p:1290}]}
+};
+const SHIP=390, FREE=3000;
+const rsd=n=>n.toLocaleString('en-GB')+' RSD';
+const $=s=>document.querySelector(s);
+
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem('pa-cart-en'))||[]}catch(e){cart=[]}
+const save=()=>{try{localStorage.setItem('pa-cart-en',JSON.stringify(cart))}catch(e){}};
+
+/* kartice proizvoda: izbor pakovanja i dodavanje */
+document.querySelectorAll('.product').forEach(card=>{
+  const p=PRODUCTS[card.dataset.id];let sel=0;
+  const sizes=card.querySelector('.sizes'),price=card.querySelector('.price'),add=card.querySelector('.add');
+  p.sizes.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=s.l;b.onclick=()=>{sel=i;draw()};sizes.appendChild(b)});
+  function draw(){price.textContent=rsd(p.sizes[sel].p);[...sizes.children].forEach((b,i)=>b.classList.toggle('on',i===sel))}
+  draw();
+  add.onclick=()=>{
+    addItem(card.dataset.id,sel);
+    add.textContent='Added ✓';add.classList.add('done');
+    setTimeout(()=>{add.textContent='Add to cart';add.classList.remove('done')},1400);
+    toast(p.name+' ('+p.sizes[sel].l+') is in your cart');
+  };
+});
+
+function addItem(id,s){const f=cart.find(i=>i.id===id&&i.s===s);f?f.q++:cart.push({id,s,q:1});update();const b=$('#openCart');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
+const subtotal=()=>cart.reduce((a,i)=>a+PRODUCTS[i.id].sizes[i.s].p*i.q,0);
+const shipping=()=>subtotal()>=FREE||!cart.length?0:SHIP;
+
+let view='cart';
+function update(){save();$('#count').textContent=cart.reduce((a,i)=>a+i.q,0);render()}
+
+function render(){
+  const body=$('#dbody'),foot=$('#dfoot');
+  if(view==='done')return;
+  if(!cart.length){
+    view='cart';$('#dtitle').textContent='Your cart';
+    body.innerHTML='<div class="empty"><h4>Your cart is empty</h4><p>Add a tea, tincture or balm from our collection.</p></div>';
+    foot.innerHTML='<a class="btn full" href="#bilje" data-close>See the products</a>';return;
+  }
+  const sub=subtotal(),sh=shipping(),left=FREE-sub;
+  const totals=`<div class="sum"><span>Products</span><span>${rsd(sub)}</span></div><div class="sum"><span>Delivery</span><span>${sh?rsd(sh):'besplatna'}</span></div><div class="sum total"><span>Total</span><span>${rsd(sub+sh)}</span></div>`;
+  if(view==='cart'){
+    $('#dtitle').textContent='Your cart';
+    body.innerHTML=cart.map((i,k)=>{const p=PRODUCTS[i.id],s=p.sizes[i.s];return `<div class="item"><img src="${p.img}" alt=""><div><h4>${p.name}</h4><small>${s.l} · ${rsd(s.p)}</small><div class="qty"><button data-dec="${k}" aria-label="Decrease quantity">−</button><span>${i.q}</span><button data-inc="${k}" aria-label="Increase quantity">+</button></div></div><div class="r"><b>${rsd(s.p*i.q)}</b><button class="rm" data-rm="${k}">Remove</button></div></div>`}).join('');
+    foot.innerHTML=`<div class="ship">${left>0?`Another <b>${rsd(left)}</b> to free delivery.`:'<b>You’ve reached free delivery.</b>'}<div class="prog"><i style="width:${Math.min(100,sub/FREE*100)}%"></i></div></div>${totals}<button class="btn full" id="toCheckout">Continue to checkout</button>`;
+    $('#toCheckout').onclick=()=>{view='checkout';render()};
+  }else if(view==='checkout'){
+    $('#dtitle').textContent='Delivery details';
+    body.innerHTML=`<div class="checkout"><form id="orderForm" novalidate>
+      <button type="button" class="back" id="backCart">← Back to cart</button>
+      <label>Full name<input name="ime" required autocomplete="name"></label>
+      <label>Phone<input name="tel" type="tel" required autocomplete="tel" placeholder="06x xxx xxxx"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Street and number<input name="adresa" required autocomplete="street-address"></label>
+      <div class="row"><label>Postcode<input name="pb" required inputmode="numeric" pattern="[0-9]{5}" autocomplete="postal-code"></label><label>Town<input name="mesto" required autocomplete="address-level2"></label></div>
+      <label class="radio"><input type="radio" name="pl" value="pouzecem" checked> Cash on delivery to the courier</label>
+      <label class="radio"><input type="radio" name="pl" value="racun"> Bank transfer (instructions sent by email)</label>
+      <label>Note (optional)<textarea name="nap" rows="2"></textarea></label>
+      <p class="msg bad" id="orderMsg" role="status"></p>
+    </form></div>`;
+    foot.innerHTML=`${totals}<button class="btn full" id="placeOrder">Order · ${rsd(sub+sh)}</button>`;
+    $('#backCart').onclick=()=>{view='cart';render()};
+    $('#placeOrder').onclick=placeOrder;
+  }
+}
+
+function validate(form){
+  let ok=true;
+  form.querySelectorAll('input[required],textarea[required]').forEach(el=>{
+    const bad=!el.value.trim()||!el.checkValidity();el.classList.toggle('err',bad);if(bad)ok=false;
+    el.oninput=()=>el.classList.remove('err');
+  });
+  return ok;
+}
+
+function placeOrder(){
+  const f=$('#orderForm');
+  if(!validate(f)){$('#orderMsg').textContent='Check the marked fields. The postcode has 5 digits.';f.querySelector('.err').focus();return}
+  const d=new FormData(f),nr='PA-'+Math.floor(10000+Math.random()*90000),total=subtotal()+shipping();
+  view='done';
+  $('#dtitle').textContent='Thank you!';
+  $('#dbody').innerHTML=`<div class="done-box"><div class="ok">✓</div><h4>Order received</h4><p>Order number: <b>${nr}</b><br>Total to pay: <b>${rsd(total)}</b></p><p>We sent the confirmation to <b>${d.get('email')}</b>. We will ship the parcel to ${d.get('adresa')}, ${d.get('pb')} ${d.get('mesto')}.</p></div>`;
+  $('#dfoot').innerHTML='<button class="btn full" data-close>Back to the website</button>';
+  cart=[];save();$('#count').textContent=0;
+}
+
+/* otvaranje i zatvaranje korpe */
+function openCart(){if(view==='done')view='cart';render();$('#drawer').classList.add('open');$('#overlay').classList.add('open');$('#drawer').setAttribute('aria-hidden','false');document.body.classList.add('lock')}
+function closeCart(){$('#drawer').classList.remove('open');$('#overlay').classList.remove('open');$('#drawer').setAttribute('aria-hidden','true');document.body.classList.remove('lock');if(view==='done'){view='cart';render()}}
+$('#openCart').onclick=openCart;$('#closeCart').onclick=closeCart;$('#overlay').onclick=closeCart;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
+$('#drawer').addEventListener('click',e=>{
+  const t=e.target;
+  if(t.dataset.inc){cart[t.dataset.inc].q++;update()}
+  else if(t.dataset.dec){const i=cart[t.dataset.dec];i.q>1?i.q--:cart.splice(t.dataset.dec,1);update()}
+  else if(t.dataset.rm){cart.splice(t.dataset.rm,1);update()}
+  else if(t.hasAttribute('data-close'))closeCart();
+});
+
+/* mobilni meni */
+$('#burger').onclick=()=>{const m=$('#mnav'),o=m.classList.toggle('open');$('#burger').setAttribute('aria-expanded',o);$('#burger').textContent=o?'×':'☰'};
+document.querySelectorAll('#mnav a').forEach(a=>a.onclick=()=>{$('#mnav').classList.remove('open');$('#burger').textContent='☰'});
+
+/* kontakt forma */
+$('#contactForm').onsubmit=e=>{
+  e.preventDefault();const f=e.target,m=$('#contactMsg');
+  if(!validate(f)){m.className='msg bad';m.textContent='Fill in all fields and check your email address.';return}
+  m.className='msg';m.textContent='Thank you! Your message has been sent, we reply within one working day.';f.reset();
+};
+
+let tm;function toast(t){const el=$('#toast');el.textContent='✓ '+t;el.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>el.classList.remove('show'),2200)}
+
+update();
+</script>
+</body>
+</html>

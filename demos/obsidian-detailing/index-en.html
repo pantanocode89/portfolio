@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../public/logo/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obsidian Detailing · Premium car care, Novi Sad</title>
+<meta name="description" content="Paint correction, ceramic coating and deep interior cleaning in Novi Sad. Book a free vehicle assessment.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#071019;--card:#0c1720;--card2:#101e29;--ink:#eef5fa;--muted:#94a6b5;--line:#ffffff1f;--a:#44c4ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,Arial,sans-serif}
+a{color:inherit}.w{max-width:1160px;margin:auto;padding:0 24px}
+h1,h2,h3{margin:0;letter-spacing:-.03em;line-height:1}
+.ey{color:var(--a);font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;margin:0 0 14px}
+.btn{display:inline-block;background:var(--a);color:#061018;padding:16px 24px;text-decoration:none;font:700 15px Archivo,sans-serif;border:0;cursor:pointer;transition:.2s}
+.btn:hover{background:#fff}.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px #ffffff66}.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--a);color:var(--a)}
+header{position:absolute;z-index:10;inset:0 0 auto}
+nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0;gap:20px}
+.logo{letter-spacing:.3em;font-weight:900;text-decoration:none;font-size:18px}.logo span{color:var(--a)}
+.links{display:flex;gap:30px;font-size:14px;font-weight:500}.links a{text-decoration:none;opacity:.85}.links a:hover{opacity:1;color:var(--a)}
+.tel{font-weight:700;text-decoration:none;font-size:14px;border:1px solid #ffffff44;padding:9px 14px}.tel:hover{border-color:var(--a);color:var(--a)}
+.hero{min-height:780px;display:grid;align-items:end;background:linear-gradient(90deg,#071019 12%,#071019cc 42%,#07101900 75%),linear-gradient(0deg,#071019,#07101900 30%),url('assets/detailing-hero.webp') center/cover}
+.hero .w{padding-bottom:90px;width:100%}
+h1{font-size:clamp(54px,8.5vw,124px);max-width:800px;font-weight:900;letter-spacing:-.06em;line-height:.9;margin-bottom:24px}
+.lead{max-width:480px;font-size:19px;color:#c4d2dd;margin:0 0 32px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:48px;margin-top:56px;flex-wrap:wrap}.stats b{display:block;font-size:34px;font-weight:900;color:var(--a)}.stats span{font-size:13px;color:var(--muted)}
+section{padding:100px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px;flex-wrap:wrap}
+.head h2{font-size:clamp(36px,5vw,60px);max-width:620px;font-weight:900}.head p{max-width:360px;color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.card{background:var(--card);padding:32px;display:flex;flex-direction:column;transition:.25s}.card:hover{background:var(--card2)}
+.num{color:var(--a);font-size:13px;font-weight:700}.card h3{font-size:28px;margin:36px 0 12px}.card p{color:var(--muted);margin:0 0 20px}
+.card ul{list-style:none;padding:0;margin:0 0 26px;font-size:14px}.card li{padding:7px 0;border-top:1px solid var(--line)}.card li:before{content:"— ";color:var(--a)}
+.card .price{margin-top:auto;font-size:14px;color:var(--muted)}.card .price b{font-size:24px;color:var(--ink)}
+.pk{background:var(--card)}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pack{border:1px solid var(--line);padding:32px;position:relative}.pack.hi{border-color:var(--a);background:#44c4ff0d}
+.pack .badge{position:absolute;top:-12px;left:32px;background:var(--a);color:#061018;font-size:11px;font-weight:900;letter-spacing:.1em;padding:4px 10px}
+.pack h3{font-size:26px}.pack .amt{font-size:40px;font-weight:900;margin:18px 0 4px}.pack small{color:var(--muted)}
+.pack ul{padding:0;list-style:none;margin:24px 0 28px;color:#c4d2dd}.pack li{padding:6px 0}.pack li:before{content:"✓  ";color:var(--a);font-weight:900}
+.pack .btn{width:100%;text-align:center}
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.ps b{font-size:56px;font-weight:900;color:transparent;-webkit-text-stroke:1px var(--a);display:block;line-height:1}
+.ps h3{font-size:22px;margin:18px 0 8px}.ps p{color:var(--muted);margin:0}
+.quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+blockquote{margin:0;background:var(--card);padding:34px;border-top:2px solid var(--a)}blockquote p{font-size:21px;line-height:1.45;margin:0 0 20px}
+blockquote cite{font-style:normal;color:var(--muted);font-size:14px}.stars{color:var(--a);letter-spacing:3px;margin-bottom:14px}
+.faq details{border-top:1px solid var(--line);padding:22px 0}.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-size:20px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:20px}.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--a);font-size:26px;line-height:1}.faq details[open] summary:after{content:"–"}
+.faq p{color:var(--muted);margin:14px 0 0;max-width:760px}
+.book{background:var(--card)}
+.bgrid{display:grid;grid-template-columns:1fr 1.1fr;gap:60px}
+.book h2{font-size:clamp(36px,5vw,58px);font-weight:900;margin-bottom:20px}.book .info{color:var(--muted)}.info p{margin:0 0 6px}.info strong{color:var(--ink)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form label{font-size:13px;color:var(--muted);display:grid;gap:6px}form .full{grid-column:1/-1}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:14px;font:15px Archivo,sans-serif;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--a)}
+.ok{grid-column:1/-1;color:var(--a);min-height:24px;margin:0}
+footer{padding:40px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.demo{position:fixed;left:16px;bottom:16px;z-index:40;background:#fff;color:#071019;font:700 12px Archivo,sans-serif;padding:9px 14px;border-radius:30px;text-decoration:none;opacity:.9}
+@media(max-width:900px){.links{display:none}.grid,.packs,.quotes{grid-template-columns:1fr}.process{grid-template-columns:1fr 1fr}.bgrid{grid-template-columns:1fr}.hero{background:linear-gradient(0deg,#071019 25%,#071019aa),url('assets/detailing-hero.webp') center/cover}}
+@media(max-width:560px){.process,form{grid-template-columns:1fr}.hero{min-height:720px}.stats{gap:28px}section{padding:76px 0}.tel{display:none}}
+/* Typography refinement: easier scan, less condensed display type */
+body{letter-spacing:.006em}h1,h2,h3{letter-spacing:-.012em;line-height:1.08}h1{letter-spacing:-.035em;line-height:1.01}.logo{letter-spacing:.18em}.ey{letter-spacing:.16em}.links{letter-spacing:.01em}.lead{line-height:1.62}
+</style>
+</head>
+<body>
+<header><div class="w"><nav>
+  <a class="logo" href="#">OBSIDIAN<span>.</span></a>
+  <div class="links"><a href="#usluge">Services</a><a href="#paketi">Packages</a><a href="#proces">Process</a><a href="#pitanja">FAQ</a></div>
+  <a class="tel" href="#termin">+381 63 555 210</a>
+</nav></div></header>
+
+<main>
+<section class="hero"><div class="w">
+  <p class="ey">Premium detailing studio · Novi Sad</p>
+  <h1>Your car. At its very best.</h1>
+  <p class="lead">Paint correction, ceramic coating and deep interior cleaning. We work by hand, in a closed studio, on one car at a time.</p>
+  <div class="cta"><a class="btn" href="#termin">Book a free assessment</a><a class="btn ghost" href="#paketi">See prices</a></div>
+  <div class="stats"><div><b>1.400+</b><span>cars detailed</span></div><div><b>5 yrs</b><span>ceramic warranty</span></div><div><b>4.9★</b><span>Google rating</span></div></div>
+</div></section>
+
+<section id="usluge"><div class="w">
+  <div class="head"><div><p class="ey">Services</p><h2>Everything your paint and interior deserve.</h2></div><p>Every treatment starts with an inspection and paint thickness measurement. Only then do we know what is realistic and you get an exact price.</p></div>
+  <div class="grid">
+    <article class="card"><span class="num">01</span><h3>Paint correction</h3><p>We remove swirl marks, fine scratches and oxidation. The paint regains its depth and sharp gloss.</p>
+      <ul><li>Single or multi-stage</li><li>Removes up to 95% of defects</li><li>Final gloss and protection</li></ul><div class="price">od <b>24.000</b> RSD</div></article>
+    <article class="card"><span class="num">02</span><h3>Ceramic coating</h3><p>A hard protective layer guards against salt, UV, bird droppings and chemicals. Washing becomes much easier afterwards.</p>
+      <ul><li>Lasts 2 to 5 years</li><li>Strong hydrophobic effect</li><li>Certified coatings</li></ul><div class="price">od <b>38.000</b> RSD</div></article>
+    <article class="card"><span class="num">03</span><h3>Interior</h3><p>Deep cleaning and care for every material: leather, Alcantara, fabric, plastic and glass.</p>
+      <ul><li>Seat and carpet extraction</li><li>Leather cleaning and care</li><li>Odour removal with ozone</li></ul><div class="price">od <b>12.000</b> RSD</div></article>
+  </div>
+</div></section>
+
+<section class="pk" id="paketi"><div class="w">
+  <div class="head"><div><p class="ey">Packages</p><h2>Choose your level of care.</h2></div><p>Prices apply to mid-size passenger cars. For SUVs and vans the price increases by 15 to 25%.</p></div>
+  <div class="packs">
+    <div class="pack"><h3>Refresh</h3><div class="amt">14.900</div><small>RSD · about 5 hours</small>
+      <ul><li>Two-step hand wash</li><li>Paint decontamination</li><li>Quick interior clean</li><li>Wax protection up to 3 months</li></ul><a class="btn ghost" href="#termin">Book</a></div>
+    <div class="pack hi"><span class="badge">MOST POPULAR</span><h3>Obsidian</h3><div class="amt">54.900</div><small>RSD · 2 days</small>
+      <ul><li>Single-stage paint correction</li><li>Ceramic, lasts 2 years</li><li>Complete interior</li><li>Wheel and glass protection</li></ul><a class="btn" href="#termin">Book</a></div>
+    <div class="pack"><h3>Signature</h3><div class="amt">99.000</div><small>RSD · 3 to 4 days</small>
+      <ul><li>Multi-stage paint correction</li><li>Ceramic, lasts 5 years</li><li>Leather and Alcantara care</li><li>Check-up after 6 months</li></ul><a class="btn ghost" href="#termin">Book</a></div>
+  </div>
+</div></section>
+
+<section id="proces"><div class="w">
+  <div class="head"><div><p class="ey">How we work</p><h2>No surprises. From the first call to pick-up.</h2></div></div>
+  <div class="process">
+    <div class="ps"><b>01</b><h3>Assessment</h3><p>We inspect the car under LED light and measure paint thickness. The assessment is free and takes 20 minutes.</p></div>
+    <div class="ps"><b>02</b><h3>Quote</h3><p>You get an exact price and completion date. No extra charges later.</p></div>
+    <div class="ps"><b>03</b><h3>Work</h3><p>The car stays in a closed studio under video surveillance. We send you photos of the progress.</p></div>
+    <div class="ps"><b>04</b><h3>Pick-up</h3><p>We review the result together, and you get care instructions and a warranty card.</p></div>
+  </div>
+</div></section>
+
+<section class="pk"><div class="w">
+  <div class="head"><div><p class="ey">Client experiences</p><h2>The result speaks for itself.</h2></div></div>
+  <div class="quotes">
+    <blockquote><div class="stars">★★★★★</div><p>“My eight-year-old car looks like it left the showroom yesterday. I really appreciated that they explained everything before starting.”</p><cite>Stefan Đ. · Audi A6</cite></blockquote>
+    <blockquote><div class="stars">★★★★★</div><p>“I had the ceramic coating done two years ago. Water still slides off the bonnet by itself, and washing takes half the time.”</p><cite>Milan K. · BMW X3</cite></blockquote>
+  </div>
+</div></section>
+
+<section class="faq" id="pitanja"><div class="w">
+  <div class="head"><div><p class="ey">FAQ</p><h2>Before you book.</h2></div></div>
+  <details open><summary>How long does the car stay with you?</summary><p>It depends on the package: from a few hours for a refresh to 4 days for the Signature treatment. You know the exact time in advance.</p></details>
+  <details><summary>Is a ceramic coating worth it?</summary><p>If you plan to keep the car for more than a year, yes. It protects the paint from permanent damage, preserves the car’s value and greatly shortens maintenance.</p></details>
+  <details><summary>Can I get a replacement car?</summary><p>For the Obsidian and Signature packages we provide a ride home or to work within Novi Sad, at no extra cost.</p></details>
+  <details><summary>How do I care for the car after treatment?</summary><p>You get written instructions and a care kit. For the first 7 days the car should not go through an automatic car wash.</p></details>
+</div></section>
+
+<section class="book" id="termin"><div class="w bgrid">
+  <div><p class="ey">Booking</p><h2>Book a free assessment.</h2>
+    <div class="info"><p>We get back to you within 2 hours on working days.</p><br>
+      <p><strong>Address:</strong> Kisačka 64, Novi Sad</p><p><strong>Phone:</strong> +381 63 555 210</p><p><strong>Opening hours:</strong> Mon–Sat, 8 am–6 pm</p></div></div>
+  <form id="f">
+    <label>Full name<input required></label>
+    <label>Phone<input type="tel" required></label>
+    <label>Car make and model<input required placeholder="e.g. VW Golf 7"></label>
+    <label>Service<select><option>Not sure, I’d like an assessment</option><option>Paint correction</option><option>Ceramic coating</option><option>Interior</option><option>Obsidian package</option><option>Signature package</option></select></label>
+    <label class="full">Note<textarea rows="4" placeholder="Describe the car’s condition or what bothers you most"></textarea></label>
+    <div class="full"><button class="btn">Send request</button></div>
+    <p class="ok" id="ok"></p>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="w"><span>© 2026 Obsidian Detailing · Novi Sad</span><span>Concept demo website. Details and prices are fictional.</span></div></footer>
+<a class="demo" href="../../index.html#demos">← All demo websites</a>
+<script>document.getElementById('f').onsubmit=e=>{e.preventDefault();e.target.reset();document.getElementById('ok').textContent='Thank you! Your request has been received, we’ll be in touch soon.'}</script>
+</body>
+</html>

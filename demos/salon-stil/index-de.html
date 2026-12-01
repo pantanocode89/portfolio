@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salon Stil – Friseur in Zaječar</title>
+<meta name="description" content="Friseursalon in Zaječar. Preisliste und Terminbuchung mit wenigen Klicks.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../public/logo/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#111110">
+<style>
+:root{--k:#111110;--w:#ece8de;--red:#e0391f;--mute:#8d887c;--line:#ece8de2e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--k);color:var(--w);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+body.lock{overflow:hidden}
+a{color:inherit}
+.big{font-family:Impact,"Arial Narrow Bold","Helvetica Neue Condensed Bold","Arial Black",sans-serif;font-weight:900;text-transform:uppercase;line-height:.88;letter-spacing:.005em}
+.w{max-width:1100px;margin:0 auto;padding:0 22px}
+
+.intro{position:fixed;inset:0;z-index:100;background:var(--red);display:grid;place-items:center;transition:transform .8s cubic-bezier(.77,0,.18,1) .35s}
+.intro b{font-size:clamp(70px,22vw,220px);color:var(--k);overflow:hidden;display:block;line-height:1}
+.intro b span{display:block;animation:up .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes up{from{transform:translateY(105%)}}
+.loaded .intro{transform:translateY(-100%)}
+
+header{position:fixed;inset:0 0 auto 0;z-index:40;mix-blend-mode:difference;color:#fff}
+header .w{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px}
+.logo{font-size:30px;text-decoration:none}
+.bg{background:none;border:0;color:inherit;font:800 13px system-ui;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;min-height:46px}
+
+.nav{position:fixed;inset:0;z-index:60;background:var(--red);color:var(--k);display:flex;flex-direction:column;justify-content:center;padding:0 7vw;transform:translateY(-100%);transition:transform .7s cubic-bezier(.77,0,.18,1);visibility:hidden}
+.nav.open{transform:none;visibility:visible}
+.nav a{font-size:clamp(56px,13vw,150px);text-decoration:none;display:block;transition:padding .25s}
+.nav a:hover{padding-left:20px;color:var(--w)}
+.nav .x{position:absolute;top:16px;right:22px;background:none;border:0;color:var(--k);font:800 13px system-ui;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;min-height:46px}
+
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:30px;position:relative;overflow:hidden;background:#111110}
+.hero .ph{position:absolute;inset:0;background:linear-gradient(180deg,#111110aa 0%,#11111055 40%,#111110f0 100%),url('https://images.unsplash.com/photo-1672642150228-3fcd5826ec26?auto=format&fit=crop&q=70&w=1800') center/cover;filter:grayscale(1) contrast(1.1)}
+.hero h1,.hero .sub{position:relative;z-index:2}
+.hero h1{font-size:clamp(54px,15vw,250px);padding:0 22px 20px;line-height:.9}
+.hero h1 .ln{display:block;overflow:hidden;padding:.14em 0 .02em;margin-top:-.14em}
+.hero h1 .ln span{display:block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.loaded .hero h1 .ln span{transform:none}
+.loaded .hero h1 .ln:nth-child(2) span{transition-delay:.1s}.loaded .hero h1 .ln:nth-child(3) span{transition-delay:.2s}
+.hero h1 .r{color:var(--red)}
+.hero .sub{max-width:1100px;margin:0 auto;width:100%;padding:0 22px 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.hero .sub p{max-width:22em;font-size:19px;color:var(--w)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:800 16px system-ui;background:var(--red);color:var(--k);border:0;padding:0 28px;min-height:58px;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s;border-radius:0}
+.btn:hover{background:var(--w);transform:translateX(6px)}
+
+.mq{background:var(--w);color:var(--k);overflow:hidden;white-space:nowrap;padding:10px 0;font-size:34px;border-block:3px solid var(--k)}
+.mq div{display:inline-block;animation:tk 26s linear infinite}
+.mq i{font-style:normal;color:var(--red);margin:0 18px}
+@keyframes tk{to{transform:translateX(-50%)}}
+
+section{padding:90px 0}
+h2{font-size:clamp(60px,15vw,180px);margin-bottom:34px}
+h2 em{font-style:normal;color:var(--red)}
+
+/* cenovnik kao lista */
+.sv{border-top:1px solid var(--line)}
+.sr{display:grid;grid-template-columns:44px 1fr auto;gap:8px 16px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);cursor:pointer;position:relative;transition:padding .3s,background .3s,color .3s;width:100%;background:none;border-left:0;border-right:0;border-top:0;color:inherit;text-align:left;font:inherit}
+.sr:hover{background:var(--w);color:var(--k);padding-left:18px;padding-right:18px}
+.sr .n{font:12px system-ui;color:var(--mute);letter-spacing:.1em}
+.sr h3{font-size:clamp(34px,6vw,64px);line-height:.95}
+.sr span.p{font-weight:900;font-size:clamp(22px,3.4vw,34px);color:var(--red);font-family:Impact,"Arial Narrow Bold",sans-serif;grid-column:3;grid-row:1}
+.sr p{grid-column:2;font-size:14px;color:var(--mute)}
+.sr:hover p{color:#555}
+
+.gal{display:grid;gap:12px}
+@media(min-width:800px){.gal{grid-template-columns:repeat(3,1fr)}}
+.gal figure{aspect-ratio:3/4;overflow:hidden;background:#222}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1);transition:filter .5s,transform .8s}
+.gal figure:hover img{filter:none;transform:scale(1.06)}
+.cols{display:grid;gap:50px}
+@media(min-width:800px){.cols{grid-template-columns:1fr 1fr}}
+.say{font:italic 400 clamp(26px,4vw,40px)/1.2 Georgia,serif;max-width:18em}
+.hrs div{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);font-size:20px}
+.hrs b{color:var(--red)}
+footer{padding:60px 0 130px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+footer a{color:var(--w)}
+
+/* sticky + wizard */
+.fix{position:fixed;left:0;right:0;bottom:0;z-index:50;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.fix .btn{width:100%;justify-content:center;min-height:62px;font-size:17px;padding-bottom:env(safe-area-inset-bottom)}
+.fix.hide{transform:translateY(110%)}
+.wz{position:fixed;inset:0;z-index:80;background:var(--w);color:var(--k);display:flex;flex-direction:column;transform:translateY(100%);transition:transform .7s cubic-bezier(.77,0,.18,1);visibility:hidden}
+.wz.open{transform:none;visibility:visible}
+.wz .bar{height:6px;background:#11111122}
+.wz .bar i{display:block;height:100%;width:0;background:var(--red);transition:width .5s}
+.wz .top{display:flex;justify-content:space-between;align-items:center;padding:12px 22px}
+.wz .top button{background:none;border:0;font:800 13px system-ui;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;color:var(--k);min-height:46px}
+.wz .body{flex:1;overflow:auto;padding:10px 22px 28px;max-width:900px;width:100%;margin:0 auto}
+.wz h3{font-size:clamp(54px,12vw,120px);margin:10px 0 26px}
+.opts{display:grid;gap:10px}
+@media(min-width:700px){.opts{grid-template-columns:1fr 1fr}}
+.o{font:800 20px system-ui;text-align:left;background:none;border:3px solid var(--k);padding:0 20px;min-height:64px;cursor:pointer;color:var(--k);display:flex;justify-content:space-between;align-items:center;gap:10px;transition:background .15s,color .15s}
+.o:hover:not(:disabled){background:var(--k);color:var(--w)}
+.o[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.o:disabled{opacity:.28;text-decoration:line-through;cursor:not-allowed}
+.o small{font-weight:600;font-size:14px;opacity:.7}
+.wz input{font:800 28px system-ui;width:100%;border:0;border-bottom:4px solid var(--k);background:none;min-height:70px;color:var(--k);border-radius:0;outline:0}
+.wz input:focus{border-color:var(--red)}
+.wz .fin{font-size:clamp(28px,5vw,46px);line-height:1.15;margin-bottom:24px}
+.wz .fin b{color:var(--red)}
+.wz .btn{background:var(--k);color:var(--w)}
+.wz .btn:hover{background:var(--red);color:var(--k)}
+.wz .back{margin-top:16px;background:none;border:0;font:700 14px system-ui;text-decoration:underline;cursor:pointer;color:var(--k);min-height:46px}
+.err{color:#b02610;font-weight:800;min-height:22px;margin-top:10px}
+
+.cur{position:fixed;left:0;top:0;z-index:95;width:12px;height:12px;border-radius:50%;background:var(--red);pointer-events:none;transform:translate(-50%,-50%);transition:width .25s,height .25s,opacity .25s;opacity:0}
+.cur.big{width:70px;height:70px;opacity:.6!important;mix-blend-mode:difference;background:#fff}
+@media(hover:none){.cur{display:none}}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.intro{display:none}.hero h1 .ln span{transform:none}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="intro" aria-hidden="true"><b class="big"><span>Stil</span></b></div>
+<div class="cur" id="cur"></div>
+
+<header><div class="w"><a class="logo big" href="#top">Stil</a><button class="bg" id="bg" aria-expanded="false" aria-controls="nav">Menü</button></div></header>
+<div class="nav big" id="nav" role="dialog" aria-label="Navigation">
+  <button class="x" id="nx">Schließen</button>
+  <a href="#cene">Preise</a><a href="#radovi">Arbeiten</a><a href="#kontakt">Kontakt</a><a href="#" data-book>Buchen</a>
+</div>
+
+<div class="hero" id="top">
+  <div class="ph" role="img" aria-label="Friseur schneidet einem Kunden die Haare"></div>
+  <h1 class="big"><span class="ln"><span>Haarschnitt</span></span><span class="ln"><span>ohne</span></span><span class="ln"><span class="r">Wartezeit.</span></span></h1>
+  <div class="sub">
+    <p>Friseursalon in Zaječar. Kommen Sie zur gebuchten Zeit und gehen Sie mit dem Schnitt, den Sie wollten.</p>
+    <a class="btn" href="#" data-book>Termin buchen →</a>
+  </div>
+</div>
+<div class="mq big" aria-hidden="true"><div>Damenhaarschnitt<i>✺</i>Herrenhaarschnitt<i>✺</i>Bart<i>✺</i>Färben<i>✺</i>Föhnen<i>✺</i>Haarpflege<i>✺</i>Damenhaarschnitt<i>✺</i>Herrenhaarschnitt<i>✺</i>Bart<i>✺</i>Färben<i>✺</i>Föhnen<i>✺</i>Haarpflege<i>✺</i></div></div>
+
+<section id="cene"><div class="w">
+  <h2 class="big rv">Preise<em>.</em></h2>
+  <div class="sv" id="sv"></div>
+  <p style="color:var(--mute);margin-top:16px;font-size:14px">Tippen Sie auf eine Leistung, um sie direkt zu wählen. Bei langem Haar nach Vereinbarung.</p>
+</div></section>
+
+<section id="radovi"><div class="w">
+  <h2 class="big rv">Arbeiten<em>.</em></h2>
+  <div class="gal">
+    <figure class="rv"><img src="assets/frizer-waves.png" alt="Glänzende Wellenfrisur" loading="lazy" onerror="this.parentNode.remove();if(!document.querySelector('.gal figure'))document.getElementById('radovi').remove()"></figure>
+    <figure class="rv"><img src="assets/frizer-short-cut.png" alt="Kurzer texturierter Schnitt" loading="lazy" onerror="this.parentNode.remove();if(!document.querySelector('.gal figure'))document.getElementById('radovi').remove()"></figure>
+    <figure class="rv"><img src="assets/frizer-taper.png" alt="Präziser Herren-Taper" loading="lazy" onerror="this.parentNode.remove();if(!document.querySelector('.gal figure'))document.getElementById('radovi').remove()"></figure>
+  </div>
+</div></section>
+
+<section style="background:var(--w);color:var(--k)"><div class="w cols">
+  <div><h2 class="big rv" style="font-size:clamp(54px,10vw,110px)">Zum ersten Mal<br>bei uns?</h2></div>
+  <div class="rv" style="align-self:end"><p class="say">Sagen Sie uns, was Sie möchten, oder bringen Sie ein Bild mit. Erst reden wir, dann schneiden wir.</p></div>
+</div></section>
+
+<section id="kontakt"><div class="w cols">
+  <div><h2 class="big rv" style="font-size:clamp(54px,10vw,110px)">Öffnungs-<br>zeiten</h2>
+    <div class="hrs"><div><span>Mo – Fr</span><b>9 – 19</b></div><div><span>Samstag</span><b>9 – 15</b></div><div><span>Sonntag</span><b>geschlossen</b></div></div></div>
+  <div><h2 class="big rv" style="font-size:clamp(54px,10vw,110px)">Wo<br>wir sind</h2>
+    <p class="say" style="font-style:normal;font-family:inherit">Zaječar, Zentrum<br><b>060 000 0000</b></p>
+    <p style="margin-top:20px"><a class="btn" href="tel:+381600000000">Anrufen</a></p></div>
+</div></section>
+
+<footer><div class="w">Konzeptprojekt, erstellt von <a href="https://torlacsolutions.com">Torlac Solutions</a>. Name, Kontakt und Termine sind fiktiv.<br>Fotos: Unsplash (Redd Francisco, Hair Spies, Adam Sherez).</div></footer>
+
+<div class="fix" id="fx"><a class="btn" href="#" data-book>Termin buchen</a></div>
+
+<div class="wz" id="wz" role="dialog" aria-modal="true" aria-label="Terminbuchung">
+  <div class="bar"><i id="pb"></i></div>
+  <div class="top"><span class="big" style="font-size:26px">Buchen</span><button id="wx">Schließen ×</button></div>
+  <div class="body" id="wb"></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('de-AT');
+setTimeout(()=>document.body.classList.add('loaded'),1100);
+const S=[['Damenhaarschnitt','Waschen, Schneiden, Föhnen',1500,60],['Herrenhaarschnitt','klassisch oder modern',800,30],['Bart','Formen und Pflege',500,20],['Färben','Farbe und Pflege',3500,120],['Föhnen','für jeden Anlass',1000,40],['Haarpflege','Tiefenregeneration',1800,45]];
+$('sv').innerHTML=S.map((x,i)=>`<button class="sr rv" data-svc="${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><h3 class="big">${x[0]}</h3><span class="p">${fmt(x[2])} RSD</span><p>${x[1]}</p></button>`).join('');
+
+/* nav */
+const nav=$('nav');
+function nv(o){nav.classList.toggle('open',o);document.body.classList.toggle('lock',o);$('bg').setAttribute('aria-expanded',o)}
+$('bg').onclick=()=>nv(true);$('nx').onclick=()=>nv(false);
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nv(false)));
+
+/* wizard */
+const nm=['So','Mo','Di','Mi','Do','Fr','Sa'];
+const D=(()=>{const o=[],d=new Date();while(o.length<7){d.setDate(d.getDate()+1);if(d.getDay()!==0)o.push(new Date(d))}return o})();
+const busy=(d,h)=>((d.getDate()*7+h*3)%5)===0;
+let st={s:null,d:null,t:null,name:''},step=0;
+const wz=$('wz'),wb=$('wb');
+const label=d=>nm[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1)+'.';
+function render(){
+ $('pb').style.width=(step/4*100+8)+'%';
+ let h='';
+ if(step===0){h=`<h3 class="big">Was<br>machen wir?</h3><div class="opts">${S.map((x,i)=>`<button class="o" data-s="${i}" aria-pressed="${st.s===i}"><span>${x[0]}</span><small>${fmt(x[2])} RSD</small></button>`).join('')}</div>`}
+ if(step===1){h=`<h3 class="big">Welcher<br>Tag?</h3><div class="opts">${D.map((d,i)=>`<button class="o" data-d="${i}" aria-pressed="${st.d===i}"><span>${label(d)}</span></button>`).join('')}</div><button class="back" data-back>← Zurück</button>`}
+ if(step===2){const d=D[st.d],last=d.getDay()===6?14:18;let o='';for(let x=9;x<=last;x++){const t=String(x).padStart(2,'0')+':00';o+=`<button class="o" data-t="${t}" aria-pressed="${st.t===t}" ${busy(d,x)?'disabled':''}><span>${t}</span></button>`}
+  h=`<h3 class="big">Um wie viel<br>Uhr?</h3><div class="opts">${o}</div><button class="back" data-back>← Zurück</button>`}
+ if(step===3){h=`<h3 class="big">Ihr<br>Name?</h3><input id="wn" autocomplete="name" placeholder="Vor- und Nachname" value="${st.name.replace(/"/g,'&quot;')}"><div class="err" id="we" role="alert"></div><p style="margin-top:20px"><button class="btn" data-next>Weiter →</button></p><button class="back" data-back>← Zurück</button>`}
+ if(step===4){const s=S[st.s],d=D[st.d];h=`<h3 class="big">Fast<br>geschafft.</h3><p class="fin">${s[0]}, <b>${label(d)} um ${st.t}</b>.<br>${fmt(s[2])} RSD, ca. ${s[3]} Min. Name: ${st.name}.</p><button class="btn" data-send>Per WhatsApp senden</button><p style="margin-top:12px;font-size:13px;opacity:.7">Der Termin gilt, sobald der Salon antwortet.</p><button class="back" data-back>← Zurück</button>`}
+ wb.innerHTML=h;wb.scrollTop=0;
+ const i=$('wn');if(i)setTimeout(()=>i.focus(),300);
+}
+function openW(o,s){wz.classList.toggle('open',o);document.body.classList.toggle('lock',o);if(o){if(s!=null){st.s=s;step=1}else step=0;render()}}
+document.querySelectorAll('[data-book]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();nv(false);openW(true)}));
+$('sv').addEventListener('click',e=>{const b=e.target.closest('[data-svc]');if(b)openW(true,+b.dataset.svc)});
+$('wx').onclick=()=>openW(false);
+addEventListener('keydown',e=>{if(e.key==='Escape'){openW(false);nv(false)}});
+wb.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.s!=null){st.s=+b.dataset.s;step=1}
+ else if(b.dataset.d!=null){st.d=+b.dataset.d;st.t=null;step=2}
+ else if(b.dataset.t){st.t=b.dataset.t;step=3}
+ else if(b.hasAttribute('data-next')){const v=$('wn').value.trim();if(!v){$('we').textContent='Bitte Namen eingeben.';return}st.name=v;step=4}
+ else if(b.hasAttribute('data-back')){if(step===3)st.name=($('wn')||{value:st.name}).value.trim();step=Math.max(0,step-1)}
+ else if(b.hasAttribute('data-send')){const s=S[st.s],d=D[st.d];
+  const msg='Hallo, ich hätte gern einen Termin: '+s[0]+', '+label(d)+' um '+st.t+'. Name: '+st.name+'.';
+  location.href='https://wa.me/381600000000?text='+encodeURIComponent(msg);return}
+ else return;
+ render()});
+wb.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='wn'){e.preventDefault();wb.querySelector('[data-next]').click()}});
+
+/* sticky */
+const fx=$('fx');let ft=false;
+new IntersectionObserver(es=>es.forEach(x=>{ft=x.isIntersecting;up()}),{threshold:.3}).observe(document.querySelector('footer'));
+function up(){fx.classList.toggle('hide',ft||scrollY<innerHeight*.5)}
+addEventListener('scroll',up,{passive:true});up();
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+
+/* kursor */
+const c=$('cur');
+if(matchMedia('(hover:hover)').matches){let x=0,y=0,tx=0,ty=0;
+ addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;if(!c.classList.contains('big'))c.style.opacity=1});
+ (function f(){x+=(tx-x)*.2;y+=(ty-y)*.2;c.style.left=x+'px';c.style.top=y+'px';requestAnimationFrame(f)})();
+ document.addEventListener('mouseover',e=>c.classList.toggle('big',!!e.target.closest('a,button')))}
+</script>
+</body>
+</html>

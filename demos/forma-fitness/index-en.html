@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../public/logo/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forma · Personal training, Niš</title>
+<meta name="description" content="Personal training in Niš: individual program, strength training and nutrition plan. The first intro session is free.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#132b20;--deep:#0d2018;--card:#1a3628;--ink:#f7f3e9;--muted:#b7c4b9;--line:#ffffff26;--a:#d5ff64}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,Arial,sans-serif}
+a{color:inherit}.w{max-width:1140px;margin:auto;padding:0 24px}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;margin:0;line-height:.95;letter-spacing:.005em}
+.ey{color:var(--a);font-size:12px;letter-spacing:.2em;font-weight:800;text-transform:uppercase;margin:0 0 14px}
+.btn{background:var(--a);color:var(--bg);padding:16px 24px;display:inline-block;text-decoration:none;font:800 15px Manrope,sans-serif;border:0;cursor:pointer;transition:.2s}
+.btn:hover{background:#fff}.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn.ghost:hover{color:var(--a);box-shadow:inset 0 0 0 2px var(--a)}
+header{position:absolute;z-index:10;inset:0 0 auto}
+nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0;gap:20px}
+.logo{font:400 28px Anton,sans-serif;text-decoration:none;letter-spacing:.08em}.logo span{color:var(--a)}
+.links{display:flex;gap:28px;font-weight:700;font-size:14px}.links a{text-decoration:none}.links a:hover{color:var(--a)}
+.hero{min-height:760px;display:flex;align-items:end;background:linear-gradient(90deg,#132b20 8%,#132b20d0 42%,#132b2000 75%),linear-gradient(0deg,#132b20,#132b2000 25%),url('assets/fitness-hero.webp') center/cover}
+.hero .w{width:100%;padding-bottom:90px}
+h1{font-size:clamp(64px,10vw,150px);max-width:720px;margin:0 0 24px}h1 span{color:var(--a)}
+.lead{font-size:19px;max-width:450px;color:#dfe6dc;margin:0 0 32px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.note{margin-top:22px;font-size:14px;color:var(--muted)}
+.strip{background:var(--a);color:var(--bg);padding:22px 0;overflow:hidden}
+.strip .w{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font:400 22px Anton,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+section{padding:100px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px;flex-wrap:wrap}
+.head h2{font-size:clamp(42px,6vw,76px);max-width:640px}.head p{max-width:380px;color:var(--muted);margin:0}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about h2{font-size:clamp(42px,6vw,72px);margin-bottom:24px}.about p{color:var(--muted)}
+.creds{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.creds div{background:var(--bg);padding:26px}.creds b{display:block;font:400 48px Anton,sans-serif;color:var(--a);line-height:1}.creds span{font-size:14px;color:var(--muted)}
+.dk{background:var(--deep)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan{border:1px solid var(--line);padding:32px;display:flex;flex-direction:column;background:var(--bg)}
+.plan.hi{border:2px solid var(--a)}
+.plan .lbl{font-size:12px;font-weight:800;letter-spacing:.15em;color:var(--a)}
+.plan h3{font-size:42px;margin:22px 0 10px}.plan p{color:var(--muted);margin:0 0 20px}
+.plan ul{list-style:none;padding:0;margin:0 0 28px}.plan li{padding:8px 0;border-top:1px solid var(--line);font-size:15px}.plan li:before{content:"→ ";color:var(--a);font-weight:800}
+.plan .amt{margin-top:auto;font:400 40px Anton,sans-serif}.plan .amt small{font:500 14px Manrope,sans-serif;color:var(--muted)}
+.plan .btn{margin-top:18px;text-align:center}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.step{border-top:3px solid var(--a);padding-top:24px}.step b{font:400 18px Anton,sans-serif;color:var(--a)}.step h3{font-size:32px;margin:12px 0 10px}.step p{color:var(--muted);margin:0}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.res{background:var(--card);padding:30px}.res .big{font:400 54px Anton,sans-serif;color:var(--a);line-height:1}.res .what{font-weight:800;margin:6px 0 16px}.res p{color:#dfe6dc;margin:0 0 16px;font-size:15px}.res cite{font-style:normal;color:var(--muted);font-size:13px}
+.faq details{border-top:1px solid var(--line);padding:22px 0}.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-size:19px;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:20px}.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--a);font-size:26px;line-height:1}.faq details[open] summary:after{content:"–"}
+.faq p{color:var(--muted);margin:14px 0 0;max-width:760px}
+.book{background:var(--a);color:var(--bg)}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.book h2{font-size:clamp(46px,7vw,88px);margin-bottom:20px}.book .ey{color:var(--bg)}.book p{font-weight:500}
+form{display:grid;gap:12px}
+input,select,textarea{background:#fff;border:2px solid var(--bg);color:var(--bg);padding:14px;font:15px Manrope,sans-serif;width:100%}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--bg)}
+.book .btn{background:var(--bg);color:var(--a)}.book .btn:hover{background:#000}
+.ok{font-weight:800;min-height:24px;margin:0}
+footer{padding:40px 0;color:var(--muted);font-size:14px}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.demo{position:fixed;left:16px;bottom:16px;z-index:40;background:#000;color:#fff;font:700 12px Manrope,sans-serif;padding:9px 14px;border-radius:30px;text-decoration:none;opacity:.85}
+@media(max-width:900px){.links{display:none}.about,.bgrid{grid-template-columns:1fr}.plans,.steps,.results{grid-template-columns:1fr}.hero{background:linear-gradient(0deg,#132b20 30%,#132b20aa),url('assets/fitness-hero.webp') center/cover}}
+@media(max-width:560px){.hero{min-height:700px}section{padding:76px 0}.strip .w{font-size:17px}}
+/* Looser, more legible display type */
+body{letter-spacing:.008em}h1,h2,h3{letter-spacing:.025em;line-height:1.03}h1{letter-spacing:.012em;line-height:1.02}.logo{letter-spacing:.12em}.ey{letter-spacing:.15em}.lead{line-height:1.65}.strip .w{letter-spacing:.05em}
+</style>
+</head>
+<body>
+<header><div class="w"><nav>
+  <a class="logo" href="#">FORMA<span>.</span></a>
+  <div class="links"><a href="#o-meni">About me</a><a href="#programi">Programs</a><a href="#rezultati">Results</a><a href="#pitanja">FAQ</a></div>
+  <a class="btn" href="#prijava" style="padding:11px 16px;font-size:13px">Free session</a>
+</nav></div></header>
+
+<main>
+<section class="hero"><div class="w">
+  <p class="ey">Personal training · Niš</p>
+  <h1>Stronger body. <span>Easier</span> day.</h1>
+  <p class="lead">Training built for your body, your schedule and your goal. No generic plans and no diets that last two weeks.</p>
+  <div class="cta"><a class="btn" href="#prijava">Book a free intro session</a><a class="btn ghost" href="#programi">Programs and prices</a></div>
+  <p class="note">The intro session lasts 60 minutes and includes a movement assessment and a talk about your goals.</p>
+</div></section>
+
+<div class="strip"><div class="w"><span>Strength training</span><span>Weight loss</span><span>Recovery after injury</span><span>Nutrition plan</span></div></div>
+
+<section id="o-meni"><div class="w about">
+  <div><p class="ey">Coach</p><h2>I’m Luka. I train people, not just muscles.</h2>
+    <p>I hold a degree in physical education and I am a licensed strength and conditioning coach. For ten years I have worked with people who have no time for the gym: parents, people working 9 to 5 and people coming back from injury.</p>
+    <p>My job is to fit training into your life, not the other way round. Every program starts with an assessment, and we measure progress every 4 weeks.</p></div>
+  <div class="creds"><div><b>10</b><span>years of experience</span></div><div><b>350+</b><span>clients</span></div><div><b>NSCA</b><span>CSCS certificate</span></div><div><b>92%</b><span>of clients stay longer than 6 months</span></div></div>
+</div></section>
+
+<section class="dk" id="programi"><div class="w">
+  <div class="head"><div><p class="ey">Programs</p><h2>Choose how you want to work.</h2></div><p>All programs include an initial assessment, progress tracking and support via messages.</p></div>
+  <div class="plans">
+    <article class="plan"><span class="lbl">ONLINE</span><h3>Plan</h3><p>You train on your own, but never without a plan and feedback.</p>
+      <ul><li>Program in the app</li><li>Video technique analysis</li><li>Weekly progress review</li></ul>
+      <div class="amt">6.900 <small>RSD / month</small></div><a class="btn ghost" href="#prijava">Choose</a></article>
+    <article class="plan hi"><span class="lbl">MOST REQUESTED</span><h3>1 on 1</h3><p>Live personal training, with full attention on every rep.</p>
+      <ul><li>8 sessions a month, 60 min</li><li>Individual strength program</li><li>Nutrition guidelines</li><li>Measurement every 4 weeks</li></ul>
+      <div class="amt">24.000 <small>RSD / month</small></div><a class="btn" href="#prijava">Choose</a></article>
+    <article class="plan"><span class="lbl">PAIR / DUO</span><h3>Together</h3><p>Train with a partner or friend. Twice the motivation, lower price per person.</p>
+      <ul><li>8 sessions a month</li><li>Shared and separate goals</li><li>Program for days at home</li></ul>
+      <div class="amt">16.000 <small>RSD / person</small></div><a class="btn ghost" href="#prijava">Choose</a></article>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="head"><div><p class="ey">How we start</p><h2>Three steps to your first real progress.</h2></div></div>
+  <div class="steps">
+    <div class="step"><b>STEP 01</b><h3>Getting to know you</h3><p>A free intro session. We talk about goals, experience and any injuries.</p></div>
+    <div class="step"><b>STEP 02</b><h3>Assessment</h3><p>We test mobility, strength and posture. Based on the results I build a plan just for you.</p></div>
+    <div class="step"><b>STEP 03</b><h3>Progress</h3><p>We train, measure and adjust the plan. You see the results on paper, not just in the mirror.</p></div>
+  </div>
+</div></section>
+
+<section class="dk" id="rezultati"><div class="w">
+  <div class="head"><div><p class="ey">Results</p><h2>Real people. Real numbers.</h2></div></div>
+  <div class="results">
+    <div class="res"><div class="big">−14 kg</div><div class="what">in 5 months</div><p>“I didn’t go hungry a single day. For the first time I lost weight and it didn’t come back.”</p><cite>Ana, 34 · accountant</cite></div>
+    <div class="res"><div class="big">120 kg</div><div class="what">squat, starting from 60 kg</div><p>“Luka rebuilt my technique from scratch. My lower back doesn’t hurt any more.”</p><cite>Marko, 29 · developer</cite></div>
+    <div class="res"><div class="big">0</div><div class="what">days of knee pain</div><p>“After ligament surgery I thought running was over for me. Now I run half marathons.”</p><cite>Dejan, 41 · entrepreneur</cite></div>
+  </div>
+</div></section>
+
+<section class="faq" id="pitanja"><div class="w">
+  <div class="head"><div><p class="ey">FAQ</p><h2>If you’re wondering…</h2></div></div>
+  <details open><summary>I’ve never trained. Is this for me?</summary><p>Exactly. Most clients start from zero. We set pace and load to your level, never someone else’s.</p></details>
+  <details><summary>Where do sessions take place?</summary><p>In a private studio in central Niš (Obrenovićeva 42), with no crowds and no waiting for equipment.</p></details>
+  <details><summary>What if I miss a session?</summary><p>A session cancelled at least 24 hours in advance is moved at no charge.</p></details>
+  <details><summary>Do I get a nutrition plan?</summary><p>In the 1 on 1 program you get guidelines and nutrition tracking. For a detailed meal plan I work with a nutritionist.</p></details>
+</div></section>
+
+<section class="book" id="prijava"><div class="w bgrid">
+  <div><p class="ey">First step</p><h2>Book a free session.</h2><p>Leave your contact and I’ll get back to you during the day to arrange a time. No obligation and no sales pressure.</p><p><b>Phone:</b> +381 64 222 9090<br><b>Instagram:</b> @forma.nis</p></div>
+  <form id="f">
+    <input required placeholder="Full name" aria-label="Full name">
+    <input type="tel" required placeholder="Phone number" aria-label="Phone number">
+    <select aria-label="Goal"><option>My goal is…</option><option>Weight loss</option><option>Strength and muscle mass</option><option>Better posture and less pain</option><option>General fitness</option></select>
+    <textarea rows="3" placeholder="Anything I should know? (injuries, experience, schedule)" aria-label="Note"></textarea>
+    <button class="btn">Send</button>
+    <p class="ok" id="ok"></p>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="w"><span>© 2026 Forma Personal Training · Niš</span><span>Concept demo website. People, results and contacts are fictional.</span></div></footer>
+<a class="demo" href="../../index.html#demos">← All demo websites</a>
+<script>document.getElementById('f').onsubmit=e=>{e.preventDefault();e.target.reset();document.getElementById('ok').textContent='Sent! I’ll get back to you today.'}</script>
+</body>
+</html>

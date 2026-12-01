@@ -283,3 +283,16 @@ html:has(.x-home){overflow-x:clip}
 .x-hero:before{content:none!important;display:none}
 .x-hero h1{font-size:clamp(44px,6vw,84px)}
 #demos,#projects,#services,#about,#contact,#process{scroll-margin-top:96px}
+/* GroupOrder photo card + demo links */
+.x-card-photo{padding:0;align-items:end;justify-items:start}
+.x-card-photo:after{background:linear-gradient(180deg,rgba(8,9,8,0) 40%,rgba(8,9,8,.55))}
+.x-card-photo .x-case-bg{transform:scale(1.02)}
+.x-chip{margin:0 0 16px 18px;padding:7px 12px;border-radius:99px;background:rgba(10,12,10,.7);border:1px solid rgba(185,239,106,.35);color:#e9f5d8;font-size:12px;font-weight:700;letter-spacing:.06em;backdrop-filter:blur(8px)}
+.x-more-row{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:auto}
+.x-more-row .x-more{margin-top:0}
+.x-more-demo:after{content:""}
+/* hero readable in every language */
+.x-hero-copy{position:relative;z-index:2;min-width:0}
+.x-hero h1{font-size:clamp(40px,5.2vw,78px);overflow-wrap:break-word;hyphens:manual}
+.x-hero-stage{z-index:1}
+@media(max-width:1280px) and (min-width:1081px){.x-hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}

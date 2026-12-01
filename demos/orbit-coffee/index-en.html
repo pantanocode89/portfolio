@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../public/logo/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbit Coffee · Specialty coffee from a small roastery</title>
+<meta name="description" content="Orbit Coffee: specialty coffee roasted every week in small batches. Home delivery across Serbia.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2ebdd;--paper:#faf6ee;--ink:#182947;--muted:#4a5872;--a:#dc6c30;--line:#18294722}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,Arial,sans-serif}
+img{max-width:100%}a{color:inherit}
+.w{max-width:1140px;margin:auto;padding:0 24px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;margin:0}
+.ey{color:var(--a);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin:0 0 12px}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:15px 24px;font-weight:700;border:0;cursor:pointer;font:700 15px Inter,sans-serif;transition:.2s}
+.btn:hover{background:var(--a)}.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn.ghost:hover{background:var(--ink);color:#fff}
+/* nav */
+header{position:sticky;top:0;z-index:20;background:#f2ebddee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0}
+.logo{font:800 26px Fraunces,Georgia,serif;text-decoration:none;letter-spacing:.02em}.logo span{color:var(--a)}
+.links{display:flex;gap:28px;font-weight:500}.links a{text-decoration:none}.links a:hover{color:var(--a)}
+.cart{display:flex;align-items:center;gap:8px;font-weight:700;background:var(--ink);color:#fff;padding:9px 14px;text-decoration:none}
+.cart b{background:var(--a);min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;font-size:12px}
+/* hero */
+.hero{min-height:640px;display:flex;align-items:center;background:linear-gradient(90deg,#f2ebdd 0%,#f2ebddee 38%,#f2ebdd00 70%),url('assets/coffee-hero.webp') center/cover}
+.hero h1{font-size:clamp(52px,8vw,112px);letter-spacing:-.03em;max-width:620px;margin:0 0 22px}
+.hero h1 em{color:var(--a);font-style:italic;padding-right:.12em}.hero .w{width:100%}
+.hero p.lead{max-width:430px;font-size:19px;color:var(--muted);margin:0 0 30px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;gap:28px;margin-top:42px;font-size:14px;color:var(--muted);flex-wrap:wrap}.trust b{display:block;color:var(--ink);font-size:20px}
+/* products */
+section{padding:96px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+.head h2{font-size:clamp(36px,5vw,58px);max-width:560px}.head p{max-width:360px;color:var(--muted);margin:0}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.p{background:var(--ink);color:#fff;padding:28px;display:flex;flex-direction:column}
+.p .top{display:flex;justify-content:space-between;color:#ffbd6a;font-weight:700;font-size:13px;letter-spacing:.08em}
+.p h3{font-size:30px;margin:44px 0 6px}
+.p .notes{color:#c9d2e3;margin:0 0 18px}
+.roast{display:flex;gap:4px;margin-bottom:22px;font-size:12px;color:#c9d2e3;align-items:center}.roast i{width:22px;height:6px;background:#ffffff30}.roast i.on{background:#ffbd6a}.roast span{margin-left:8px}
+.meta{font-size:13px;color:#c9d2e3;border-top:1px solid #ffffff22;padding-top:16px;margin-bottom:22px}
+.buy{margin-top:auto;display:flex;justify-content:space-between;align-items:center}.price{font:800 26px Fraunces,serif}
+.add{background:var(--a);color:#fff;border:0;padding:12px 16px;font:700 14px Inter,sans-serif;cursor:pointer;transition:.2s}.add:hover{background:#fff;color:var(--ink)}
+/* sub */
+.sub{background:var(--paper)}
+.subgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.sub h2{font-size:clamp(36px,5vw,56px);margin-bottom:20px}.sub p{color:var(--muted)}
+.plans{display:grid;gap:12px}
+.plan{border:2px solid var(--line);padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;background:#fff}
+.plan.hi{border-color:var(--a)}.plan h3{font-size:22px}.plan small{color:var(--muted)}.plan strong{font:800 24px Fraunces,serif;white-space:nowrap}
+.tag{display:inline-block;background:var(--a);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;letter-spacing:.06em;margin-left:8px;vertical-align:middle;font-family:Inter}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:s}
+.step{border-top:2px solid var(--ink);padding-top:20px}.step:before{counter-increment:s;content:"0" counter(s);color:var(--a);font-weight:700;font-size:13px}
+.step h3{font-size:24px;margin:14px 0 8px}.step p{color:var(--muted);margin:0}
+/* quotes */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+blockquote{margin:0;background:#fff;padding:28px;border-left:4px solid var(--a)}blockquote p{font:600 20px/1.4 Fraunces,serif;margin:0 0 18px}blockquote cite{font-style:normal;color:var(--muted);font-size:14px}
+/* newsletter */
+.news{background:var(--ink);color:#fff;text-align:center}
+.news h2{font-size:clamp(34px,5vw,54px);margin-bottom:14px}.news p{color:#c9d2e3;margin:0 auto 28px;max-width:480px}
+.form{display:flex;max-width:480px;margin:auto}.form input{flex:1;padding:15px;border:0;font:15px Inter,sans-serif;min-width:0}.form .btn{background:var(--a)}.form .btn:hover{background:#fff;color:var(--ink)}
+.ok{color:#ffbd6a;margin-top:14px;min-height:24px}
+footer{padding:48px 0;font-size:14px;color:var(--muted)}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}footer h4{color:var(--ink);margin:0 0 10px;font-size:14px}footer a{display:block;text-decoration:none;margin-bottom:6px}footer a:hover{color:var(--a)}
+.copy{border-top:1px solid var(--line);margin-top:36px;padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+/* toast + demo badge */
+.toast{position:fixed;right:20px;bottom:20px;background:var(--ink);color:#fff;padding:14px 18px;font-weight:500;transform:translateY(160px);opacity:0;transition:.3s;z-index:50}.toast.show{transform:none;opacity:1}
+.demo{position:fixed;left:16px;bottom:16px;z-index:40;background:#111;color:#fff;font:600 12px Inter,sans-serif;padding:9px 14px;border-radius:30px;text-decoration:none;opacity:.85}.demo:hover{opacity:1}
+@media(max-width:900px){.links{display:none}.products,.quotes{grid-template-columns:1fr}.subgrid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.fgrid{grid-template-columns:1fr 1fr}.hero{background:linear-gradient(#f2ebddf2,#f2ebddcc),url('assets/coffee-hero.webp') center/cover}}
+@media(max-width:560px){.steps,.fgrid{grid-template-columns:1fr}.hero{min-height:560px}section{padding:72px 0}.form{flex-direction:column}}
+/* Typography refinement */
+body{letter-spacing:.004em}h1,h2,h3{letter-spacing:-.008em;line-height:1.16}.hero h1{letter-spacing:-.018em;line-height:1.05}.ey{letter-spacing:.12em}.logo{letter-spacing:.04em}.lead{line-height:1.65}
+</style>
+</head>
+<body>
+<header><div class="w"><nav>
+  <a class="logo" href="#">ORBIT<span>.</span></a>
+  <div class="links"><a href="#kafe">Coffees</a><a href="#pretplata">Subscription</a><a href="#kako">How we roast</a><a href="#kontakt">Contact</a></div>
+  <a class="cart" href="#kafe">Cart <b id="count">0</b></a>
+</nav></div></header>
+
+<main>
+<section class="hero"><div class="w">
+  <p class="ey">Specialty roastery · Belgrade</p>
+  <h1>Coffee roasted <em>this</em> week.</h1>
+  <p class="lead">We buy beans directly from farms, roast them in small batches every Tuesday and ship them while the aroma is at its peak.</p>
+  <div class="cta"><a class="btn" href="#kafe">Choose a coffee</a><a class="btn ghost" href="#pretplata">Monthly subscription</a></div>
+  <div class="trust"><div><b>48h</b>from roasting to your door</div><div><b>84+</b>SCA score for every bean</div><div><b>4.9/5</b>over 1,200 reviews</div></div>
+</div></section>
+
+<section id="kafe"><div class="w">
+  <div class="head"><div><p class="ey">Current selection</p><h2>Three origins. Three completely different cups.</h2></div><p>All bags are 250 g, whole bean or ground to order. Free delivery for orders over 3,000 RSD.</p></div>
+  <div class="products">
+    <article class="p"><div class="top"><span>01 · COLOMBIA</span><span>WASHED</span></div>
+      <h3>Huila</h3><p class="notes">Cocoa, cherry, caramel</p>
+      <div class="roast"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><span>Medium roast</span></div>
+      <div class="meta">For espresso and moka pot · 1,650 m altitude</div>
+      <div class="buy"><span class="price">1.390 RSD</span><button class="add" data-name="Colombia Huila">Add to cart</button></div></article>
+    <article class="p"><div class="top"><span>02 · BRAZIL</span><span>NATURAL</span></div>
+      <h3>Serra</h3><p class="notes">Hazelnut, milk chocolate, honey</p>
+      <div class="roast"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><span>Darker roast</span></div>
+      <div class="meta">Best with milk · an everyday favourite</div>
+      <div class="buy"><span class="price">1.190 RSD</span><button class="add" data-name="Brazil Serra">Add to cart</button></div></article>
+    <article class="p"><div class="top"><span>03 · KENYA</span><span>WASHED</span></div>
+      <h3>Kirinyaga</h3><p class="notes">Grapefruit, redcurrant, black tea</p>
+      <div class="roast"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><span>Light roast</span></div>
+      <div class="meta">For filter, V60 and Chemex · limited batch</div>
+      <div class="buy"><span class="price">1.690 RSD</span><button class="add" data-name="Kenya Kirinyaga">Add to cart</button></div></article>
+  </div>
+</div></section>
+
+<section class="sub" id="pretplata"><div class="w subgrid">
+  <div><p class="ey">Orbit subscription</p><h2>Fresh coffee arrives before you run out.</h2>
+    <p>Choose how much coffee you drink and we take care of the rest. Every month we send a new, carefully selected coffee. Pause or cancel with one click, no contract and no hidden costs.</p>
+    <a class="btn" href="#kontakt">Start a subscription</a></div>
+  <div class="plans">
+    <div class="plan"><div><h3>Morning</h3><small>250 g a month · for one person</small></div><strong>1.150 RSD</strong></div>
+    <div class="plan hi"><div><h3>Home <span class="tag">MOST POPULAR</span></h3><small>500 g a month · two kinds of your choice</small></div><strong>2.190 RSD</strong></div>
+    <div class="plan"><div><h3>Office</h3><small>2 kg a month · with a free tasting</small></div><strong>7.900 RSD</strong></div>
+  </div>
+</div></section>
+
+<section id="kako"><div class="w">
+  <div class="head"><div><p class="ey">From farm to cup</p><h2>Why you taste the difference from the first sip.</h2></div></div>
+  <div class="steps">
+    <div class="step"><h3>We choose</h3><p>We buy directly from farmers and pay above market price. We taste every lot before buying.</p></div>
+    <div class="step"><h3>We roast</h3><p>Everything is roasted in a small 15 kg roaster, and we adjust the roast profile to each bean.</p></div>
+    <div class="step"><h3>We pack</h3><p>We pack in valve bags the same day the coffee cools down. The roast date is printed on every bag.</p></div>
+    <div class="step"><h3>We ship</h3><p>The parcel reaches you in 24 to 48 hours, anywhere in Serbia.</p></div>
+  </div>
+</div></section>
+
+<section class="sub"><div class="w">
+  <div class="head"><div><p class="ey">Reviews</p><h2>What people who have tried it say.</h2></div></div>
+  <div class="quotes">
+    <blockquote><p>“The first time my espresso at home tastes like a good café. Huila has become my standard.”</p><cite>Marija P., Belgrade</cite></blockquote>
+    <blockquote><p>“The subscription was the best decision this year. I never run out of coffee on a Monday morning any more.”</p><cite>Nikola S., Novi Sad</cite></blockquote>
+    <blockquote><p>“Kenya on the V60 is pure fruit. Delivery arrived the next day, packaging was flawless.”</p><cite>Jelena M., Kragujevac</cite></blockquote>
+  </div>
+</div></section>
+
+<section class="news" id="kontakt"><div class="w">
+  <p class="ey">Orbit letters</p><h2>New batches reach you first.</h2>
+  <p>Once a month we send news about new coffees, brewing recipes and 10% off your first order.</p>
+  <form class="form" id="nl"><input type="email" required placeholder="your@email.address" aria-label="Email address"><button class="btn">Sign up</button></form>
+  <div class="ok" id="nlok"></div>
+</div></section>
+</main>
+
+<footer><div class="w">
+  <div class="fgrid">
+    <div><a class="logo" href="#" style="display:inline">ORBIT<span>.</span></a><p>A small specialty coffee roastery.<br>Cara Dušana 18, Belgrade</p></div>
+    <div><h4>Shop</h4><a href="#kafe">All coffees</a><a href="#pretplata">Subscription</a><a href="#">Equipment</a></div>
+    <div><h4>Information</h4><a href="#">Delivery</a><a href="#">Complaints</a><a href="#">Recipes</a></div>
+    <div><h4>Contact</h4><a href="#">+381 60 123 4567</a><a href="#">zdravo@orbit.rs</a><a href="#">Instagram</a></div>
+  </div>
+  <div class="copy"><span>© 2026 Orbit Coffee</span><span>Concept demo website. Products, prices and contacts are fictional.</span></div>
+</div></footer>
+
+<div class="toast" id="toast"></div>
+<a class="demo" href="../../index.html#demos">← All demo websites</a>
+<script>
+let n=0;const c=document.getElementById('count'),t=document.getElementById('toast');let tm;
+document.querySelectorAll('.add').forEach(b=>b.onclick=()=>{n++;c.textContent=n;t.textContent='✓ '+b.dataset.name+' has been added to the cart';t.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('show'),2200)});
+document.getElementById('nl').onsubmit=e=>{e.preventDefault();e.target.reset();document.getElementById('nlok').textContent='Thank you! Your 10% discount code is on its way to your inbox.'};
+</script>
+</body>
+</html>

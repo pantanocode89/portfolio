@@ -33,3 +33,18 @@ and sitemap alongside the source changes; hosting needs no new build service.
 After deployment, verify live language links and submit the existing
 `https://torlacsolutions.com/sitemap.xml` in Google Search Console. Crawling and
 the titles Google chooses remain outside the site's direct control.
+
+## Home page and demo translations
+
+Home page and TorlacWorks texts live in `site-copy.js` (elements use `data-t`).
+`scripts/build-seo.py` fills them in, links each demo in the page language and
+swaps `*-demo-<lang>.webp` screenshots.
+
+Demo sites live in `demos/<name>/`: `index.html` (Serbian), `index-en.html`,
+`index-de.html`. GroupOrder's source is `index-de.html`. After changing a demo's
+source file, update `scripts/demo-i18n/<name>.json` and run:
+
+```sh
+python scripts/demo-i18n/build.py <name>
+python scripts/demo-i18n/build.py --list <name>   # numbered texts the JSON refers to
+```

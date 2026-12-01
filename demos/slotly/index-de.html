@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../public/logo/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slotly · Online-Terminbuchung für Dienstleister</title>
+<meta name="description" content="Slotly ist ein Online-Buchungssystem für Salons, Praxen und Studios. Kunden wählen selbst den Termin, Erinnerungen gehen automatisch raus.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090f20;--card:#111b33;--card2:#16223f;--ink:#f4f4fa;--muted:#9ea8c3;--line:#ffffff1a;--a:#ffb44d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",Arial,sans-serif}
+a{color:inherit}.w{max-width:1140px;margin:auto;padding:0 24px}
+h1,h2,h3{margin:0;letter-spacing:-.035em;line-height:1.02;font-weight:800}
+.ey{color:var(--a);text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:800;margin:0 0 14px}
+.btn{display:inline-block;background:var(--a);color:var(--bg);padding:15px 24px;font:800 15px "Plus Jakarta Sans",sans-serif;text-decoration:none;border:0;border-radius:10px;cursor:pointer;transition:.2s}
+.btn:hover{background:#fff;transform:translateY(-1px)}.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px #ffffff40}.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--a)}
+header{position:sticky;top:0;z-index:20;background:#090f20e6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:20px}
+.logo{font-size:24px;font-weight:800;text-decoration:none;letter-spacing:-.03em}.logo i{color:var(--a);font-style:normal}
+.links{display:flex;gap:28px;font-size:14px;font-weight:500;color:#cfd5e6}.links a{text-decoration:none}.links a:hover{color:var(--a)}
+.right{display:flex;gap:16px;align-items:center;font-size:14px;font-weight:700}.right a.l{text-decoration:none}.right .btn{padding:10px 16px;font-size:14px}
+.hero{min-height:680px;display:flex;align-items:center;background:linear-gradient(90deg,#090f20 10%,#090f20e0 42%,#090f2000 78%),url('assets/saas-hero.webp') center/cover}
+.hero .w{width:100%}h1{font-size:clamp(48px,7vw,92px);max-width:660px;margin-bottom:22px}h1 span{color:var(--a)}
+.lead{font-size:19px;max-width:480px;color:#cfd5e6;margin:0 0 32px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}.small{margin-top:16px;font-size:13px;color:var(--muted)}
+.logos{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}
+.logos .w{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;color:#6f7a99;font-weight:800;font-size:18px}.logos small{font-size:13px;font-weight:500;color:var(--muted)}
+section{padding:100px 0}
+.head{text-align:center;max-width:680px;margin:0 auto 52px}.head h2{font-size:clamp(36px,5vw,58px);margin-bottom:16px}.head p{color:var(--muted);margin:0}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.metric{background:var(--card);padding:30px;border-radius:16px;border:1px solid var(--line)}.metric b{font-size:52px;color:var(--a);display:block;line-height:1;margin-bottom:10px;letter-spacing:-.04em}.metric span{font-weight:700}.metric p{color:var(--muted);margin:8px 0 0;font-size:15px}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat{background:var(--card);border-radius:16px;padding:30px;border:1px solid var(--line);transition:.2s}.feat:hover{background:var(--card2);border-color:#ffb44d55}
+.ic{width:46px;height:46px;border-radius:12px;background:#ffb44d1f;color:var(--a);display:grid;place-items:center;font-size:22px;margin-bottom:22px}
+.feat h3{font-size:21px;margin-bottom:8px;letter-spacing:-.02em}.feat p{color:var(--muted);margin:0;font-size:15px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;counter-reset:h}
+.how div{position:relative;padding-top:60px}.how div:before{counter-increment:h;content:counter(h);position:absolute;top:0;width:42px;height:42px;border-radius:50%;background:var(--a);color:var(--bg);font-weight:800;display:grid;place-items:center}
+.how h3{font-size:24px;margin-bottom:8px}.how p{color:var(--muted);margin:0}
+.alt{background:#0c1428}
+.toggle{display:flex;justify-content:center;gap:6px;margin:-24px 0 40px}
+.toggle button{background:var(--card);color:var(--muted);border:1px solid var(--line);padding:10px 18px;border-radius:30px;font:700 14px "Plus Jakarta Sans",sans-serif;cursor:pointer}.toggle button.on{background:var(--ink);color:var(--bg)}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.price{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px;display:flex;flex-direction:column}
+.price.hi{border:2px solid var(--a);background:var(--card2);position:relative}.price.hi:before{content:"Najpopularniji";position:absolute;top:-13px;left:32px;background:var(--a);color:var(--bg);font-size:12px;font-weight:800;padding:3px 12px;border-radius:20px}
+.price h3{font-size:22px}.price .d{color:var(--muted);font-size:14px;margin:6px 0 22px}
+.amt{font-size:46px;font-weight:800;letter-spacing:-.04em;line-height:1}.amt small{font-size:15px;color:var(--muted);font-weight:500;letter-spacing:0}
+.price ul{list-style:none;padding:0;margin:26px 0 30px;font-size:15px}.price li{padding:7px 0}.price li:before{content:"✓";color:var(--a);font-weight:800;margin-right:10px}
+.price .btn{margin-top:auto;text-align:center}
+.quote{max-width:820px;margin:auto;text-align:center}.quote p{font-size:clamp(24px,3vw,34px);line-height:1.35;font-weight:700;letter-spacing:-.02em;margin:0 0 24px}.quote cite{font-style:normal;color:var(--muted)}.quote cite b{color:var(--ink)}
+.faq{max-width:820px;margin:auto}
+.faq details{border-top:1px solid var(--line);padding:22px 0}.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-size:18px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:20px}.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--a);font-size:24px;line-height:1}.faq details[open] summary:after{content:"–"}
+.faq p{color:var(--muted);margin:12px 0 0}
+.final{background:var(--a);color:var(--bg);border-radius:24px;padding:64px 48px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.final h2{font-size:clamp(34px,4.5vw,52px)}.final p{margin:14px 0 0;font-weight:500}
+form{display:grid;gap:10px}form input{padding:15px;border-radius:10px;border:0;font:15px "Plus Jakarta Sans",sans-serif;width:100%}
+.final .btn{background:var(--bg);color:var(--a)}.final .btn:hover{background:#000}.ok{font-weight:800;min-height:22px;margin:0;font-size:14px}
+footer{padding:44px 0;color:var(--muted);font-size:14px}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.demo{position:fixed;left:16px;bottom:16px;z-index:40;background:#fff;color:#090f20;font:700 12px "Plus Jakarta Sans",sans-serif;padding:9px 14px;border-radius:30px;text-decoration:none;opacity:.9}
+@media(max-width:900px){.links,.right a.l{display:none}.metrics,.feats,.how,.prices{grid-template-columns:1fr}.final{grid-template-columns:1fr;padding:44px 28px}.hero{background:linear-gradient(#090f20f0,#090f20b0),url('assets/saas-hero.webp') center/cover}}
+@media(max-width:560px){section{padding:76px 0}.hero{min-height:600px}}
+/* Typography refinement */
+body{letter-spacing:.004em}h1,h2,h3{letter-spacing:-.012em;line-height:1.12}h1{letter-spacing:-.025em;line-height:1.04}.ey{letter-spacing:.13em}.logo{letter-spacing:-.01em}.lead{line-height:1.65}
+</style>
+</head>
+<body>
+<header><div class="w"><nav>
+  <a class="logo" href="#">slot<i>ly</i></a>
+  <div class="links"><a href="#funkcije">Funktionen</a><a href="#kako">So funktioniert’s</a><a href="#cene">Preise</a><a href="#pitanja">Fragen</a></div>
+  <div class="right"><a class="l" href="#">Anmelden</a><a class="btn" href="#start">Kostenlos testen</a></div>
+</nav></div></header>
+
+<main>
+<section class="hero"><div class="w">
+  <p class="ey">Online-Terminbuchung für Dienstleister</p>
+  <h1>Weniger Anrufe. <span>Mehr Kunden.</span></h1>
+  <p class="lead">Kunden buchen rund um die Uhr selbst, während Slotly Erinnerungen sendet, Absagen verfolgt und Lücken im Kalender füllt.</p>
+  <div class="cta"><a class="btn" href="#start">14 Tage kostenlos starten</a><a class="btn ghost" href="#kako">So funktioniert’s</a></div>
+  <p class="small">Ohne Karte · In 10 Minuten eingerichtet · Jederzeit kündbar</p>
+</div></section>
+
+<div class="logos"><div class="w"><small>Genutzt von über 1.800 Unternehmen in der Region</small><span>Studio Lux</span><span>DentaPlus</span><span>Barber 021</span><span>Fizio Centar</span><span>Nail Lab</span></div></div>
+
+<section><div class="w">
+  <div class="head"><p class="ey">Ergebnisse</p><h2>Was sich im ersten Monat ändert.</h2><p>Durchschnittliche Ergebnisse unserer Nutzer nach 30 Tagen.</p></div>
+  <div class="metrics">
+    <article class="metric"><b>−68%</b><span>weniger verpasste Termine</span><p>Automatische SMS- und E-Mail-Erinnerungen einen Tag und eine Stunde vor dem Termin.</p></article>
+    <article class="metric"><b>9h</b><span>pro Woche gespart</span><p>Weniger Zeit am Telefon und mit Nachrichten, mehr Zeit für die Arbeit.</p></article>
+    <article class="metric"><b>41%</b><span>der Buchungen außerhalb der Öffnungszeiten</span><p>Kunden buchen abends und am Wochenende, wenn Sie geschlossen haben.</p></article>
+  </div>
+</div></section>
+
+<section class="alt" id="funkcije"><div class="w">
+  <div class="head"><p class="ey">Funktionen</p><h2>Alles an einem Ort.</h2><p>Keine Excel-Tabellen, Notizbücher oder Nachrichten verteilt auf fünf Apps.</p></div>
+  <div class="feats">
+    <div class="feat"><div class="ic">◷</div><h3>Online-Kalender</h3><p>Ihre Buchungsseite mit freien Terminen in Echtzeit. Teilen Sie sie auf Instagram, Google oder Ihrer Website.</p></div>
+    <div class="feat"><div class="ic">✉</div><h3>Automatische Erinnerungen</h3><p>SMS, E-Mail und Viber-Nachrichten gehen von selbst raus. Der Kunde bestätigt oder verschiebt mit einem Klick.</p></div>
+    <div class="feat"><div class="ic">⇄</div><h3>Warteliste</h3><p>Wenn jemand absagt, bietet Slotly den Termin sofort dem nächsten Kunden auf der Liste an.</p></div>
+    <div class="feat"><div class="ic">👥</div><h3>Mehrere Mitarbeiter</h3><p>Jedes Teammitglied hat eigenen Zeitplan, Leistungen und Pausen. Sie sehen alles auf einem Bildschirm.</p></div>
+    <div class="feat"><div class="ic">₪</div><h3>Anzahlungen</h3><p>Kassieren Sie einen Teil vorab per Karte und vergessen Sie Nichterscheinen.</p></div>
+    <div class="feat"><div class="ic">▤</div><h3>Berichte</h3><p>Umsatz, beliebteste Leistungen und Stammkunden, übersichtlich und ohne manuelles Rechnen.</p></div>
+  </div>
+</div></section>
+
+<section id="kako"><div class="w">
+  <div class="head"><p class="ey">So funktioniert’s</p><h2>Startklar vor dem ersten Kaffee.</h2></div>
+  <div class="how">
+    <div><h3>Leistungen eintragen</h3><p>Leistungen, Dauer, Preise und Öffnungszeiten eintragen. Kundenimport aus Excel mit einem Klick.</p></div>
+    <div><h3>Link teilen</h3><p>Sie erhalten Ihre eigene Buchungsseite. Link in die Instagram-Bio, ins Google-Profil oder auf die Website.</p></div>
+    <div><h3>Buchungen annehmen</h3><p>Buchungen kommen von selbst, Erinnerungen gehen automatisch raus. Sie empfangen nur noch den Kunden.</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="cene"><div class="w">
+  <div class="head"><p class="ey">Preise</p><h2>Klare Preise, keine Provision pro Termin.</h2></div>
+  <div class="toggle"><button class="on" data-p="m">Monatlich</button><button data-p="y">Jährlich −20 %</button></div>
+  <div class="prices">
+    <div class="price"><h3>Solo</h3><p class="d">Für Selbstständige</p><div class="amt" data-m="1.490" data-y="1.190">1.490 <small>RSD / Mon.</small></div>
+      <ul><li>1 Mitarbeiter</li><li>Unbegrenzte Termine</li><li>E-Mail-Erinnerungen</li><li>Buchungsseite</li></ul><a class="btn ghost" href="#start">Kostenlos starten</a></div>
+    <div class="price hi"><h3>Team</h3><p class="d">Für Salons und Studios</p><div class="amt" data-m="3.990" data-y="3.190">3.990 <small>RSD / Mon.</small></div>
+      <ul><li>Bis 6 Mitarbeiter</li><li>SMS- und Viber-Erinnerungen</li><li>Warteliste</li><li>Anzahlungen per Karte</li><li>Berichte</li></ul><a class="btn" href="#start">Kostenlos starten</a></div>
+    <div class="price"><h3>Zentrale</h3><p class="d">Für mehrere Standorte</p><div class="amt" data-m="7.990" data-y="6.390">7.990 <small>RSD / Mon.</small></div>
+      <ul><li>Unbegrenzte Mitarbeiter</li><li>Mehrere Standorte</li><li>Priorisierter Support</li><li>Persönliche Teamschulung</li></ul><a class="btn ghost" href="#start">Kontakt aufnehmen</a></div>
+  </div>
+</div></section>
+
+<section><div class="w quote">
+  <p>„Früher habe ich den halben Tag Nachrichten beantwortet. Jetzt füllen sich die Termine von selbst, und Absagen sind fast auf null gesunken.“</p>
+  <cite><b>Ivana R.</b> · Inhaberin des Salons Studio Lux, Belgrad</cite>
+</div></section>
+
+<section class="alt" id="pitanja"><div class="w">
+  <div class="head"><p class="ey">Fragen</p><h2>Häufige Fragen</h2></div>
+  <div class="faq">
+    <details open><summary>Brauche ich eine Website für Slotly?</summary><p>Nein. Sie bekommen eine eigene Buchungsseite, die Sie überall als Link teilen können.</p></details>
+    <details><summary>Müssen Kunden eine App installieren?</summary><p>Nein. Sie buchen per Handy oder Computer in unter 30 Sekunden, ohne Registrierung.</p></details>
+    <details><summary>Was passiert nach der Testphase?</summary><p>Sie wählen ein Paket oder hören einfach auf. Keine automatische Abbuchung, denn wir fragen nicht einmal nach einer Karte.</p></details>
+    <details><summary>Sind die Daten meiner Kunden sicher?</summary><p>Die Daten liegen verschlüsselt auf Servern in der EU, im Einklang mit dem Datenschutzrecht.</p></details>
+  </div>
+</div></section>
+
+<section id="start"><div class="w">
+  <div class="final">
+    <div><h2>Slotly 14 Tage kostenlos testen.</h2><p>Hinterlassen Sie Ihre E-Mail und wir senden Ihnen den Zugang. Dazu gibt es ein kostenloses 15-Minuten-Einrichtungsgespräch.</p></div>
+    <form id="f"><input type="email" required placeholder="sie@email.com" aria-label="E-Mail"><input placeholder="Name des Unternehmens" aria-label="Name des Unternehmens"><button class="btn">Konto erstellen</button><p class="ok" id="ok"></p></form>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="w"><span>© 2026 Slotly</span><span>Demo-Konzeptwebsite. Zahlen, Preise und Nutzer sind erfunden.</span></div></footer>
+<a class="demo" href="../../index-de.html#demos">← Alle Demo-Websites</a>
+<script>
+document.querySelectorAll('.toggle button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.toggle button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.amt').forEach(a=>a.innerHTML=a.dataset[b.dataset.p]+' <small>RSD / Mon.</small>')});
+document.getElementById('f').onsubmit=e=>{e.preventDefault();e.target.reset();document.getElementById('ok').textContent='Konto erstellt! Bitte E-Mail prüfen.'};
+</script>
+</body>
+</html>
