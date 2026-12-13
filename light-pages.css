@@ -1,0 +1,102 @@
+/* Light theme for project, app and legal pages (loaded after styles.css / home.css). */
+:root{--lp-paper:#F7F5F1;--lp-white:#fff;--lp-ink:#14161A;--lp-ink2:#2B2E33;--lp-muted:#5D6066;--lp-accent:#24513C;--lp-accent-soft:#E4ECE6;--lp-line:rgba(20,22,26,.11)}
+html body.case-page,html body.legal-page{background:var(--lp-paper)!important;background-image:none!important;color:var(--lp-ink)!important}
+body.case-page::before,body.case-page::after,body.legal-page::before,body.legal-page::after{display:none!important}
+
+/* Header */
+html body .site-header{position:sticky!important;top:14px!important;width:min(1240px,calc(100% - 28px))!important;max-width:none!important;margin:14px auto 0!important;padding:9px 10px 9px 16px!important;border:1px solid var(--lp-line)!important;border-radius:18px!important;background:rgba(247,245,241,.88)!important;box-shadow:0 10px 30px -20px rgba(20,22,26,.35)!important;color:var(--lp-ink)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+html body .site-header .brand,html body .site-header .brand strong{color:var(--lp-ink)!important}
+html body .site-header .brand-logo{filter:brightness(0)!important}
+html body .site-header .nav-links a{color:var(--lp-ink2)!important}
+html body .language-switch{background:rgba(20,22,26,.05)!important;border-color:transparent!important}
+html body .language-switch :is(a,button){color:var(--lp-muted)!important;background:transparent!important}
+html body .language-switch :is(a,button).is-active{background:var(--lp-ink)!important;color:#fff!important}
+
+/* Text */
+html body :is(.case-page,.legal-page) :is(h1,h2,h3,h4,strong,b,dt){color:var(--lp-ink)}
+html body :is(.case-page,.legal-page) :is(p,li,dd,small,figcaption,td){color:var(--lp-muted)}
+html body :is(.case-page,.legal-page) :is(.eyebrow,.project-type,.x-eyebrow,.legal-back){color:var(--lp-accent)!important}
+html body .legal-main a{color:var(--lp-accent)!important}
+html body .legal-main .legal-note{background:var(--lp-white)!important;border-left-color:var(--lp-accent)!important}
+
+/* Case hero stays a photo card: keep its text light */
+html body .case-hero :is(h1,h2,h3,p,strong,li,.role){color:#fff!important}
+html body .case-hero .eyebrow,html body .case-panel .project-type{color:#CFE3D6!important}
+html body .case-page .case-panel{background:rgba(14,16,18,.72)!important;border-color:rgba(255,255,255,.18)!important}
+html body .case-page .case-panel p{color:rgba(255,255,255,.85)!important}
+html body .case-page .case-meta span{color:#fff!important}
+html body .case-hero .btn,html body .official-site{background:#fff!important;color:var(--lp-ink)!important;border-color:#fff!important}
+
+/* Case sections */
+html body .case-sections,html body .case-section{border-color:var(--lp-line)!important;background:transparent!important}
+html body .case-section h2,html body .case-section h3{color:var(--lp-ink)!important}
+html body .case-section :is(p,li){color:var(--lp-ink2)!important}
+html body .cx-gallery figcaption{color:var(--lp-muted)!important}
+html body .cx-quote{background:var(--lp-white)!important;border:1px solid var(--lp-line)!important;box-shadow:0 18px 40px -30px rgba(20,22,26,.5)!important}
+html body .cx-quote::before{color:rgba(36,81,60,.18)!important}
+html body .cx-quote blockquote,html body .cx-quote p{color:var(--lp-ink2)!important}
+html body :is(.cx-avatar,.x-avatar){background:var(--lp-accent-soft)!important;color:var(--lp-accent)!important}
+html body .cx-btn{background:var(--lp-ink)!important;color:#fff!important;box-shadow:none!important}
+html body .cx-cta{background:var(--lp-ink)!important;color:#fff!important}
+html body .cx-cta :is(h2,h3,p){color:#fff!important}
+html body .cx-cta p{color:rgba(255,255,255,.75)!important}
+html body .cx-cta .cx-btn{background:#fff!important;color:var(--lp-ink)!important}
+html body .cx-cta .cx-btn-ghost{background:transparent!important;color:#fff!important;border-color:rgba(255,255,255,.4)!important}
+
+/* TorlacWorks app page (x-/xa- blocks) */
+html body.x-app{background:var(--lp-paper)!important}
+html body.x-app :is(.xa-hero,.xa-main,.x-section,.xa-benefits,.xa-faq){background:transparent!important}
+html body.x-app :is(h1,h2,h3,summary){color:var(--lp-ink)!important}
+html body.x-app :is(h1 span,h1 em,.xa-hero h1 b){color:var(--lp-accent)!important}
+html body.x-app :is(p,li,small,.x-lead,.xa-note){color:var(--lp-muted)!important}
+html body.x-app .x-svc-grid{border-color:var(--lp-line)!important;background:transparent!important}
+html body.x-app .x-svc-grid article{background:var(--lp-white)!important;border-color:var(--lp-line)!important}
+html body.x-app .x-svc-grid article span{color:var(--lp-accent)!important}
+html body.x-app .x-light{background:var(--lp-white)!important;border-top:1px solid var(--lp-line);border-bottom:1px solid var(--lp-line)}
+html body.x-app .x-steps li{background:var(--lp-paper)!important;border:1px solid var(--lp-line)!important}
+html body.x-app .x-steps b{background:var(--lp-ink)!important;color:#fff!important}
+html body.x-app :is(.x-quote,.xa-quote){background:var(--lp-white)!important;border:1px solid var(--lp-line)!important;box-shadow:0 18px 40px -30px rgba(20,22,26,.5)!important}
+html body.x-app :is(.x-quote,.xa-quote) :is(blockquote,p){color:var(--lp-ink2)!important}
+html body.x-app .xa-faq :is(details,summary){border-color:var(--lp-line)!important;background:transparent!important}
+html body.x-app .xa-faq summary::after{color:var(--lp-accent)!important}
+html body.x-app :is(.x-btn-primary,.x-btn-dark){background:var(--lp-ink)!important;color:#fff!important;border-color:var(--lp-ink)!important;box-shadow:none!important}
+html body.x-app :is(.x-btn-ghost,.x-btn-line){background:transparent!important;color:var(--lp-ink)!important;border:1px solid var(--lp-ink)!important}
+html body.x-app .x-contact{background:var(--lp-ink)!important;background-image:none!important;color:#fff!important}
+html body.x-app .x-contact :is(h2,.x-eyebrow){color:#fff!important}
+html body.x-app .x-contact :is(p,small){color:rgba(255,255,255,.72)!important}
+html body.x-app .x-contact .x-btn-dark,html body.x-app .x-contact .x-btn-primary{background:#fff!important;color:var(--lp-ink)!important;border-color:#fff!important}
+html body.x-app .x-contact :is(.x-btn-ghost,.x-btn-line){color:#fff!important;border-color:rgba(255,255,255,.4)!important}
+html body.x-app .x-contact .x-btn img{filter:brightness(0) invert(1)}
+html body.x-app .x-contact .x-btn-dark img{filter:brightness(0)}
+
+/* Footer */
+html body .site-footer{background:transparent!important;border-color:var(--lp-line)!important;color:var(--lp-ink)!important}
+html body .site-footer :is(strong,a){color:var(--lp-ink2)!important}
+html body .site-footer :is(span,small){color:var(--lp-muted)!important}
+html body .footer-brand-head img{filter:brightness(0)!important}
+html body .footer-legal{border-color:var(--lp-line)!important}
+html body .contact-icon{background:var(--lp-white)!important;border:1px solid var(--lp-line)!important}
+html body .contact-icon img{filter:brightness(0)!important}
+html body .back-to-top-button{background:rgba(255,255,255,.95)!important;color:var(--lp-ink)!important;border-color:rgba(20,22,26,.18)!important;border-radius:50%!important}
+/* Stronger text colours (styles.css sets light text with high specificity) */
+html body:is(.case-page,.legal-page) :is(h1,h2,h3,h4,summary,dt){color:var(--lp-ink)!important}
+html body:is(.case-page,.legal-page) :is(p,li,dd,td,figcaption){color:var(--lp-muted)!important}
+html body:is(.case-page,.legal-page) :is(.cx-quote,.x-quote,.xa-quote) :is(b,strong){color:var(--lp-ink)!important}
+html body:is(.case-page,.legal-page) :is(.cx-quote,.x-quote,.xa-quote) :is(blockquote,blockquote p){color:var(--lp-ink2)!important}
+html body.legal-page :is(.legal-language-bar,.legal-language-bar *){color:var(--lp-ink)!important}
+html body.legal-page .legal-main :is(p,li){color:var(--lp-ink2)!important}
+html body.legal-page .legal-main a{color:var(--lp-accent)!important}
+html body.legal-page .legal-main .eyebrow{color:var(--lp-accent)!important}
+/* photo hero and dark CTA keep light text (must come after the rules above) */
+html body.case-page .case-hero :is(h1,h2,h3,p,strong,li,.role,span){color:#fff!important}
+html body.case-page .case-hero .eyebrow,html body.case-page .case-panel .project-type{color:#CFE3D6!important}
+html body.case-page .case-panel p{color:rgba(255,255,255,.85)!important}
+html body.case-page .case-hero :is(.btn,.official-site){color:var(--lp-ink)!important}
+html body.case-page :is(.cx-cta,.x-contact) :is(h2,h3,.x-eyebrow){color:#fff!important}
+html body.case-page :is(.cx-cta,.x-contact) :is(p,small){color:rgba(255,255,255,.75)!important}
+html body.case-page .cx-cta .cx-btn:not(.cx-btn-ghost){color:var(--lp-ink)!important}
+html body.case-page .x-contact :is(.x-btn-dark,.x-btn-primary) span{color:var(--lp-ink)!important}
+html body.case-page .x-contact :is(.x-btn-ghost,.x-btn-line) span{color:#fff!important}
+html body.case-page :is(.x-btn-primary,.x-btn-dark,.cx-btn):not(.cx-cta *):not(.x-contact *) span{color:#fff!important}
+html body .site-footer .footer-brand-head strong{color:var(--lp-ink)!important}
+html body.x-app .xa-quote{background:transparent!important;border:0!important;box-shadow:none!important}
