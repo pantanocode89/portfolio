@@ -300,3 +300,15 @@ main{display:block}
 @media(max-width:1100px){.lx-tablet{display:none}}
 @media(max-width:900px){.lx-laptop{top:14%;width:auto}}
 .lx-tablet{display:none!important}
+
+/* v4: hero note, Alpenchalets case, farm card */
+.lx-note{margin-top:18px;color:var(--muted);font-size:14px;font-weight:500}
+.x-case-browser{position:absolute;z-index:2;left:7%;right:17%;bottom:0;margin:0;padding:6px 6px 0;border-radius:12px 12px 0 0;background:#111;box-shadow:0 30px 60px -18px rgba(0,0,0,.6)}
+.x-case-browser img{display:block;width:100%;border-radius:3px 3px 0 0}
+.x-case-phone{position:absolute;z-index:3;right:6%;bottom:-8%;width:24%;max-width:190px;margin:0}
+.x-card-phone{position:relative;z-index:2;width:34%;max-width:150px;margin:0 0 -18%;border-width:5px;border-radius:20px}
+@media(max-width:600px){.x-case-browser{left:5%;right:22%}.x-case-phone{width:30%;right:4%}}
+.x-case-browser img{height:auto}
+.x-case-browser{bottom:auto;top:14%}
+.x-card-phone{position:absolute;left:50%;top:22%;bottom:auto;margin:0;transform:translateX(-50%)}
+.x-card-phone img{height:auto;aspect-ratio:780/1688;object-fit:cover;object-position:top}
